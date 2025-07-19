@@ -837,3 +837,7 @@ body.light-theme .nav-button {
         min-height: 130px;
     }
 }
+/* این استایل فقط روی کارتی اعمال می‌شود که کلاس اضافی را داشته باشد */
+.category-card:hover {
+    background-color: var(--primary-blue); /* پس‌زمینه را آبی کن */
+}
