@@ -2016,3 +2016,71 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
 input#login-input {
     font-family: 'Vazirmatn';
 }
+/* ==================== Single Course Page Styles ==================== */
+.course-page-main {
+    padding: 3rem 0;
+}
+.course-page-wrapper {
+    display: flex;
+    align-items: flex-start; /* Important for sticky sidebar */
+    gap: 2rem;
+}
+
+/* === Main Content (Right Column) === */
+.course-page-content { flex: 2; min-width: 0; }
+.course-breadcrumbs { margin-bottom: 1.5rem; color: var(--text-secondary); font-size: 0.9rem; }
+.course-breadcrumbs a { color: var(--text-secondary); }
+.course-main-title { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; }
+.course-meta-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.status-badge { background-color: rgba(13, 110, 253, 0.1); color: var(--primary-blue); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; }
+.rating { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); }
+.rating svg { fill: #ffc107; width: 20px; height: 20px; }
+.course-features-list { list-style: none; padding: 0; margin-bottom: 2rem; }
+.course-features-list li { display: flex; gap: 0.75rem; margin-bottom: 1rem; color: var(--text-secondary); }
+.course-features-list li svg { fill: var(--primary-blue); width: 24px; min-width: 24px; }
+.course-tabs { display: flex; gap: 1rem; border-bottom: 1px solid var(--border-color); margin-bottom: 2rem; }
+.course-tabs .tab-link { background: none; border: none; color: var(--text-secondary); padding: 0 0.5rem 1rem 0.5rem; font-family: inherit; font-size: 1rem; cursor: pointer; border-bottom: 2px solid transparent; }
+.course-tabs .tab-link.active { color: var(--primary-blue); border-bottom-color: var(--primary-blue); }
+.curriculum-header { display: flex; justify-content: space-between; color: var(--text-secondary); margin-bottom: 1rem; }
+.accordion-item { border-bottom: 1px solid var(--border-color); }
+.accordion-header { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 0; cursor: pointer; }
+.accordion-header .header-right { display: flex; align-items: center; gap: 1rem; font-weight: 700; }
+.accordion-header .header-left { display: flex; align-items: center; gap: 1rem; color: var(--text-secondary); }
+.accordion-arrow { transition: transform 0.3s; fill: currentColor; }
+.accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+.accordion-item.active .accordion-content { max-height: 200px; /* Adjust as needed */ }
+.accordion-item.active .accordion-arrow { transform: rotate(180deg); }
+.course-tags-section { margin-top: 3rem; }
+.tags-container { display: flex; gap: 0.75rem; margin-top: 1rem; }
+.tags-container a { background-color: var(--secondary-bg); padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; color: var(--text-secondary); }
+
+/* === Sidebar (Left Column) === */
+.course-page-sidebar { flex: 1; position: sticky; top: 2rem; }
+.sidebar-inner-wrapper { display: flex; flex-direction: column; gap: 1rem; }
+.sidebar-thumbnail img { width: 100%; border-radius: 16px; }
+.sidebar-price-box { display: flex; justify-content: space-between; align-items: center; background-color: var(--secondary-bg); padding: 1rem; border-radius: 12px; }
+.discount-badge { background-color: rgba(255, 159, 67, 0.15); color: #ff9f43; padding: 0.3rem 0.7rem; border-radius: 8px; }
+.price { text-align: left; }
+.price span { font-size: 1.5rem; font-weight: bold; }
+.price del { display: block; color: var(--text-secondary); }
+.cta-btn { width: 100%; padding: 1rem; font-size: 1.1rem; }
+.sidebar-meta { list-style: none; padding: 1rem; background-color: var(--secondary-bg); border-radius: 12px; }
+.sidebar-meta li { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border-color); }
+.sidebar-meta li:last-child { border-bottom: none; }
+.sidebar-meta li svg { fill: var(--text-secondary); }
+.sidebar-bonus { background-color: var(--secondary-bg); padding: 1rem; border-radius: 12px; text-align: center; }
+.sidebar-bonus a { color: var(--primary-blue); display: block; margin-top: 0.5rem; }
+
+/* === Responsive for Course Page === */
+@media (max-width: 992px) {
+    .course-page-wrapper {
+        flex-direction: column;
+    }
+    .course-page-sidebar {
+        position: static;
+        width: 100%;
+        order: -1; /* Sidebar content moves to the top on mobile */
+    }
+    .course-main-title { font-size: 1.5rem; }
+    .course-tabs { flex-wrap: wrap; }
+}
