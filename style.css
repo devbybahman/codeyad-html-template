@@ -436,3 +436,286 @@ input:checked + .slider:before { transform: translateX(20px); background-color: 
 
 /* (تمام کدهای CSS قبلی را اینجا کپی کنید و فقط بخش‌های بالا را تغییر دهید یا اضافه کنید) */
 /* برای سادگی، می‌توانید کل CSS بالا را جایگزین CSS قبلی کنید */
+/* ==================== Mobile Navigation & Menu ==================== */
+
+.logo-mobile,
+.mobile-nav-icons {
+    display: none; /* در حالت دسکتاپ مخفی هستن */
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 100%;
+    background-color: var(--secondary-bg);
+    z-index: 999;
+    transform: translateX(100%); /* برای شروع از بیرون صفحه در حالت راست به چپ */
+    transition: transform 0.4s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+/* حالت فعال برای منو */
+body.menu-open .menu-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.menu-open .mobile-menu {
+    transform: translateX(0);
+}
+
+.mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.close-menu-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.mobile-menu-links {
+    list-style: none;
+    padding: 1.5rem 0;
+    flex-grow: 1;
+}
+
+.mobile-menu-links li a {
+    display: block;
+    padding: 0.8rem 0;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    transition: color 0.3s, padding-right 0.3s;
+}
+.mobile-menu-links li a:hover {
+    color: var(--text-primary);
+    padding-right: 0.5rem;
+}
+
+.mobile-menu-footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+.mobile-theme-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.mobile-theme-toggle .switch { transform: scale(0.9); }
+
+.mobile-login-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-secondary);
+}
+
+/* ==================== Media Queries for Responsiveness ==================== */
+@media (max-width: 992px) {
+    /* مخفی کردن المان‌های دسکتاپ */
+    .nav-right, .nav-left {
+        display: none;
+    }
+
+    /* نمایش المان‌های موبایل */
+    .logo-mobile, .mobile-nav-icons {
+        display: flex;
+        align-items: center;
+    }
+    .mobile-nav-icons {
+        gap: 0.5rem;
+    }
+    .mobile-nav-icons button {
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        cursor: pointer;
+        padding: 0.5rem;
+    }
+
+    .nav-content {
+        justify-content: space-between;
+    }
+
+    /* تغییر چیدمان بخش Hero */
+    .hero-section {
+        padding: 3rem 0;
+    }
+    .hero-content {
+        flex-direction: column; /* المان‌ها زیر هم قرار می‌گیرند */
+    }
+    .hero-text {
+        order: 2; /* متن زیر عکس قرار میگیرد */
+        text-align: center;
+    }
+    .hero-slider {
+        order: 1; /* عکس بالای متن قرار میگیرد */
+        width: 100%;
+        max-width: 450px;
+        height: auto;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .hero-stats {
+        justify-content: space-around;
+        gap: 1.5rem;
+    }
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+
+    /* مخفی کردن تایمر در موبایل */
+    .top-banner .countdown {
+        display: none;
+    }
+    .banner-content {
+        justify-content: center; /* وسط‌چین کردن متن بنر */
+    }
+    .banner-content .cake-icon {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-stats {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+    .hero-description {
+        font-size: 1rem;
+    }
+}
+/* Fix for nav-button color in light theme */
+body.light-theme .nav-button {
+    color: var(--text-primary);
+}
+
+/* ==================== Media Queries for Responsiveness (Corrected Version) ==================== */
+@media (max-width: 992px) {
+    /* مخفی کردن المان‌های دسکتاپ */
+    .nav-right, .nav-left {
+        display: none;
+    }
+
+    /* نمایش المان‌های موبایل */
+    .logo-mobile, .mobile-nav-icons {
+        display: flex;
+        align-items: center;
+    }
+    .mobile-nav-icons {
+        gap: 0.5rem;
+    }
+    .mobile-nav-icons button {
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        cursor: pointer;
+        padding: 0.5rem;
+    }
+
+    .nav-content {
+        justify-content: space-between;
+    }
+
+    /* ====== اصلاح چیدمان بخش Hero ====== */
+    .hero-section {
+        padding: 3rem 0;
+    }
+    .hero-content {
+        flex-direction: column; /* المان‌ها زیر هم قرار می‌گیرند */
+    }
+
+    /* 1. نمایش اسلایدر در موبایل */
+    .hero-slider {
+        order: 1; /* اسلایدر بالای متن قرار می‌گیرد */
+        width: 100%;
+        max-width: 400px; /* برای جلوگیری از بزرگ شدن بیش از حد */
+        margin: 0 auto 2rem auto; /* وسط چین کردن و ایجاد فاصله از پایین */
+        background: none; /* حذف پس زمینه در موبایل برای سادگی */
+        height: auto; /* ارتفاع خودکار بر اساس محتوا */
+    }
+
+    .slider-character {
+        position: static; /* برای نمایش صحیح در چیدمان ستونی */
+        width: 100%;
+        height: auto;
+    }
+
+    /* 2. قرار دادن متن زیر اسلایدر */
+    .hero-text {
+        order: 2;
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-stats {
+        margin-top: 3rem;
+    }
+
+    /* مخفی کردن تایمر در موبایل */
+    .top-banner .countdown {
+        display: none;
+    }
+    .banner-content {
+        justify-content: center; /* وسط‌چین کردن متن بنر */
+    }
+    .banner-content .cake-icon {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-text h1 {
+        font-size: 1.8rem;
+    }
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+}
+
+/* Fix for nav-button color in light theme (این کد را اگر قبلا اضافه کرده‌اید، نگه دارید) */
+body.light-theme .nav-button {
+    color: var(--text-primary);
+}

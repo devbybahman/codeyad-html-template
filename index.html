@@ -66,10 +66,50 @@
                     ورود یا ثبت نام
                 </a>
             </div>
+            <!-- ===== آیکون‌های هدر موبایل (در دسکتاپ مخفی است) ===== -->
+            <a href="#" class="logo-mobile"><img style=" max-width: 87px;" src="https://codeyad.com/images/logo.png"></a>
+            <div class="mobile-nav-icons">
+                <button class="mobile-search-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+                <button id="hamburger-btn" class="hamburger-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+            </div>
         </div>
     </nav>
 </header>
-
+<!-- ===== سایدبار منوی موبایل (در دسکتاپ مخفی است) ===== -->
+<div id="menu-overlay" class="menu-overlay"></div>
+<div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-header">
+        <a href="#" class="logo"><img style=" max-width: 87px;" src="https://codeyad.com/images/logo.png"></a>
+        <button id="close-menu-btn" class="close-menu-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+    </div>
+    <ul class="mobile-menu-links">
+        <li><a href="#">دوره ها</a></li>
+        <li><a href="#">مقالات</a></li>
+        <li><a href="#">مدرسین</a></li>
+        <li><a href="#">مسیر های یادگیری</a></li>
+        <li><a href="#">پرسش و پاسخ</a></li>
+        <li><a href="#">درباره ما</a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+        <div class="mobile-theme-toggle">
+            <span>تغییر تم</span>
+            <label class="switch">
+                <input type="checkbox" id="mobile-theme-toggle-checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <a href="#" class="mobile-login-link">
+            ورود به حساب
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 17L15 12L10 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+    </div>
+</div>
 <!-- ==================== Hero Section ==================== -->
 <main>
     <section class="hero-section">
