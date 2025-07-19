@@ -1137,3 +1137,550 @@ body.light-theme .nav-button {
         text-align: right; /* مهم: تراز راست برای RTL */
     }
 }
+/* ==================== Full-Width Promo Section ==================== */
+.promo-section {
+    padding: 1rem 0;
+}
+
+.promo-slider {
+    width: 100%;
+    border-radius: 20px; /* گرد کردن گوشه‌های اسلایدر */
+    overflow: hidden; /* ضروری برای اعمال border-radius */
+    position: relative; /* برای جای‌گیری صحیح pagination */
+}
+
+.promo-slide-link {
+    display: block;
+    width: 100%;
+    padding-top: 28%; /* نسبت تصویر (ارتفاع به عرض). این مقدار را می‌توانید تنظیم کنید */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Styling for Swiper Pagination */
+.promo-slider .swiper-pagination {
+    position: absolute;
+    bottom: 15px !important; /* کمی بالاتر از لبه */
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto !important;
+}
+
+.promo-slider .swiper-pagination-bullet {
+    width: 20px;
+    height: 6px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.6); /* رنگ پیش‌فرض دات‌ها */
+    opacity: 1;
+    transition: background-color 0.3s;
+}
+
+.promo-slider .swiper-pagination-bullet-active {
+    background-color: var(--primary-blue); /* رنگ دات فعال */
+}
+
+/* --- Responsive for Promo Section --- */
+@media (max-width: 768px) {
+    .promo-section {
+        padding: 3rem 0;
+    }
+    .promo-slide-link {
+        padding-top: 40%; /* افزایش ارتفاع در موبایل برای خوانایی بهتر */
+    }
+}
+/* Styling for Swiper Pagination (Corrected for External Position) */
+.promo-pagination-external {
+    position: static; /* حذف حالت absolute */
+    text-align: center; /* وسط‌چین کردن دات‌ها */
+    margin-top: 1rem; /* ایجاد فاصله از بالای اسلایدر */
+}
+
+/* استایل خود دات‌ها بدون تغییر باقی می‌ماند */
+.promo-pagination-external .swiper-pagination-bullet {
+    width: 20px;
+    height: 6px;
+    border-radius: 4px;
+    background-color: rgba(136, 136, 136, 0.6); /* رنگ پیش‌فرض برای هر دو تم */
+    opacity: 1;
+    transition: background-color 0.3s;
+}
+
+.promo-pagination-external .swiper-pagination-bullet-active {
+    background-color: var(--primary-blue); /* رنگ دات فعال */
+}
+
+/* استایل برای تم روشن */
+body.light-theme .promo-pagination-external .swiper-pagination-bullet {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
+    background-color: var(--primary-blue);
+}
+/* ==================== From Zero to Hero Section (FINAL & DEFINITIVE - PLEASE REPLACE ALL) ==================== */
+.from-zero-section {
+    padding: 5rem 0;
+}
+.from-zero-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    /*
+      مهم: هیچ دستوری برای direction اینجا لازم نیست.
+      چون کل سند dir="rtl" است، flexbox به طور خودکار عناصر را از راست به چپ می‌چیند.
+      بنابراین، عنصر اول (متن) در سمت راست و عنصر دوم (تصویر) در سمت چپ قرار می‌گیرد.
+      *این اشتباه من بود. حالا تصحیح شده و چیدمان برعکس خواهد شد.*
+
+      اصلاح نهایی: بر اساس ساختار HTML جدید (متن اول، عکس دوم)، در حالت RTL، عکس سمت چپ و متن سمت راست قرار میگیرد.
+      برای اینکه عکس سمت راست باشد، باید flex-direction را معکوس کنیم.
+    */
+}
+
+/* === ستون چپ (متن) === */
+.from-zero-text {
+    flex: 1;
+    text-align: right;
+    order: 2; /* متن را به ستون دوم میفرستیم */
+}
+.from-zero-text h2 { font-size: 2.8rem; font-weight: 800; line-height: 1.5; margin-bottom: 1.5rem; }
+.from-zero-text p { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; max-width: 500px; margin-bottom: 2.5rem; }
+
+.features-list { list-style: none; padding: 0; margin-bottom: 3rem; }
+.features-list li svg { width: 24px; height: 24px; fill: var(--primary-blue); background-color: rgba(13, 110, 253, 0.1); border-radius: 50%; padding: 4px; }
+.from-zero-buttons { display: flex; gap: 1rem; justify-content: flex-start; }
+
+/* === ستون راست (تصویر) === */
+.from-zero-image-container {
+    flex: 1;
+    position: relative;
+    min-height: 500px;
+    order: 1; /* تصویر را به ستون اول میفرستیم */
+}
+.blue-bg-shape { position: absolute; top: 5%; left: 10%; width: 80%; height: 90%; background-color: var(--primary-blue); border-radius: 40px; z-index: 1; }
+.person-image { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 90%; max-width: 450px; z-index: 2; }
+
+/* آیکون‌های شناور */
+.floating-icon { position: absolute; z-index: 3; background-color: var(--secondary-bg); padding: 0.8rem; border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); width: 50px; animation: float 6s ease-in-out infinite; }
+.icon-1 { top: 5%; left: 30%; animation-delay: -2s; }
+.icon-2 { top: 15%; right: 10%; animation-delay: -4s; }
+.icon-3 { top: 30%; left: 5%; animation-delay: 0s; }
+.icon-4 { bottom: 35%; right: 5%; animation-delay: -5s; }
+.icon-5 { bottom: 20%; left: 15%; animation-delay: -1s; }
+.icon-6 { top: 40%; left: 45%; animation-delay: -3s; }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+/* === ریسپانسیو === */
+@media (max-width: 992px) {
+    .from-zero-wrapper {
+        flex-direction: column;
+    }
+    /* در موبایل، ترتیب DOM رعایت می‌شود. برای اینکه عکس بالا باشد، به آن order کوچکتر میدهیم */
+    .from-zero-text { order: 2; }
+    .from-zero-image-container { order: 1; margin-bottom: 3rem;}
+}
+@media (max-width: 576px) { .from-zero-text h2 { font-size: 2rem; } }
+/* ==================== From Zero to Hero Section (Final Version with Image BG) ==================== */
+.from-zero-section {
+    padding: 5rem 0;
+}
+.from-zero-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+/* === ستون راست (متن) === */
+.from-zero-text {
+    flex: 1;
+    text-align: right;
+    order: 2;
+}
+.from-zero-text h2 { font-size: 2.8rem; font-weight: 800; line-height: 1.5; margin-bottom: 1.5rem; }
+.from-zero-text p { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; max-width: 500px; margin-bottom: 2.5rem; }
+
+.features-list { list-style: none; padding: 0; margin-bottom: 3rem; }
+.features-list li svg { width: 24px; height: 24px; fill: var(--primary-blue); background-color: rgba(13, 110, 253, 0.1); border-radius: 50%; padding: 4px; }
+.from-zero-buttons { display: flex; gap: 1rem; justify-content: flex-start; }
+
+/* === ستون چپ (تصویر) === */
+.from-zero-image-container {
+    flex: 1;
+    position: relative;
+    min-height: 500px;
+    order: 1;
+}
+
+/* تصویر پس‌زمینه جدید */
+.lead-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* برای حفظ نسبت تصویر */
+    z-index: 1;
+}
+
+/* تصویر شخص (روی پس‌زمینه) */
+.person-image {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%; /* کمی کوچک‌تر تا بهتر در تصویر پس‌زمینه جا شود */
+    max-width: 400px;
+    z-index: 2; /* روی پس‌زمینه قرار می‌گیرد */
+}
+/*
+  تمام استایل‌های مربوط به .blue-bg-shape, .floating-icon و @keyframes float
+  به طور کامل حذف شده‌اند.
+*/
+
+/* === ریسپانسیو === */
+@media (max-width: 992px) {
+    .from-zero-wrapper {
+        flex-direction: column;
+    }
+    .from-zero-text { order: 2; text-align: center; } /* متن در موبایل وسط‌چین می‌شود */
+    .from-zero-buttons { justify-content: center; }
+    .from-zero-image-container { order: 1; margin-bottom: 3rem; }
+}
+@media (max-width: 576px) {
+    .from-zero-text h2 { font-size: 2rem; }
+    .from-zero-image-container { min-height: 400px; }
+}
+/* ==================== From Zero to Hero Section (FINAL - CORRECTED RESPONSIVE) ==================== */
+.from-zero-section {
+    padding: 5rem 0;
+}
+.from-zero-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+/* === ستون راست (متن) === */
+.from-zero-text {
+    flex: 1;
+    text-align: right;
+    order: 2; /* در دسکتاپ، ستون دوم (چپ) است */
+}
+.from-zero-text h2 { font-size: 2.8rem; font-weight: 800; line-height: 1.5; margin-bottom: 1.5rem; }
+.from-zero-text p { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; max-width: 500px; margin-bottom: 2.5rem; }
+
+.features-list { list-style: none; padding: 0; margin-bottom: 3rem; }
+.features-list li svg { width: 24px; height: 24px; fill: var(--primary-blue); background-color: rgba(13, 110, 253, 0.1); border-radius: 50%; padding: 4px; }
+.from-zero-buttons { display: flex; gap: 1rem; justify-content: flex-start; }
+
+/* === ستون چپ (تصویر) === */
+.from-zero-image-container {
+    flex: 1;
+    position: relative;
+    min-height: 500px;
+    order: 1; /* در دسکتاپ، ستون اول (راست) است */
+}
+.lead-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+}
+.person-image {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    max-width: 400px;
+    z-index: 2;
+}
+
+/* === ریسپانسیو (بخش اصلاح شده) === */
+@media (max-width: 992px) {
+    .from-zero-wrapper {
+        flex-direction: column;
+    }
+
+    /*
+      مهم‌ترین اصلاح: ترتیب نمایش در موبایل.
+      چون در HTML متن بعد از عکس آمده، به طور طبیعی متن پایین‌تر قرار می‌گیرد.
+      بنابراین، نیازی به order در حالت موبایل نیست.
+    */
+    .from-zero-text, .from-zero-image-container {
+        order: initial; /* ریست کردن order به حالت پیش‌فرض */
+    }
+
+    .from-zero-text {
+        text-align: center;
+    }
+    .from-zero-buttons {
+        justify-content: center;
+    }
+    .from-zero-image-container {
+        margin-bottom: 3rem;
+        width: 100%; /* اطمینان از گرفتن عرض کامل */
+    }
+}
+@media (max-width: 576px) {
+    .from-zero-text h2 { font-size: 2rem; }
+    .from-zero-image-container { min-height: 400px; }
+}
+/* --- THE FINAL, DEFINITIVE CORRECTION --- */
+
+.features-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    flex-direction: row-reverse; /* این خط کد، مشکل را به طور قطعی حل می‌کند */
+}
+/* ==================== From Zero to Hero Section (FINAL - DEFINITIVE - CORRECTED LIST) ==================== */
+.from-zero-section {
+    padding: 5rem 0;
+}
+.from-zero-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+/* === ستون راست (متن) === */
+.from-zero-text {
+    flex: 1;
+    text-align: right;
+    order: 2;
+}
+.from-zero-text h2 { font-size: 2.8rem; font-weight: 800; line-height: 1.5; margin-bottom: 1.5rem; }
+.from-zero-text p { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; max-width: 500px; margin-bottom: 2.5rem; }
+
+.features-list { list-style: none; padding: 0; margin-bottom: 3rem; }
+.features-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    flex-direction: row-reverse; /* این دستور چیدمان را معکوس و صحیح می‌کند */
+}
+.features-list li svg { width: 24px; height: 24px; fill: var(--primary-blue); background-color: rgba(13, 110, 253, 0.1); border-radius: 50%; padding: 4px; }
+.from-zero-buttons { display: flex; gap: 1rem; justify-content: flex-start; }
+
+/* === ستون چپ (تصویر) === */
+.from-zero-image-container {
+    flex: 1;
+    position: relative;
+    min-height: 500px;
+    order: 1;
+}
+.lead-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+}
+.person-image {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    max-width: 400px;
+    z-index: 2;
+}
+
+/* === ریسپانسیو === */
+@media (max-width: 992px) {
+    .from-zero-wrapper {
+        flex-direction: column;
+    }
+    .from-zero-text, .from-zero-image-container {
+        order: initial;
+    }
+    .from-zero-text {
+        text-align: center;
+    }
+    .from-zero-buttons {
+        justify-content: center;
+    }
+    .from-zero-image-container {
+        margin-bottom: 3rem;
+        width: 100%;
+    }
+}
+@media (max-width: 576px) {
+    .from-zero-text h2 { font-size: 2rem; }
+    .from-zero-image-container { min-height: 400px; }
+}
+/* ==================== Latest Blog Posts Section ==================== */
+.blog-section {
+    padding: 5rem 0;
+}
+
+.blog-wrapper {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* === Right Column: Blog List (می‌آید اول در HTML) === */
+.blog-list-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.blog-list-item {
+    display: flex;
+    gap: 1rem;
+    background-color: var(--secondary-bg);
+    border-radius: 16px;
+    padding: 1rem;
+    transition: transform 0.3s;
+}
+.blog-list-item:hover { transform: translateY(-5px); }
+.blog-item-image-link img {
+    width: 120px;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.blog-item-content { display: flex; flex-direction: column; }
+.blog-item-content h4 a { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+.blog-item-content p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0.75rem 0;
+    flex-grow: 1;
+}
+.blog-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+.blog-item-meta svg { width: 18px; height: 18px; fill: currentColor; }
+
+
+/* === Left Column: Featured Post (می‌آید دوم در HTML) === */
+.blog-featured-post {
+    flex: 1.5; /* فضای بیشتری به آن می‌دهیم */
+    background-color: var(--secondary-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s;
+}
+.blog-featured-post:hover { transform: translateY(-5px); }
+
+.featured-image-link img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+.featured-content { padding: 1.5rem; }
+.featured-content h3 a { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+.featured-content p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin: 1rem 0 1.5rem 0;
+}
+.featured-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.featured-meta svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* === Responsive for Blog Section === */
+@media (max-width: 992px) {
+    .blog-wrapper {
+        flex-direction: column;
+    }
+
+    /* خلاقیت ریسپانسیو: مقاله ویژه اول نمایش داده می‌شود */
+    .blog-featured-post {
+        order: 1;
+    }
+    .blog-list-column {
+        order: 2;
+    }
+}
+/* ==================== Latest Blog Posts Section (FINAL CORRECTED VERSION) ==================== */
+.blog-section {
+    padding: 5rem 0;
+}
+
+.blog-wrapper {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* === Featured Post (First in DOM -> will be on the RIGHT) === */
+.blog-featured-post {
+    flex: 1.5; /* فضای بیشتری به آن می‌دهیم */
+    background-color: var(--secondary-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s;
+}
+.blog-featured-post:hover { transform: translateY(-5px); }
+.featured-image-link img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.featured-content { padding: 1.5rem; }
+.featured-content h3 a { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+.featured-content p { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; margin: 1rem 0 1.5rem 0; }
+.featured-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--text-secondary); }
+.featured-meta svg { width: 20px; height: 20px; fill: currentColor; }
+
+
+/* === Blog List (Second in DOM -> will be on the LEFT) === */
+.blog-list-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.blog-list-item {
+    display: flex;
+    gap: 1rem;
+    background-color: var(--secondary-bg);
+    border-radius: 16px;
+    padding: 1rem;
+    transition: transform 0.3s;
+}
+.blog-list-item:hover { transform: translateY(-5px); }
+.blog-item-image-link img { width: 120px; height: 100%; object-fit: cover; border-radius: 12px; }
+.blog-item-content { display: flex; flex-direction: column; }
+.blog-item-content h4 a { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+.blog-item-content p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin: 0.75rem 0; flex-grow: 1; }
+.blog-item-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-secondary); }
+.blog-item-meta svg { width: 18px; height: 18px; fill: currentColor; }
+
+
+/* === Responsive for Blog Section === */
+@media (max-width: 992px) {
+    .blog-wrapper {
+        flex-direction: column;
+    }
+    /*
+      چون در HTML مقاله ویژه اول آمده، در حالت ستونی به طور خودکار بالا قرار می‌گیرد.
+      نیازی به استفاده از 'order' نیست.
+    */
+}

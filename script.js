@@ -152,3 +152,28 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+// ====== Swiper for Full-Width Promo Section ======
+document.addEventListener('DOMContentLoaded', () => {
+    // ... کدهای قبلی برای تمام بخش‌ها اینجا هستند ...
+
+    // کد جدید برای اسلایدر پرومو
+    const promoSwiper = new Swiper('.promo-slider', {
+        loop: true,
+        effect: 'fade', // افکت محو شدن برای زیبایی بیشتر
+        fadeEffect: {
+            crossFade: true
+        },
+
+        // پخش خودکار
+        autoplay: {
+            delay: 5000, // هر 5 ثانیه
+            disableOnInteraction: false,
+        },
+
+        // دکمه‌های صفحه‌بندی
+        pagination: {
+            el: '.promo-pagination-external',
+            clickable: true,
+        },
+    });
+});
