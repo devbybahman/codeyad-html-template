@@ -719,3 +719,121 @@ body.light-theme .nav-button {
 body.light-theme .nav-button {
     color: var(--text-primary);
 }
+/* ==================== Categories Section ==================== */
+.categories-section {
+    padding: 5rem 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+}
+
+.category-card {
+    position: relative;
+    background-color: var(--secondary-bg);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-secondary);
+    text-decoration: none;
+    min-height: 150px;
+    transition: all 0.3s ease-in-out;
+}
+
+.category-card img {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 1rem;
+    filter: grayscale(1) brightness(1.5); /* آیکون‌ها در حالت عادی خاکستری هستند */
+    transition: filter 0.3s ease-in-out;
+}
+
+.category-card span {
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* Hover Effect */
+.category-card:hover {
+    transform: translateY(-8px);
+    color: var(--text-primary);
+}
+
+.category-card:hover img {
+    filter: grayscale(0) brightness(1); /* در حالت هاور رنگی میشوند */
+}
+
+/* Hover آبی رنگ */
+.category-card.category-card--hover-blue:hover {
+    background-color: var(--primary-blue);
+}
+
+.category-card.category-card--hover-blue:hover img {
+    filter: brightness(0) invert(1); /* آیکون را سفید میکند */
+}
+
+/* استایل کارت ویژه کدیاد پلاس */
+.category-card--plus .plus-icon {
+    position: absolute;
+    top: 10px;
+    left: 15px; /* برای RTL در سمت چپ */
+    color: #ff9f43; /* رنگ نارنجی */
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* ==================== Responsive For Categories Section ==================== */
+@media (max-width: 1200px) {
+    .categories-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* چیدمان دو ستونی مطابق تصویر ریسپانسیو شما */
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .categories-grid {
+        gap: 0.75rem;
+    }
+    .category-card {
+        padding: 1rem 0.5rem;
+        min-height: 130px;
+    }
+}
