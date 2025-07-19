@@ -1,0 +1,438 @@
+/* ==================== General Styles & Variables ==================== */
+:root {
+    --primary-blue: #0d6efd;
+    --dark-bg: #202428;
+    --light-bg: #2c3136;
+    --text-light: #f8f9fa;
+    --text-muted: #adb5bd;
+    --border-color: #495057;
+    --slider-bg: #d9a384;
+    --slider-text-bg: #c19277;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* ==================== Header ==================== */
+/* Top Banner */
+.top-banner {
+    background-color: var(--primary-blue);
+    padding: 0.5rem 0;
+    color: white;
+}
+
+.banner-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.banner-content p {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.special-offer {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    margin-right: 0.5rem;
+}
+
+.cake-icon {
+    width: 50px;
+}
+
+.countdown {
+    display: flex;
+    flex-direction: row-reverse; /* برای نمایش درست از راست به چپ */
+    gap: 1rem;
+}
+
+.time-box {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.time-box span {
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: block;
+}
+
+/* Main Navigation */
+.main-nav {
+    background-color: var(--dark-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-right, .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.theme-toggle { display: flex; align-items: center; gap: 0.5rem; }
+.switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #555; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--light-bg); }
+input:checked + .slider:before { background-color: #222; transform: translateX(18px); }
+.sun-icon { color: #f39c12; }
+
+.nav-button {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.search-container {
+    position: relative;
+}
+
+.search-container input {
+    background-color: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.6rem 1rem 0.6rem 2.5rem; /* پدینگ برای آیکون اصلاح شد */
+    color: var(--text-light);
+    font-family: inherit;
+    width: 250px;
+}
+.search-container input::placeholder { color: #888; text-align: right;}
+.search-icon { position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); }
+
+.nav-links a { font-size: 0.9rem; color: var(--text-muted); transition: color 0.3s; }
+.nav-links a:hover { color: var(--text-light); }
+
+.login-button {
+    border: 1px solid var(--border-color);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+.login-button:hover { background-color: var(--light-bg); }
+
+/* ==================== Hero Section ==================== */
+.hero-section {
+    padding: 5rem 0;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+/* Right Column (Text) */
+.hero-text {
+    flex: 1;
+}
+
+.hero-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.hero-text h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+}
+
+.highlight-text {
+    color: var(--primary-blue);
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: white;
+    flex-direction: row-reverse; /* برای قرارگیری آیکون در سمت چپ */
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4); }
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+}
+.btn-secondary:hover { background-color: var(--light-bg); border-color: var(--light-bg); }
+
+.hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.stat-item div { display: flex; flex-direction: column; }
+.stat-number { font-size: 1.4rem; font-weight: 700; }
+.stat-label { font-size: 0.9rem; color: var(--text-muted); }
+
+/* Left Column (Slider) */
+.hero-slider {
+    flex-basis: 45%;
+    position: relative;
+    background-color: var(--slider-bg);
+    border-radius: 20px;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.slider-background-text {
+    position: absolute;
+    font-size: 8rem;
+    font-weight: 900;
+    color: var(--slider-text-bg);
+    user-select: none;
+    z-index: 1;
+}
+
+.slider-character {
+    position: absolute;
+    bottom: -15px; /* Pull it slightly down */
+    width: 100%;
+    max-width: 100%;
+    z-index: 2;
+}
+
+.slider-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.slider-title-top {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #4b3a2f;
+}
+
+.laptop-logo {
+    position: absolute;
+    top: 59%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #333;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 0.3rem;
+}
+
+.slider-title-bottom {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #4b3a2f;
+    margin-bottom: 3.5rem;
+}
+
+.slider-nav {
+    position: absolute;
+    bottom: 1rem;
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 0.5rem;
+}
+
+.slider-nav button {
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: background-color 0.3s;
+}
+.slider-nav button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+/* ==================== General Styles & Variables ==================== */
+:root {
+    /* Dark Theme (Default) */
+    --primary-blue: #0d6efd;
+    --main-bg: #202428;
+    --secondary-bg: #2c3136;
+    --text-primary: #f8f9fa;
+    --text-secondary: #adb5bd;
+    --border-color: #495057;
+    --slider-bg: #d9a384;
+    --slider-text-bg: #c19277;
+}
+
+/* Light Theme Variables */
+body.light-theme {
+    --main-bg: #f8f9fa;
+    --secondary-bg: #e9ecef;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --border-color: #dee2e6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background-color: var(--main-bg);
+    color: var(--text-primary);
+    transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden;
+}
+
+/* ... بقیه استایل‌ها ... */
+
+/* Main Navigation */
+.main-nav {
+    background-color: var(--main-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* ... */
+.theme-toggle { display: flex; align-items: center; gap: 0.5rem; }
+.switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--secondary-bg); transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: var(--text-secondary); transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--primary-blue); }
+input:checked + .slider:before { transform: translateX(20px); background-color: white; }
+.sun-icon { color: #f39c12; font-size: 1.2rem; }
+
+.search-container input {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    /* ... بقیه استایل‌های اینپوت ... */
+}
+.search-icon { color: var(--text-secondary); }
+
+.nav-links a { color: var(--text-secondary); }
+.nav-links a:hover { color: var(--text-primary); }
+
+.login-button {
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+.login-button:hover { background-color: var(--secondary-bg); }
+
+.hero-subtitle { color: var(--text-secondary); }
+.hero-description { color: var(--text-secondary); }
+
+.btn-secondary {
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+.btn-secondary:hover { background-color: var(--secondary-bg); }
+
+.hero-stats {
+    border-top: 1px solid var(--border-color);
+}
+
+.stat-item { color: var(--text-secondary); }
+.stat-number { color: var(--text-primary); }
+
+
+/* (تمام کدهای CSS قبلی را اینجا کپی کنید و فقط بخش‌های بالا را تغییر دهید یا اضافه کنید) */
+/* برای سادگی، می‌توانید کل CSS بالا را جایگزین CSS قبلی کنید */
