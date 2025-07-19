@@ -227,3 +227,60 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+
+
+
+
+
+// ====== Login/Signup Modal Logic ======
+document.addEventListener('DOMContentLoaded', () => {
+    // ... تمام کدهای قبلی شما اینجا هستند ...
+
+    const openModalBtns = document.querySelectorAll('.open-login-modal-btn');
+    const closeModalBtn = document.getElementById('modal-close-btn');
+    const loginModal = document.getElementById('login-modal');
+    const modalOverlay = loginModal.querySelector('.modal-overlay');
+
+    const emailTabBtn = document.getElementById('email-tab-btn');
+    const mobileTabBtn = document.getElementById('mobile-tab-btn');
+    const inputLabel = document.getElementById('input-label');
+    const loginInput = document.getElementById('login-input');
+
+    // Function to open the modal
+    const openModal = () => {
+        loginModal.classList.add('visible');
+    };
+
+    // Function to close the modal
+    const closeModal = () => {
+        loginModal.classList.remove('visible');
+    };
+
+    // Event listeners to open modal
+    openModalBtns.forEach(btn => btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal();
+    }));
+
+    // Event listeners to close modal
+    closeModalBtn.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', closeModal);
+
+    // Tab switching logic
+    emailTabBtn.addEventListener('click', () => {
+        mobileTabBtn.classList.remove('active');
+        emailTabBtn.classList.add('active');
+        inputLabel.textContent = 'ایمیل';
+        loginInput.type = 'email';
+        loginInput.placeholder = 'example@domain.com';
+    });
+
+    mobileTabBtn.addEventListener('click', () => {
+        emailTabBtn.classList.remove('active');
+        mobileTabBtn.classList.add('active');
+        inputLabel.textContent = 'شماره همراه';
+        loginInput.type = 'tel';
+        loginInput.placeholder = '۰۹۱۲۳۴۵۶۷۸۹';
+    });
+});

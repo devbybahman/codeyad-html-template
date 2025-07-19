@@ -62,7 +62,7 @@
             </div>
             <!-- بخش سمت چپ نوبار -->
             <div class="nav-left">
-                <a href="#" class="login-button">
+                <a href="#" class="login-button open-login-modal-btn">
                     <!-- رنگ این آیکون اصلاح شد -->
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 17L15 12L10 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                     ورود یا ثبت نام
@@ -106,7 +106,7 @@
                 <span class="slider"></span>
             </label>
         </div>
-        <a href="#" class="mobile-login-link">
+        <a href="#" class="mobile-login-link open-login-modal-btn">
             ورود به حساب
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 17L15 12L10 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </a>
@@ -1451,5 +1451,34 @@
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="script.js"></script>
+<!-- ==================== Login/Signup Modal ==================== -->
+<div id="login-modal" class="login-modal-container">
+    <div class="modal-overlay"></div>
+    <div class="modal-box">
+        <button id="modal-close-btn" class="modal-close-btn" aria-label="بستن">×</button>
+        <img src="https://codeyad.com/images/logo.png" alt="کدیاد" class="modal-logo">
+        <h3 class="modal-title">ورود یا ثبت نام</h3>
+
+        <div class="tab-container">
+            <button id="email-tab-btn" class="tab-btn active">ایمیل و رمز عبور</button>
+            <button id="mobile-tab-btn" class="tab-btn">شماره همراه</button>
+        </div>
+
+        <form class="modal-form">
+            <label id="input-label" for="login-input">ایمیل</label>
+            <input type="email" id="login-input" placeholder="example@domain.com">
+
+            <button type="submit" class="btn btn-primary modal-submit-btn">ادامه</button>
+            <button type="button" class="btn btn-secondary google-btn">
+                ادامه با حساب گوگل
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+            </button>
+        </form>
+
+        <p class="modal-terms">
+            ورود یا ثبت‌نام شما به منزله‌ی پذیرش تمامی <a href="#">قوانین و مقررات</a> مجموعه‌ی کدیاد خواهد بود!
+        </p>
+    </div>
+</div>
 </body>
 </html>
