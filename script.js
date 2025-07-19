@@ -177,3 +177,34 @@ document.addEventListener('DOMContentLoaded', () => {
         },
     });
 });
+// ====== FAQ Accordion Logic ======
+document.addEventListener('DOMContentLoaded', () => {
+    // ... تمام کدهای قبلی شما اینجا هستند ...
+
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        const icon = item.querySelector('.faq-icon');
+
+        question.addEventListener('click', () => {
+            const currentlyActive = document.querySelector('.faq-item.active');
+
+            // اگر آیتمی باز است و آن آیتم، آیتم فعلی نیست، آن را ببند
+            if (currentlyActive && currentlyActive !== item) {
+                currentlyActive.classList.remove('active');
+                currentlyActive.querySelector('.faq-icon').textContent = '+';
+            }
+
+            // آیتم فعلی را باز یا بسته کن
+            item.classList.toggle('active');
+
+            // آیکون را تغییر بده
+            if (item.classList.contains('active')) {
+                icon.textContent = '−'; // Minus sign
+            } else {
+                icon.textContent = '+';
+            }
+        });
+    });
+});

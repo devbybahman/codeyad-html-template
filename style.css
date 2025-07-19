@@ -1684,3 +1684,64 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
       نیازی به استفاده از 'order' نیست.
     */
 }
+/* ==================== FAQ Section ==================== */
+.faq-section {
+    padding: 5rem 0;
+}
+.faq-header {
+    margin-bottom: 2rem;
+    text-align: right; /* راست‌چین برای RTL */
+}
+.faq-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+.faq-header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.faq-accordion {
+    border-top: 1px solid var(--border-color);
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.faq-question {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 1.5rem 0;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.faq-icon {
+    font-size: 2rem;
+    color: var(--primary-blue);
+    font-weight: 300;
+    transition: transform 0.3s ease-in-out;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    transition: max-height 0.4s ease-out, padding 0.3s ease-out;
+}
+.faq-answer p {
+    padding-bottom: 1.5rem;
+}
+
+/* --- Active State --- */
+.faq-item.active .faq-answer {
+    max-height: 200px; /* یک ارتفاع حداکثری برای نمایش محتوا */
+}
+.faq-item.active .faq-icon {
+    transform: rotate(180deg);
+}
