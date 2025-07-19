@@ -841,3 +841,206 @@ body.light-theme .nav-button {
 .category-card:hover {
     background-color: var(--primary-blue); /* پس‌زمینه را آبی کن */
 }
+/* ==================== Latest Courses Section (Final Unified Card Design) ==================== */
+.latest-courses-section { padding: 5rem 0; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.section-header h2 { font-size: 1.8rem; font-weight: 700; }
+.slider-nav { display: flex; gap: 0.5rem; }
+.nav-arrow { background-color: var(--secondary-bg); border: 1px solid var(--border-color); color: var(--text-secondary); width: 40px; height: 40px; border-radius: 8px; font-size: 1.5rem; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; }
+.nav-arrow:hover { background-color: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+.latest-courses-prev { transform: scaleX(-1); }
+
+/* === Course Card Styles (Final Unified Version) === */
+.course-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: var(--text-primary);
+    background-color: var(--secondary-bg); /* مهم: کل کارت یکپارچه شد */
+    border-radius: 16px;
+    overflow: hidden; /* مهم: برای گرد شدن گوشه عکس */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.course-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card-image-container img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    /* مهم: حذف شد تا کارت یکپارچه شود */
+    /* background-color, border-radius, margin-top */
+}
+
+.card-meta-top {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+.meta-icon {
+    width: 24px;
+    height: 24px;
+    padding: 4px;
+    border-radius: 6px;
+    background-color: var(--main-bg);
+}
+.course-level {
+    font-size: 0.8rem;
+    color: var(--primary-blue);
+    background-color: rgba(13, 110, 253, 0.1);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.course-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.6;
+    min-height: 3.2em;
+    margin-bottom: 0.75rem;
+}
+
+.card-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 0;
+}
+
+.card-meta-middle {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    padding: 0.75rem 0;
+    min-height: 50px; /* برای یکسان سازی ارتفاع حتی اگر خالی باشد */
+}
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.info-item svg { width: 18px; height: 18px; fill: currentColor; }
+
+.card-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.75rem;
+}
+
+.price-section {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-direction: row-reverse;
+}
+.final-price { font-size: 1.2rem; font-weight: bold; }
+.final-price small { font-size: 0.8rem; margin-right: 0.25rem; }
+.price-section del { color: var(--text-secondary); font-size: 0.9rem; }
+
+.discount-tag {
+    background-color: rgba(255, 159, 67, 0.15); /* رنگ نارنجی کم‌رنگ */
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+}
+.discount-tag .percent { color: #ff9f43; font-weight: bold; font-size: 1rem; }
+.discount-tag span:not(.percent) { font-size: 0.7rem; color: var(--text-secondary); }
+
+/* Swiper Specifics */
+.latest-courses-slider { padding-bottom: 1rem; }
+/* ==================== Suggestions Section ==================== */
+.suggestions-section {
+    padding: 5rem 0;
+}
+
+.suggestions-wrapper {
+    display: grid;
+    /* ستون اول (کارت ثابت) عرض ثابت و ستون دوم (اسلایدر) بقیه فضا را می‌گیرد */
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+}
+
+/* Static Suggestion Card */
+.static-suggestion-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+}
+
+.suggestion-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    transition: transform 0.4s ease;
+}
+.static-suggestion-card:hover .suggestion-bg-img {
+    transform: scale(1.05);
+}
+
+.suggestion-overlay-text {
+    position: relative;
+    z-index: 2;
+    padding: 1rem;
+    background-color: rgba(0,0,0,0.2); /* یک لایه تیره برای خوانایی بهتر متن */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.suggestion-overlay-text h3 {
+    font-size: 2rem;
+    font-weight: 500;
+}
+.suggestion-overlay-text h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+/* Swiper for Suggestions */
+.suggestions-slider {
+    width: 100%;
+}
+
+/* --- Responsive for Suggestions Section --- */
+@media (max-width: 992px) {
+    .suggestions-wrapper {
+        grid-template-columns: 1fr; /* در تبلت و موبایل تک ستونی می‌شود */
+    }
+
+    .static-suggestion-card {
+        height: 200px; /* یک ارتفاع ثابت برای حالت موبایل */
+        margin-bottom: 1.5rem; /* فاصله از اسلایدر زیرین */
+    }
+}

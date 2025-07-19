@@ -72,3 +72,83 @@ function closeMenu() {
 if (hamburgerBtn) hamburgerBtn.addEventListener('click', openMenu);
 if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
 if (menuOverlay) menuOverlay.addEventListener('click', closeMenu);
+// ====== Swiper for Latest Courses ======
+document.addEventListener('DOMContentLoaded', () => {
+    // ... کدهای قبلی تم و منو اینجا هستند ...
+
+    // کد جدید برای اسلایدر
+    const swiper = new Swiper('.latest-courses-slider', {
+        // Optional parameters
+        direction: 'horizontal',
+        loop: true,
+
+        // Navigation arrows
+        navigation: {
+            nextEl: '.latest-courses-next',
+            prevEl: '.latest-courses-prev',
+        },
+
+        // Responsive breakpoints
+        breakpoints: {
+            // when window width is >= 320px
+            320: {
+                slidesPerView: 1.5,
+                spaceBetween: 16
+            },
+            // when window width is >= 576px
+            576: {
+                slidesPerView: 2,
+                spaceBetween: 20
+            },
+            // when window width is >= 768px
+            768: {
+                slidesPerView: 2.5,
+                spaceBetween: 24
+            },
+            // when window width is >= 1200px
+            1200: {
+                slidesPerView: 3.5,
+                spaceBetween: 24
+            }
+        }
+    });
+});
+// ====== Swiper for Suggestions Section ======
+document.addEventListener('DOMContentLoaded', () => {
+    // ... کدهای قبلی تم، منو و اسلایدر "آخرین بروزرسانی‌ها" اینجا هستند ...
+
+    // کد جدید برای اسلایدر پیشنهادات
+    const suggestionsSwiper = new Swiper('.suggestions-slider', {
+        loop: true,
+        // این اسلایدر دکمه ندارد و فقط با کشیدن حرکت می‌کند
+
+        // Responsive breakpoints
+        breakpoints: {
+            320: {
+                slidesPerView: 1.5,
+                spaceBetween: 16
+            },
+            576: {
+                slidesPerView: 2,
+                spaceBetween: 20
+            },
+            768: {
+                slidesPerView: 2.5,
+                spaceBetween: 24
+            },
+            // در حالت دسکتاپ به خاطر وجود کارت ثابت، تعداد کمتری نمایش میدهیم
+            992: {
+                slidesPerView: 2.5,
+                spaceBetween: 24
+            },
+            1200: {
+                slidesPerView: 3.5,
+                spaceBetween: 24
+            },
+            1400: {
+                slidesPerView: 3.5,
+                spaceBetween: 24
+            }
+        }
+    });
+});
