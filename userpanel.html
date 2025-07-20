@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد - کدیاد</title>
+  <!-- لینک به همان فایل استایل قبلی -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+<header>
+  <!-- Top Banner -->
+  <div class="top-banner">
+    <div class="container banner-content">
+      <!-- این بخش اول در کد می‌آید تا در سمت راست صفحه قرار بگیرد -->
+      <div class="countdown">
+        <div class="time-box"><span>۳</span> روز</div>
+        <div class="time-box"><span>۷</span> ساعت</div>
+        <div class="time-box"><span>۸</span> دقیقه</div>
+        <div class="time-box"><span>۵۶</span> ثانیه</div>
+      </div>
+      <!-- این بخش دوم در کد می‌آید تا در وسط قرار بگیرد -->
+      <p>تولد کدیاد شروع شد! <a href="#" class="special-offer">تا ۷۰٪ تخفیف ویژه</a></p>
+      <!-- این بخش سوم در کد می‌آید تا در سمت چپ صفحه قرار بگیرد -->
+      <img src="https://codeyad.com/static/symbol.webp" alt="تخفیف تولد کدیاد" class="cake-icon">
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <nav class="main-nav">
+    <div class="container nav-content">
+      <!-- بخش سمت راست نوبار -->
+      <div class="nav-right">
+        <a href="#" class="logo"><img style=" max-width: 87px;" src="https://codeyad.com/images/logo.png"></a>
+        <div class="theme-toggle">
+          <label class="switch">
+            <input type="checkbox" checked id="theme-toggle-checkbox">
+            <span class="slider"></span>
+          </label>
+          <span class="sun-icon">☀️</span> <!-- آیکون خورشید در سمت چپ سوئیچ قرار می‌گیرد -->
+        </div>
+        <a href="#" class="nav-button category-button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 3H3V10H10V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 3H14V10H21V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 14H14V21H21V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 14H3V21H10V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          دسته بندی دوره ها
+        </a>
+        <div class="search-container">
+          <input type="text" placeholder="... جستجو">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 21L16.65 16.65" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+
+        </div>
+        <ul class="nav-links">
+          <li><a href="#">پرسش و پاسخ</a></li>
+          <li><a href="#">مسیرهای یادگیری</a></li>
+          <li><a href="#">بلاگ کدیاد</a></li>
+        </ul>
+      </div>
+      <!-- بخش سمت چپ نوبار -->
+      <div class="nav-left">
+        <a href="#" class="login-button open-login-modal-btn">
+          <!-- رنگ این آیکون اصلاح شد -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 17L15 12L10 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          ورود یا ثبت نام
+        </a>
+      </div>
+      <!-- ===== آیکون‌های هدر موبایل (در دسکتاپ مخفی است) ===== -->
+      <a href="#" class="logo-mobile"><img style=" max-width: 87px;" src="https://codeyad.com/images/logo.png"></a>
+      <div class="mobile-nav-icons">
+        <button class="mobile-search-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <button id="hamburger-btn" class="hamburger-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+<!-- ===== سایدبار منوی موبایل (در دسکتاپ مخفی است) ===== -->
+<div id="menu-overlay" class="menu-overlay"></div>
+<div id="mobile-menu" class="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="#" class="logo"><img style=" max-width: 87px;" src="https://codeyad.com/images/logo.png"></a>
+    <button id="close-menu-btn" class="close-menu-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </button>
+  </div>
+  <ul class="mobile-menu-links">
+    <li><a href="#">دوره ها</a></li>
+    <li><a href="#">مقالات</a></li>
+    <li><a href="#">مدرسین</a></li>
+    <li><a href="#">مسیر های یادگیری</a></li>
+    <li><a href="#">پرسش و پاسخ</a></li>
+    <li><a href="#">درباره ما</a></li>
+  </ul>
+  <div class="mobile-menu-footer">
+    <div class="mobile-theme-toggle">
+      <span>تغییر تم</span>
+      <label class="switch">
+        <input type="checkbox" id="mobile-theme-toggle-checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <a href="#" class="mobile-login-link open-login-modal-btn">
+      ورود به حساب
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 17L15 12L10 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </a>
+  </div>
+</div>
+
+<main class="dashboard-main">
+  <div class="container">
+    <div class="dashboard-wrapper">
+
+      <!-- ===== Right Column (Sidebar Menu) - اول در HTML برای RTL ===== -->
+      <aside class="dashboard-sidebar">
+        <h2 class="sidebar-title">داشبورد</h2>
+
+        <div class="gem-card">
+          <div class="gem-card-header">
+            <div class="gem-info">
+              <span>کدیاد جم</span>
+              <div><svg viewBox="0 0 24 24"><path d="M12,15.39L8.24,17.66L9.23,13.38L5.91,10.5L10.29,10.13L12,6.09L13.71,10.13L18.09,10.5L14.77,13.38L15.76,17.66M22,9.24L14.81,8.63L12,2L9.19,8.63L2,9.24L7.45,13.97L5.82,21L12,17.27L18.18,21L16.54,13.97L22,9.24Z" /></svg> <span>۰</span></div>
+            </div>
+            <button class="gem-back-btn">‹</button>
+          </div>
+          <div class="gem-card-actions">
+            <button class="gem-plus-btn">اشتراک کدیاد پلاس</button>
+            <button class="gem-buy-btn">خرید اشتراک</button>
+          </div>
+        </div>
+
+        <nav class="dashboard-nav">
+          <ul>
+            <li><a href="#" class="active"><svg viewBox="0 0 24 24"><path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" /></svg> <span>داشبورد</span></a></li>
+            <li><a href="#"><svg viewBox="0 0 24 24"><path d="M12,3L2,12H5V20H19V12H22L12,3Z" /></svg> <span>دوره های من</span></a></li>
+            <li><a href="#"><svg viewBox="0 0 24 24"><path d="M10,17L15,12L10,7V17Z" /></svg> <span>دستگاه های فعال</span></a></li>
+            <li><a href="#"><svg viewBox="0 0 24 24"><path d="M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8Z" /></svg> <span>کیف پول</span></a></li>
+            <li><a href="#"><svg viewBox="0 0 24 24"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" /></svg> <span>ویرایش حساب</span></a></li>
+            <li><a href="#"><svg viewBox="0 0 24 24"><path d="M12,17A2,2 0 0,0 14,15A2,2 0 0,0 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z" /></svg> <span>تغییر کلمه عبور</span></a></li>
+            <li><a href="#"><svg viewBox="0 0 24 24"><path d="M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2Z" /></svg> <span>گفتگو ها</span></a></li>
+            <li><a href="#" class="logout-link"><svg viewBox="0 0 24 24"><path d="M16,17V14H9V10H16V7L21,12L16,17M14,2A2,2 0 0,1 16,4V6H14V4H5V20H14V18H16V20A2,2 0 0,1 14,22H5A2,2 0 0,1 3,20V4A2,2 0 0,1 5,2H14Z" /></svg> <span>خروج از حساب کاربری</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- ===== Left Column (Main Content) - دوم در HTML برای RTL ===== -->
+      <div class="dashboard-content">
+        <div class="dashboard-banner">
+          <p>با تکمیل اطلاعات کاربری، ۵۰ کدیاد جم هدیه بگیرید!</p>
+          <a href="#" class="btn btn-secondary">تکمیل اطلاعات کاربری ‹</a>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="profile-summary-card">
+            <div class="avatar-placeholder"></div>
+            <div class="profile-info">
+              <span class="phone-number">۰۹۹۲۶۴۲۲۱۰۲</span>
+              <span class="status-tag">دانشجو</span>
+            </div>
+            <div class="courses-count">
+              <span>۱۴</span>
+              <svg viewBox="0 0 24 24"><path d="M18,16H16V15H18M18,14H16V13H18M18,12H16V11H18M18,10H16V9H18M16,7H8A2,2 0 0,0 6,9V19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V9A2,2 0 0,0 16,7Z" /></svg>
+              <small>دوره تهیه شده</small>
+            </div>
+          </div>
+
+          <div class="token-info-card">
+            <p>درصورت خرید دوره متخصص فرانت اند، میتوانید توکن اسپات پلیر را از لینک زیر دریافت کنید</p>
+            <a href="#" class="btn btn-primary">مشاهده</a>
+          </div>
+        </div>
+
+
+        <section class="latest-courses-section">
+          <div class="container">
+            <div class="section-header">
+              <h2>آخرین به روزرسانی ها</h2>
+
+            </div>
+
+            <!-- Swiper -->
+            <div class="swiper latest-courses-slider">
+              <div class="swiper-wrapper">
+
+                <!-- Slide 1: Kotlin (New example based on your image) -->
+                <div class="swiper-slide">
+                  <a href="#" class="course-card">
+                    <div class="card-image-container">
+                      <img src="https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/1f796571-eb4d-4b82-acb7-7bab20b7e7fa.webp" alt="آموزش کاتلین">
+                    </div>
+                    <div class="card-content">
+                      <div class="card-meta-top">
+                        <span class="course-level">مقدماتی تا پیشرفته</span>
+                        <img class="meta-icon" src="https://codeyad.com/images/refresh.svg" alt="icon">
+                      </div>
+                      <h3 class="course-title">آموزش جامع زبان کاتلین (Kotlin) به صورت پروژه محور...</h3>
+                      <hr class="card-divider">
+                      <div class="card-meta-middle">
+                        <!-- این کارت اطلاعات مدرس و زمان ندارد، پس این بخش خالی است -->
+                      </div>
+                      <hr class="card-divider">
+                      <div class="card-footer">
+                        <div class="discount-tag">
+                          <span class="percent">۶۰٪</span>
+                          <span>تخفیف</span>
+                        </div>
+                        <div class="price-section">
+                          <del>۴۹۹,۰۰۰</del>
+                          <div class="final-price">
+                            <span>۱۹۹,۰۰۰</span><small>تومان</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <!-- Slide 2: Laravel (Updated to new structure) -->
+                <div class="swiper-slide">
+                  <a href="#" class="course-card">
+                    <div class="card-image-container">
+                      <img src="https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp" alt="آموزش لاراول">
+                    </div>
+                    <div class="card-content">
+                      <div class="card-meta-top">
+                        <span class="course-level">مقدماتی تا پیشرفته</span>
+                        <img class="meta-icon" src="https://codeyad.com/images/level.svg" alt="icon">
+                        <img class="meta-icon" src="https://codeyad.com/images/books.svg" alt="icon">
+                      </div>
+                      <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
+                      <hr class="card-divider">
+                      <div class="card-meta-middle">
+                        <div class="info-item">
+                          <span>سید ایمان هاشمی</span>
+                          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                        </div>
+                        <div class="info-item">
+                          <span>۶۳ : ۳۰ : ۳۶</span>
+                          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                        </div>
+                      </div>
+                      <hr class="card-divider">
+                      <div class="card-footer">
+                        <div class="discount-tag">
+                          <span class="percent">۶۰٪</span>
+                          <span>تخفیف</span>
+                        </div>
+                        <div class="price-section">
+                          <del>۲,۵۰۰,۰۰۰</del>
+                          <div class="final-price">
+                            <span>۱,۰۰۰,۰۰۰</span><small>تومان</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#" class="course-card">
+                    <div class="card-image-container">
+                      <img src="https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp" alt="آموزش لاراول">
+                    </div>
+                    <div class="card-content">
+                      <div class="card-meta-top">
+                        <span class="course-level">مقدماتی تا پیشرفته</span>
+                        <img class="meta-icon" src="https://codeyad.com/images/level.svg" alt="icon">
+                        <img class="meta-icon" src="https://codeyad.com/images/books.svg" alt="icon">
+                      </div>
+                      <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
+                      <hr class="card-divider">
+                      <div class="card-meta-middle">
+                        <div class="info-item">
+                          <span>سید ایمان هاشمی</span>
+                          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                        </div>
+                        <div class="info-item">
+                          <span>۶۳ : ۳۰ : ۳۶</span>
+                          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                        </div>
+                      </div>
+                      <hr class="card-divider">
+                      <div class="card-footer">
+                        <div class="discount-tag">
+                          <span class="percent">۶۰٪</span>
+                          <span>تخفیف</span>
+                        </div>
+                        <div class="price-section">
+                          <del>۲,۵۰۰,۰۰۰</del>
+                          <div class="final-price">
+                            <span>۱,۰۰۰,۰۰۰</span><small>تومان</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#" class="course-card">
+                    <div class="card-image-container">
+                      <img src="https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp" alt="آموزش لاراول">
+                    </div>
+                    <div class="card-content">
+                      <div class="card-meta-top">
+                        <span class="course-level">مقدماتی تا پیشرفته</span>
+                        <img class="meta-icon" src="https://codeyad.com/images/level.svg" alt="icon">
+                        <img class="meta-icon" src="https://codeyad.com/images/books.svg" alt="icon">
+                      </div>
+                      <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
+                      <hr class="card-divider">
+                      <div class="card-meta-middle">
+                        <div class="info-item">
+                          <span>سید ایمان هاشمی</span>
+                          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                        </div>
+                        <div class="info-item">
+                          <span>۶۳ : ۳۰ : ۳۶</span>
+                          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                        </div>
+                      </div>
+                      <hr class="card-divider">
+                      <div class="card-footer">
+                        <div class="discount-tag">
+                          <span class="percent">۶۰٪</span>
+                          <span>تخفیف</span>
+                        </div>
+                        <div class="price-section">
+                          <del>۲,۵۰۰,۰۰۰</del>
+                          <div class="final-price">
+                            <span>۱,۰۰۰,۰۰۰</span><small>تومان</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#" class="course-card">
+                    <div class="card-image-container">
+                      <img src="https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp" alt="آموزش لاراول">
+                    </div>
+                    <div class="card-content">
+                      <div class="card-meta-top">
+                        <span class="course-level">مقدماتی تا پیشرفته</span>
+                        <img class="meta-icon" src="https://codeyad.com/images/level.svg" alt="icon">
+                        <img class="meta-icon" src="https://codeyad.com/images/books.svg" alt="icon">
+                      </div>
+                      <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
+                      <hr class="card-divider">
+                      <div class="card-meta-middle">
+                        <div class="info-item">
+                          <span>سید ایمان هاشمی</span>
+                          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                        </div>
+                        <div class="info-item">
+                          <span>۶۳ : ۳۰ : ۳۶</span>
+                          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                        </div>
+                      </div>
+                      <hr class="card-divider">
+                      <div class="card-footer">
+                        <div class="discount-tag">
+                          <span class="percent">۶۰٪</span>
+                          <span>تخفیف</span>
+                        </div>
+                        <div class="price-section">
+                          <del>۲,۵۰۰,۰۰۰</del>
+                          <div class="final-price">
+                            <span>۱,۰۰۰,۰۰۰</span><small>تومان</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#" class="course-card">
+                    <div class="card-image-container">
+                      <img src="https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp" alt="آموزش لاراول">
+                    </div>
+                    <div class="card-content">
+                      <div class="card-meta-top">
+                        <span class="course-level">مقدماتی تا پیشرفته</span>
+                        <img class="meta-icon" src="https://codeyad.com/images/level.svg" alt="icon">
+                        <img class="meta-icon" src="https://codeyad.com/images/books.svg" alt="icon">
+                      </div>
+                      <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
+                      <hr class="card-divider">
+                      <div class="card-meta-middle">
+                        <div class="info-item">
+                          <span>سید ایمان هاشمی</span>
+                          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                        </div>
+                        <div class="info-item">
+                          <span>۶۳ : ۳۰ : ۳۶</span>
+                          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                        </div>
+                      </div>
+                      <hr class="card-divider">
+                      <div class="card-footer">
+                        <div class="discount-tag">
+                          <span class="percent">۶۰٪</span>
+                          <span>تخفیف</span>
+                        </div>
+                        <div class="price-section">
+                          <del>۲,۵۰۰,۰۰۰</del>
+                          <div class="final-price">
+                            <span>۱,۰۰۰,۰۰۰</span><small>تومان</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#" class="course-card">
+                    <div class="card-image-container">
+                      <img src="https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp" alt="آموزش لاراول">
+                    </div>
+                    <div class="card-content">
+                      <div class="card-meta-top">
+                        <span class="course-level">مقدماتی تا پیشرفته</span>
+                        <img class="meta-icon" src="https://codeyad.com/images/level.svg" alt="icon">
+                        <img class="meta-icon" src="https://codeyad.com/images/books.svg" alt="icon">
+                      </div>
+                      <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
+                      <hr class="card-divider">
+                      <div class="card-meta-middle">
+                        <div class="info-item">
+                          <span>سید ایمان هاشمی</span>
+                          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                        </div>
+                        <div class="info-item">
+                          <span>۶۳ : ۳۰ : ۳۶</span>
+                          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                        </div>
+                      </div>
+                      <hr class="card-divider">
+                      <div class="card-footer">
+                        <div class="discount-tag">
+                          <span class="percent">۶۰٪</span>
+                          <span>تخفیف</span>
+                        </div>
+                        <div class="price-section">
+                          <del>۲,۵۰۰,۰۰۰</del>
+                          <div class="final-price">
+                            <span>۱,۰۰۰,۰۰۰</span><small>تومان</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <!-- Slide های دیگر را به همین شکل اضافه کنید -->
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+      </div>
+
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="script.js"></script>
+<!-- ==================== Login/Signup Modal ==================== -->
+<div id="login-modal" class="login-modal-container">
+  <div class="modal-overlay"></div>
+  <div class="modal-box">
+    <button id="modal-close-btn" class="modal-close-btn" aria-label="بستن">×</button>
+    <img src="https://codeyad.com/images/logo.png" alt="کدیاد" class="modal-logo">
+    <h3 class="modal-title">ورود یا ثبت نام</h3>
+
+    <div class="tab-container">
+      <button id="email-tab-btn" class="tab-btn active">ایمیل و رمز عبور</button>
+      <button id="mobile-tab-btn" class="tab-btn">شماره همراه</button>
+    </div>
+
+    <form class="modal-form">
+      <label id="input-label" for="login-input">ایمیل</label>
+      <input type="email" id="login-input" placeholder="example@domain.com">
+
+      <button type="submit" class="btn btn-primary modal-submit-btn">ادامه</button>
+      <button type="button" class="btn btn-secondary google-btn">
+        ادامه با حساب گوگل
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+      </button>
+    </form>
+
+    <p class="modal-terms">
+      ورود یا ثبت‌نام شما به منزله‌ی پذیرش تمامی <a href="#">قوانین و مقررات</a> مجموعه‌ی کدیاد خواهد بود!
+    </p>
+  </div>
+</div>
+</body>
+</html>

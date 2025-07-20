@@ -2355,3 +2355,103 @@ body.light-theme .discount-bar {
         align-items: center;
     }
 }
+/* ==================== User Dashboard Page Styles ==================== */
+.dashboard-body {
+    /* Optional: A slightly different background for the dashboard area */
+    background-color: var(--dark-bg);
+}
+.dashboard-main {
+    padding: 3rem 0;
+}
+.dashboard-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+/* === Sidebar (Right Column) === */
+.dashboard-sidebar {
+    flex: 0 0 280px; /* Fixed width */
+    background-color: var(--secondary-bg);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+.sidebar-title { font-size: 1.5rem; margin-bottom: 1.5rem; }
+.gem-card {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    border-radius: 12px;
+    padding: 1rem;
+    color: white;
+    margin-bottom: 1.5rem;
+}
+.gem-card-header { display: flex; justify-content: space-between; align-items: center; }
+.gem-info { display: flex; flex-direction: column; gap: 0.25rem; }
+.gem-info span { font-weight: bold; }
+.gem-info div { display: flex; align-items: center; gap: 0.25rem; font-size: 0.9rem; }
+.gem-info svg { fill: #facc15; width: 16px; }
+.gem-back-btn { background: rgba(255,255,255,0.2); border: none; color: white; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; }
+.gem-card-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+.gem-plus-btn, .gem-buy-btn { flex: 1; padding: 0.5rem; border-radius: 8px; border: none; font-family: inherit; cursor: pointer; }
+.gem-plus-btn { background: rgba(255,255,255,0.9); color: #1e3a8a; }
+.gem-buy-btn { background: #fb923c; color: white; }
+.dashboard-nav ul { list-style: none; padding: 0; }
+.dashboard-nav a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    transition: all 0.3s;
+}
+.dashboard-nav a:hover { background-color: var(--main-bg); color: var(--text-primary); }
+.dashboard-nav a.active { background-color: var(--primary-blue); color: white; }
+.dashboard-nav svg { width: 24px; height: 24px; fill: currentColor; }
+.logout-link { color: #e57373 !important; }
+
+/* === Main Content (Left Column) === */
+.dashboard-content { flex: 1; min-width: 0; }
+.dashboard-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--secondary-bg);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+.dashboard-banner .btn { padding: 0.6rem 1rem; }
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.profile-summary-card, .token-info-card {
+    background-color: var(--secondary-bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+.profile-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.avatar-placeholder { width: 60px; height: 60px; background-color: var(--border-color); border-radius: 50%; }
+.profile-info { flex-grow: 1; }
+.phone-number { font-weight: bold; display: block; }
+.status-tag { background-color: rgba(13, 110, 253, 0.1); color: var(--primary-blue); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.8rem; display: inline-block; margin-top: 0.5rem; }
+.courses-count { text-align: center; color: var(--text-secondary); }
+.courses-count span { font-size: 1.5rem; font-weight: bold; color: var(--text-primary); display: block; }
+.courses-count svg { fill: currentColor; }
+.token-info-card { display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
+.token-info-card .btn { width: 100%; }
+.suggested-courses .courses-placeholder { background-color: var(--secondary-bg); border-radius: 16px; }
+
+/* === Responsive for Dashboard === */
+@media (max-width: 992px) {
+    .dashboard-wrapper { flex-direction: column; }
+    .dashboard-sidebar { flex: auto; width: 100%; }
+    .dashboard-grid { grid-template-columns: 1fr; }
+}
