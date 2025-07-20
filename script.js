@@ -284,3 +284,69 @@ document.addEventListener('DOMContentLoaded', () => {
         loginInput.placeholder = '۰۹۱۲۳۴۵۶۷۸۹';
     });
 });
+// ====== Video Trailer Modal Logic (Corrected to use data-video-src) ======
+document.addEventListener('DOMContentLoaded', () => {
+    // ... تمام کدهای قبلی شما اینجا هستند ...
+
+    const openVideoBtn = document.querySelector('.open-video-modal-btn');
+    const videoModal = document.getElementById('video-trailer-modal');
+    const closeVideoBtn = document.getElementById('video-modal-close-btn');
+    const videoOverlay = videoModal.querySelector('.modal-overlay');
+    const trailerIframe = document.getElementById('trailer-iframe');
+
+    if (openVideoBtn) {
+        // 1. خواندن آدرس کامل از HTML
+        const baseVideoSrc = openVideoBtn.dataset.videoSrc;
+
+        // 2. اضافه کردن پارامترهای پخش خودکار به آدرس خوانده شده
+        const videoSrcWithParams = `${baseVideoSrc}?autoplay=1&rel=0`;
+
+        const openModal = () => {
+            trailerIframe.src = videoSrcWithParams; // تنظیم سورس نهایی
+            videoModal.classList.add('visible');
+        };
+
+        const closeModal = () => {
+            videoModal.classList.remove('visible');
+            trailerIframe.src = ''; // متوقف کردن پخش ویدیو
+        };
+
+        openVideoBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            openModal();
+        });
+
+        closeVideoBtn.addEventListener('click', closeModal);
+        videoOverlay.addEventListener('click', closeModal);
+    }
+});
+// ====== Course Page Tab Logic ======
+document.addEventListener('DOMContentLoaded', () => {
+    // ... تمام کدهای قبلی شما اینجا هستند ...
+
+    const tabs = document.querySelectorAll('.course-tabs .tab-link');
+    const tabContents = document.querySelectorAll('.tab-content-container .tab-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = document.querySelector(tab.dataset.tabTarget);
+
+            // Deactivate all tabs and contents
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(tc => tc.classList.remove('active'));
+
+            // Activate the clicked tab and its content
+            tab.classList.add('active');
+            target.classList.add('active');
+        });
+    });
+
+    // Re-initialize accordion for the course FAQ
+    const courseFaqItems = document.querySelectorAll('.course-faq .faq-item');
+    courseFaqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+            item.classList.toggle('active');
+        });
+    });
+});
