@@ -350,3 +350,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+// ====== Dashboard Panel (Tab) Switching Logic ======
+document.addEventListener('DOMContentLoaded', () => {
+    // ... تمام کدهای قبلی شما اینجا هستند ...
+
+    const dashboardNavLinks = document.querySelectorAll('.dashboard-nav a:not(.logout-link)');
+    const dashboardPanels = document.querySelectorAll('.dashboard-panel');
+
+    dashboardNavLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const targetId = link.dataset.target;
+            const targetPanel = document.querySelector(targetId);
+
+            // Deactivate all links and panels
+            dashboardNavLinks.forEach(navLink => navLink.classList.remove('active'));
+            dashboardPanels.forEach(panel => panel.classList.remove('active'));
+
+            // Activate the clicked link and its target panel
+            link.classList.add('active');
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+        });
+    });
+});

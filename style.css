@@ -2455,3 +2455,328 @@ body.light-theme .discount-bar {
     .dashboard-sidebar { flex: auto; width: 100%; }
     .dashboard-grid { grid-template-columns: 1fr; }
 }
+/* ==================== Dashboard Panel System ==================== */
+.dashboard-panel {
+    display: none; /* مخفی کردن تمام پنل‌ها به صورت پیش‌فرض */
+}
+.dashboard-panel.active {
+    display: block; /* نمایش پنل فعال */
+}
+
+/* ==================== My Courses Panel Styles ==================== */
+.my-courses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+.my-courses-header h3 { font-size: 1.5rem; }
+.my-courses-filters { display: flex; gap: 0.5rem; }
+.filter-btn {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.filter-btn:hover { border-color: var(--primary-blue); color: var(--text-primary); }
+.filter-btn.active { background-color: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+
+.my-courses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.my-course-item {
+    display: flex;
+    flex-direction: row; /* برای چیدمان تصویر در چپ */
+    gap: 1.5rem;
+    background-color: var(--secondary-bg);
+    border-radius: 16px;
+    padding: 1rem;
+}
+.course-item-thumb img {
+    width: 200px;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.course-item-details { flex-grow: 1; display: flex; flex-direction: column; }
+.course-item-level { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+.course-item-details h4 a { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); text-decoration: none; margin-bottom: 0.75rem; display: block; }
+.course-item-meta { display: flex; align-items: center; gap: 0.75rem; color: var(--text-secondary); }
+.course-item-meta svg { fill: currentColor; order: 2; /* آیکون در چپ متن */ }
+.course-progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--main-bg);
+    border-radius: 4px;
+    margin-top: auto;
+    margin-bottom: 0.5rem;
+}
+.progress { height: 100%; background-color: var(--primary-blue); border-radius: 4px; }
+.course-progress-text { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+.start-learning-btn {
+    border: 1px solid var(--border-color);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+.start-learning-btn:hover { background-color: var(--main-bg); }
+
+/* === Responsive for My Courses Panel === */
+@media (max-width: 768px) {
+    .my-courses-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .my-course-item {
+        flex-direction: column; /* چیدمان عمودی برای موبایل */
+    }
+    .course-item-thumb img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+}
+/* ==================== My Courses Panel Styles (FINAL CORRECTED VERSION) ==================== */
+.my-courses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+.my-courses-header h3 { font-size: 1.5rem; }
+.my-courses-filters { display: flex; gap: 0.5rem; }
+.filter-btn {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.filter-btn:hover { border-color: var(--primary-blue); color: var(--text-primary); }
+.filter-btn.active { background-color: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+
+.my-courses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.my-course-item {
+    display: flex; /* Flex container */
+    gap: 1.5rem;
+    background-color: var(--secondary-bg);
+    border-radius: 16px;
+    padding: 1.5rem;
+    align-items: center; /* Vertically align items */
+}
+
+/* Details are first in HTML, so they appear on the right in RTL */
+.course-item-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.course-item-level {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: var(--primary-blue);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    align-self: flex-start; /* Align to the right */
+    margin-bottom: 0.75rem;
+}
+.course-item-details h4 a {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+.course-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+.course-item-meta svg { fill: currentColor; }
+.meta-divider { margin: 0 0.5rem; }
+
+.course-progress-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+.progress-bar-wrapper {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.progress-bar-wrapper span {
+    font-size: 0.9rem;
+    color: var(--primary-blue);
+}
+.progress {
+    width: 100%;
+    height: 8px;
+    background-color: var(--main-bg);
+    border-radius: 4px;
+}
+.progress div {
+    height: 100%;
+    background-color: var(--primary-blue);
+    border-radius: 4px;
+}
+.start-learning-btn {
+    border: 1px solid var(--border-color);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: all 0.3s;
+    white-space: nowrap; /* Prevent button text from wrapping */
+}
+.start-learning-btn:hover { background-color: var(--main-bg); }
+
+/* Image is second in HTML, so it appears on the left */
+.course-item-thumb img {
+    width: 200px;
+    border-radius: 12px;
+    display: block;
+}
+
+/* === Responsive for My Courses Panel === */
+@media (max-width: 768px) {
+    .my-courses-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .my-course-item {
+        flex-direction: column-reverse; /* Image will be on top */
+    }
+    .course-item-thumb img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+}
+/* ==================== My Courses Panel Styles (FINAL & DEFINITIVE VERSION) ==================== */
+.my-courses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+.my-courses-header h3 { font-size: 1.5rem; }
+.my-courses-filters { display: flex; gap: 0.5rem; }
+.filter-btn {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.filter-btn:hover { border-color: var(--primary-blue); color: var(--text-primary); }
+.filter-btn.active { background-color: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+
+.my-courses-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* The main card container */
+.my-course-item {
+    display: flex;
+    gap: 1.5rem;
+    background-color: var(--secondary-bg);
+    border-radius: 16px;
+    padding: 1.5rem;
+    align-items: center;
+}
+
+/* Image on the RIGHT (first in HTML for RTL) */
+.course-item-thumb img {
+    width: 150px; /* Smaller image */
+    border-radius: 12px;
+    display: block;
+}
+
+/* Details on the LEFT */
+.course-item-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 120px; /* Ensure a minimum height */
+}
+
+.details-top { margin-bottom: 1rem; }
+.course-item-level {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: var(--primary-blue);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    display: inline-block; /* Make it fit the content */
+    margin-bottom: 0.75rem;
+}
+.course-item-details h4 a {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+.course-item-meta { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.9rem; }
+.meta-item { display: flex; align-items: center; gap: 0.5rem; flex-direction: row-reverse; }
+.meta-item svg { fill: currentColor; }
+.meta-divider { margin: 0 0.5rem; }
+
+.details-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+.progress-bar-wrapper { flex-grow: 1; display: flex; align-items: center; gap: 1rem; flex-direction: row-reverse; }
+.progress-bar-wrapper span { font-size: 0.9rem; color: var(--primary-blue); }
+.progress-bar { width: 100%; height: 8px; background-color: var(--main-bg); border-radius: 4px; }
+.progress { height: 100%; background-color: var(--primary-blue); border-radius: 4px; }
+
+.start-learning-btn {
+    border: 1px solid var(--border-color);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+.start-learning-btn:hover { background-color: var(--main-bg); }
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .my-courses-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .my-course-item { flex-direction: column; }
+    .course-item-thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+}

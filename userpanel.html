@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>داشبورد - کدیاد</title>
+  <title>پنل کاربری - کدیاد</title>
   <!-- لینک به همان فایل استایل قبلی -->
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,8 +136,8 @@
 
         <nav class="dashboard-nav">
           <ul>
-            <li><a href="#" class="active"><svg viewBox="0 0 24 24"><path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" /></svg> <span>داشبورد</span></a></li>
-            <li><a href="#"><svg viewBox="0 0 24 24"><path d="M12,3L2,12H5V20H19V12H22L12,3Z" /></svg> <span>دوره های من</span></a></li>
+            <li><a href="#" class="active" data-target="#panel-dashboard"><svg viewBox="0 0 24 24"><path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" /></svg> <span>داشبورد</span></a></li>
+            <li><a href="#" data-target="#panel-my-courses"><svg viewBox="0 0 24 24"><path d="M12,3L2,12H5V20H19V12H22L12,3Z" /></svg> <span>دوره های من</span></a></li>
             <li><a href="#"><svg viewBox="0 0 24 24"><path d="M10,17L15,12L10,7V17Z" /></svg> <span>دستگاه های فعال</span></a></li>
             <li><a href="#"><svg viewBox="0 0 24 24"><path d="M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8Z" /></svg> <span>کیف پول</span></a></li>
             <li><a href="#"><svg viewBox="0 0 24 24"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" /></svg> <span>ویرایش حساب</span></a></li>
@@ -150,30 +150,32 @@
 
       <!-- ===== Left Column (Main Content) - دوم در HTML برای RTL ===== -->
       <div class="dashboard-content">
-        <div class="dashboard-banner">
-          <p>با تکمیل اطلاعات کاربری، ۵۰ کدیاد جم هدیه بگیرید!</p>
-          <a href="#" class="btn btn-secondary">تکمیل اطلاعات کاربری ‹</a>
-        </div>
+       <div  id="panel-dashboard" class="dashboard-panel active">
+         <div class="dashboard-banner">
+           <p>با تکمیل اطلاعات کاربری، ۵۰ کدیاد جم هدیه بگیرید!</p>
+           <a href="#" class="btn btn-secondary">تکمیل اطلاعات کاربری ‹</a>
+         </div>
 
-        <div class="dashboard-grid">
-          <div class="profile-summary-card">
-            <div class="avatar-placeholder"></div>
-            <div class="profile-info">
-              <span class="phone-number">۰۹۹۲۶۴۲۲۱۰۲</span>
-              <span class="status-tag">دانشجو</span>
-            </div>
-            <div class="courses-count">
-              <span>۱۴</span>
-              <svg viewBox="0 0 24 24"><path d="M18,16H16V15H18M18,14H16V13H18M18,12H16V11H18M18,10H16V9H18M16,7H8A2,2 0 0,0 6,9V19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V9A2,2 0 0,0 16,7Z" /></svg>
-              <small>دوره تهیه شده</small>
-            </div>
-          </div>
+         <div class="dashboard-grid">
+           <div class="profile-summary-card">
+             <div class="avatar-placeholder"></div>
+             <div class="profile-info">
+               <span class="phone-number">۰۹۹۲۶۴۲۲۱۰۲</span>
+               <span class="status-tag">دانشجو</span>
+             </div>
+             <div class="courses-count">
+               <span>۱۴</span>
+               <svg viewBox="0 0 24 24"><path d="M18,16H16V15H18M18,14H16V13H18M18,12H16V11H18M18,10H16V9H18M16,7H8A2,2 0 0,0 6,9V19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V9A2,2 0 0,0 16,7Z" /></svg>
+               <small>دوره تهیه شده</small>
+             </div>
+           </div>
 
-          <div class="token-info-card">
-            <p>درصورت خرید دوره متخصص فرانت اند، میتوانید توکن اسپات پلیر را از لینک زیر دریافت کنید</p>
-            <a href="#" class="btn btn-primary">مشاهده</a>
-          </div>
-        </div>
+           <div class="token-info-card">
+             <p>درصورت خرید دوره متخصص فرانت اند، میتوانید توکن اسپات پلیر را از لینک زیر دریافت کنید</p>
+             <a href="#" class="btn btn-primary">مشاهده</a>
+           </div>
+         </div>
+
 
 
         <section class="latest-courses-section">
@@ -461,6 +463,91 @@
             </div>
           </div>
         </section>
+       </div>
+        <!-- ==================== "My Courses" Panel (FINAL & DEFINITIVE VERSION) ==================== -->
+        <div id="panel-my-courses" class="dashboard-panel">
+          <div class="my-courses-header">
+            <h3>دوره های من</h3>
+            <div class="my-courses-filters">
+              <button class="filter-btn active">همه دوره ها</button>
+              <button class="filter-btn">تکمیل شده</button>
+              <button class="filter-btn">در حال یادگیری</button>
+            </div>
+          </div>
+
+          <div class="my-courses-list">
+
+            <!-- Course Item 1 -->
+            <div class="my-course-item">
+              <!-- Image is FIRST in HTML -->
+              <a href="#" class="course-item-thumb">
+                <img src="https://codeyad.com/_ipx/f_webp&q_100/codeyad/assets/images/Courses/1bb43906-5875-4345-8eeb-64568d888985.webp" alt="دوره Identity">
+              </a>
+
+              <!-- Details are SECOND -->
+              <div class="course-item-details">
+                <div class="details-top">
+                  <span class="course-item-level">مقدماتی تا پیشرفته</span>
+                  <h4><a href="#">آموزش رایگان Identity در Asp.Net Core</a></h4>
+                  <div class="course-item-meta">
+                    <div class="meta-item">
+                      <svg viewBox="0 0 24 24"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" /></svg>
+                      <span>محمد حسین فلاحی</span>
+                    </div>
+                    <span class="meta-divider">|</span>
+                    <div class="meta-item">
+                      <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                      <span>۰۴:۴۷:۴۸</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="details-bottom">
+                  <div class="progress-bar-wrapper">
+                    <div class="progress-bar"><div class="progress" style="width: 50%;"></div></div>
+                    <span>پیشرفت دوره ۵۰٪</span>
+                  </div>
+                  <a href="#" class="start-learning-btn">شروع یادگیری ‹</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Course Item 2 and so on... -->
+            <div class="my-course-item">
+              <!-- Image is FIRST in HTML -->
+              <a href="#" class="course-item-thumb">
+                <img src="https://codeyad.com/_ipx/f_webp&q_100/codeyad/assets/images/Courses/2601727a-6fba-46ba-b7ca-bba7183ef143.webp" alt="دوره Identity">
+              </a>
+
+              <!-- Details are SECOND -->
+              <div class="course-item-details">
+                <div class="details-top">
+                  <span class="course-item-level">پیشرفته</span>
+                  <h4><a href="#">
+                    آموزش استفاده از Google reCaptcha در Asp.net Core</a></h4>
+                  <div class="course-item-meta">
+                    <div class="meta-item">
+                      <svg viewBox="0 0 24 24"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" /></svg>
+                      <span>محمد حسین فلاحی</span>
+                    </div>
+                    <span class="meta-divider">|</span>
+                    <div class="meta-item">
+                      <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                      <span>۰۴:۴۷:۴۸</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="details-bottom">
+                  <div class="progress-bar-wrapper">
+                    <div class="progress-bar"><div class="progress" style="width: 50%;"></div></div>
+                    <span>پیشرفت دوره ۵۰٪</span>
+                  </div>
+                  <a href="#" class="start-learning-btn">شروع یادگیری ‹</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
 
 
       </div>
