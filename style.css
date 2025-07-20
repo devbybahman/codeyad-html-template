@@ -2270,3 +2270,88 @@ body.light-theme .discount-bar {
 .instructor-email { color: var(--primary-blue); text-decoration: none; }
 .instructor-stats { display: flex; gap: 1.5rem; color: var(--text-secondary); }
 .instructor-bio { color: var(--text-secondary); line-height: 1.8; }
+/* ==================== Responsive for Course Page (FINAL CORRECTED VERSION) ==================== */
+@media (max-width: 992px) {
+    .course-page-wrapper {
+        /* چیدمان را به ستونی معکوس تغییر می‌دهیم */
+        /* این کار باعث می‌شود عنصر دوم در HTML (سایدبار) بالا قرار بگیرد */
+        flex-direction: column-reverse;
+    }
+
+    .course-page-sidebar {
+        /* رفتار sticky را در موبایل غیرفعال می‌کنیم */
+        position: static;
+        width: 100%;
+        margin-bottom: 2rem; /* فاصله از محتوای اصلی که حالا زیر آن است */
+    }
+
+    .course-main-title {
+        font-size: 1.5rem;
+    }
+
+    .course-tabs {
+        /* اجازه می‌دهد تب‌ها در صورت کمبود جا زیر هم بروند */
+        flex-wrap: wrap;
+    }
+
+    /* اصلاح چیدمان کامنت‌ها در موبایل */
+    .comment-reply {
+        margin-right: 1rem;
+    }
+
+    /* اصلاح چیدمان بخش مدرس در موبایل */
+    .instructor-info {
+        flex-direction: column-reverse; /* عکس بالای متن قرار می‌گیرد */
+        text-align: center;
+    }
+    .instructor-details {
+        align-items: center;
+    }
+}
+/* ==================== Responsive for Course Page (FINAL TITLE FIX) ==================== */
+
+/* استایل پیش‌فرض برای عنوان موبایل (در دسکتاپ مخفی است) */
+.mobile-only-title {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .course-page-wrapper {
+        flex-direction: column-reverse;
+    }
+
+    .course-page-sidebar {
+        position: static;
+        width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    /* 1. مخفی کردن عنوان اصلی در موبایل */
+    .desktop-only-title {
+        display: none;
+    }
+
+    /* 2. نمایش و استایل‌دهی به عنوان جدید در موبایل */
+    .mobile-only-title {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        color: var(--text-primary);
+        text-align: right;
+    }
+
+    .course-tabs {
+        flex-wrap: wrap;
+    }
+    .comment-reply {
+        margin-right: 1rem;
+    }
+    .instructor-info {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    .instructor-details {
+        align-items: center;
+    }
+}
