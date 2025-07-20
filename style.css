@@ -2780,3 +2780,85 @@ body.light-theme .discount-bar {
     .my-course-item { flex-direction: column; }
     .course-item-thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 }
+/* ==================== Responsive for Dashboard & My Courses (FINAL) ==================== */
+
+/* --- Tablet & Mobile Breakpoint --- */
+@media (max-width: 992px) {
+    /* 1. Stack sidebar and main content */
+    .dashboard-wrapper {
+        flex-direction: column;
+    }
+    .dashboard-sidebar {
+        flex: 1 1 100%; /* Allow sidebar to take full width */
+        width: 100%;
+    }
+}
+
+/* --- Mobile Specific Breakpoint --- */
+@media (max-width: 768px) {
+    /* 2. Stack "My Courses" header */
+    .my-courses-header {
+        flex-direction: column;
+        align-items: flex-start; /* Align items to the right in RTL */
+        gap: 1rem;
+    }
+    .my-courses-filters {
+        flex-wrap: wrap; /* Allow filters to wrap on very small screens */
+    }
+
+    /* 3. Stack individual course cards */
+    .my-course-item {
+        flex-direction: column;
+    }
+    .course-item-thumb img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9; /* Maintain a consistent aspect ratio */
+        object-fit: cover;
+    }
+}
+/* ==================== Responsive for Dashboard (FINAL & DEFINITIVE VERSION) ==================== */
+
+/* هدر اصلی صفحه داشبورد در حالت دسکتاپ مخفی است */
+.dashboard-page-header {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    /* 1. هدر اصلی را در موبایل نمایش می‌دهیم */
+    .dashboard-page-header {
+        display: block;
+    }
+
+    /* 2. سایدبار داشبورد را در موبایل کامل مخفی می‌کنیم */
+    .dashboard-sidebar {
+        display: none;
+    }
+
+    /* 3. محتوای اصلی تمام عرض را می‌گیرد */
+    .dashboard-wrapper {
+        flex-direction: column;
+    }
+}
+
+/* --- Mobile Specific Breakpoint --- */
+@media (max-width: 768px) {
+    /* استایل‌های قبلی برای ریسپانسیو کردن محتوای داخلی پنل‌ها */
+    .my-courses-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .my-courses-filters {
+        flex-wrap: wrap;
+    }
+    .my-course-item {
+        flex-direction: column;
+    }
+    .course-item-thumb img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+}
