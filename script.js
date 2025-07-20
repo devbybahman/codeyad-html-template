@@ -376,3 +376,60 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+// ====== JavaScript-Powered Sticky Sidebar for Blog Page ======
+document.addEventListener('DOMContentLoaded', () => {
+    // ... تمام کدهای قبلی شما اینجا هستند ...
+
+    const sidebar = document.querySelector('.sidebar-inner-sticky');
+    const sidebarContainer = document.querySelector('.blog-sidebar');
+    const mainContent = document.querySelector('.blog-grid-container');
+
+    // این کد را فقط در صفحاتی اجرا کن که سایدبار بلاگ وجود دارد
+    if (sidebar && sidebarContainer && mainContent) {
+
+        const stickyLogic = () => {
+            // فقط در حالت دسکتاپ این منطق را اجرا کن
+            if (window.innerWidth <= 992) {
+                sidebar.classList.remove('is-sticky-fixed', 'is-sticky-bottom');
+                sidebar.style.width = 'auto';
+                return;
+            }
+
+            const scrollY = window.scrollY;
+            const containerTop = sidebarContainer.offsetTop;
+            const containerHeight = sidebarContainer.offsetHeight;
+            const sidebarHeight = sidebar.offsetHeight;
+            const contentHeight = mainContent.offsetHeight;
+
+            // اگر محتوای اصلی از سایدبار کوتاه‌تر باشد، نچسب
+            if (contentHeight < sidebarHeight) {
+                return;
+            }
+
+            // نقطه شروع چسبیدن (با فاصله 2rem)
+            const startStickyPoint = containerTop - 32; // 2rem = 32px
+
+            // نقطه پایان چسبیدن (انتهای کانتینر والد)
+            const endStickyPoint = containerTop + containerHeight - sidebarHeight - 32;
+
+            // تنظیم عرض سایدبار برای جلوگیری از به هم ریختن چیدمان
+            sidebar.style.width = `${sidebarContainer.offsetWidth}px`;
+
+            if (scrollY > startStickyPoint && scrollY < endStickyPoint) {
+                // حالت چسبیده در وسط
+                sidebar.classList.add('is-sticky-fixed');
+                sidebar.classList.remove('is-sticky-bottom');
+            } else if (scrollY >= endStickyPoint) {
+                // حالت چسبیده به انتهای والد
+                sidebar.classList.remove('is-sticky-fixed');
+                sidebar.classList.add('is-sticky-bottom');
+            } else {
+                // حالت عادی در بالای صفحه
+                sidebar.classList.remove('is-sticky-fixed', 'is-sticky-bottom');
+            }
+        };
+
+        window.addEventListener('scroll', stickyLogic);
+        window.addEventListener('resize', stickyLogic); // برای واکنش به تغییر سایز صفحه
+    }
+});
