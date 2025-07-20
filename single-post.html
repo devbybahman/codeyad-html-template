@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بلاگ - کدیاد</title>
+    <!-- لینک به همان فایل استایل قبلی -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="container banner-content">
+            <!-- این بخش اول در کد می‌آید تا در سمت راست صفحه قرار بگیرد -->
+            <div class="countdown">
+                <div class="time-box"><span>۳</span> روز</div>
+                <div class="time-box"><span>۷</span> ساعت</div>
+                <div class="time-box"><span>۸</span> دقیقه</div>
+                <div class="time-box"><span>۵۶</span> ثانیه</div>
+            </div>
+            <!-- این بخش دوم در کد می‌آید تا در وسط قرار بگیرد -->
+            <p>تولد کدیاد شروع شد! <a href="#" class="special-offer">تا ۷۰٪ تخفیف ویژه</a></p>
+            <!-- این بخش سوم در کد می‌آید تا در سمت چپ صفحه قرار بگیرد -->
+            <img src="https://codeyad.com/static/symbol.webp" alt="تخفیف تولد کدیاد" class="cake-icon">
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container nav-content">
+            <!-- بخش سمت راست نوبار -->
+            <div class="nav-right">
+                <a href="#" class="logo"><img style=" max-width: 87px;" src="https://codeyad.com/images/logo.png"></a>
+                <div class="theme-toggle">
+                    <label class="switch">
+                        <input type="checkbox" checked id="theme-toggle-checkbox">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="sun-icon">☀️</span> <!-- آیکون خورشید در سمت چپ سوئیچ قرار می‌گیرد -->
+                </div>
+                <a href="#" class="nav-button category-button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 3H3V10H10V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 3H14V10H21V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 14H14V21H21V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 14H3V21H10V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    دسته بندی دوره ها
+                </a>
+                <div class="search-container">
+                    <input type="text" placeholder="... جستجو">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 21L16.65 16.65" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#">پرسش و پاسخ</a></li>
+                    <li><a href="#">مسیرهای یادگیری</a></li>
+                    <li><a href="#">بلاگ کدیاد</a></li>
+                </ul>
+            </div>
+            <!-- بخش سمت چپ نوبار -->
+            <div class="nav-left">
+                <a href="#" class="login-button open-login-modal-btn">
+                    <!-- رنگ این آیکون اصلاح شد -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 17L15 12L10 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    ورود یا ثبت نام
+                </a>
+            </div>
+            <!-- ===== آیکون‌های هدر موبایل (در دسکتاپ مخفی است) ===== -->
+            <a href="#" class="logo-mobile"><img style=" max-width: 87px;" src="https://codeyad.com/images/logo.png"></a>
+            <div class="mobile-nav-icons">
+                <button class="mobile-search-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+                <button id="hamburger-btn" class="hamburger-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+</header>
+<!-- ===== سایدبار منوی موبایل (در دسکتاپ مخفی است) ===== -->
+<div id="menu-overlay" class="menu-overlay"></div>
+<div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-header">
+        <a href="#" class="logo"><img style=" max-width: 87px;" src="https://codeyad.com/images/logo.png"></a>
+        <button id="close-menu-btn" class="close-menu-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+    </div>
+    <ul class="mobile-menu-links">
+        <li><a href="#">دوره ها</a></li>
+        <li><a href="#">مقالات</a></li>
+        <li><a href="#">مدرسین</a></li>
+        <li><a href="#">مسیر های یادگیری</a></li>
+        <li><a href="#">پرسش و پاسخ</a></li>
+        <li><a href="#">درباره ما</a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+        <div class="mobile-theme-toggle">
+            <span>تغییر تم</span>
+            <label class="switch">
+                <input type="checkbox" id="mobile-theme-toggle-checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <a href="#" class="mobile-login-link open-login-modal-btn">
+            ورود به حساب
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 17L15 12L10 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+    </div>
+</div>
+
+<main class="blog-page-main">
+    <div class="container">
+        <h1 class="blog-page-title">آخرین مطالب</h1>
+        <nav class="blog-categories-nav">
+            <a href="#" class="category-link active">همه</a>
+            <a href="#" class="category-link">ابزار و برنامه نویسی</a>
+            <a href="#" class="category-link">مطالعه‌های مربوط به دیزاین</a>
+            <a href="#" class="category-link">به‌روزرسانی‌های سایت کدیاد</a>
+            <a href="#" class="category-link">اخبار</a>
+        </nav>
+
+        <div class="blog-page-wrapper">
+
+
+            <!-- ==================== Blog Main Content (FINAL CORRECTED VERSION) ==================== -->
+            <!-- ==================== Single Post Content (replaces the blog grid) ==================== -->
+            <article class="single-post-content">
+                <!-- Breadcrumbs -->
+                <nav class="post-breadcrumbs">
+                    <a href="#">صفحه اصلی</a> > <a href="#">بلاگ</a> > <a href="#">بازاریابی محتوا</a>
+                </nav>
+
+                <!-- Post Header -->
+                <header class="post-header">
+                    <h1>بازاریابی محتوا چیست؟</h1>
+                    <div class="post-meta">
+                        <div class="meta-item">
+                            <svg viewBox="0 0 24 24"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" /></svg>
+                            <span>احسان مهدوی</span>
+                        </div>
+                        <div class="meta-item">
+                            <svg viewBox="0 0 24 24"><path d="M7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"></path></svg>
+                            <span>۲ ماه پیش</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Featured Image -->
+                <img src="https://codeyad.com/_ipx/h_600&f_webp&q_100/codeyad/magAssets/img/Articles/59279de3-7f40-4e1e-a564-6f43d9907471.jpg" alt="بازاریابی محتوا" class="post-featured-image">
+
+                <!-- Post Body -->
+                <div class="post-body">
+                    <p>زمانی که ما به دنبال اطلاعاتی در مورد یک موضوع خاص هستیم، خب اولین قدمی که به ذهن ما خواهد رسید، جستجو در گوگل است تا بتوانیم با مراجعه به سایت های مختلف به اطلاعاتی که نیازمند آن هستیم دسترسی پیدا کنیم. ما برای مخاطبان به اشتراک گذاشته می‌شوند تا بتوانند مقاله ها را خوانده، اطلاعات مورد نظرشان را به دست بیاورند.</p>
+
+                    <h2>دیجیتال مارکتینگ و شاخه های آن</h2>
+                    <p>دیجیتال مارکتینگ به زبان ساده به معنی استفاده از یک روش برای معرفی و فروش یک محصول در بستر اینترنت به مشتریان می باشد. واژه بازاریابی (Marketing) به روش های کسب و کار گفته می شود که می تواند توجه مشتریان را به محصول خود جلب کند...</p>
+
+                    <img src="https://codeyad.com/_ipx/h_600&f_webp&q_100/codeyad/magAssets/img/Articles/59279de3-7f40-4e1e-a564-6f43d9907471.jpg" alt="تصویر داخل متن" class="post-inline-image">
+
+                    <h3>فلسفه بازاریابی محتوا</h3>
+                    <p>آیا تا بحال از خود پرسیده اید که فلسفه و هدف اصلی بازاریابی محتوا چیست؟ فرض کنید که تولید محتوای شما می تواند باعث بازگشت سرمایه تان به کسب و کار شود و این اتفاق در درجه اول بسیار شگفت انگیز است...</p>
+
+                    <ul>
+                        <li>سئو</li>
+                        <li>موبایل مارکتینگ</li>
+                        <li>بازاریابی عصبی</li>
+                    </ul>
+
+                    <!-- ... بقیه محتوای پست شما در اینجا قرار می‌گیرد ... -->
+                </div>
+
+                <!-- Comments Section -->
+                <div class="comments-section">
+                    <h3>دیدگاه ها</h3>
+                    <!-- فرم ارسال دیدگاه و لیست دیدگاه‌ها در اینجا قرار می‌گیرد -->
+                    <p style="text-align: center; color: var(--text-secondary);">بخش دیدگاه‌ها</p>
+                </div>
+            </article>
+            <!-- =================================================================================== -->
+
+
+            <!-- ===== Sidebar (Popular Posts) - دوم در HTML برای RTL ===== -->
+            <aside class="blog-sidebar">
+                <div class="sidebar-inner-sticky ">
+                    <h3>مقاله های محبوب</h3>
+                    <div class="popular-posts-list">
+                        <!-- Popular Post 1 -->
+                        <a href="#" class="popular-post-item">
+                            <img src="https://codeyad.com/_ipx/f_webp&q_100/codeyad/magAssets/img/Articles/c412b2dd-734d-4741-b4c1-0c1ad68b6d591502567230734.jpg" alt="پست محبوب">
+                            <div class="popular-post-content">
+                                <p>آموزش کامل ساخت ربات تلگرام با...</p>
+                                <span>در این مقاله به برنامه نویسی...</span>
+                            </div>
+                        </a>
+                        <!-- سایر پست‌های محبوب -->
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+    <div class="container">
+
+        <!-- Footer Top Section -->
+        <div class="footer-top">
+            <div class="footer-top-right">
+                <a href="#" class="footer-logo"><img style="max-width: 87px;" src="https://codeyad.com/images/logo.png" alt="کدیاد"></a>
+                <nav class="footer-nav">
+                    <ul>
+                        <li><a href="#">بلاگ</a></li>
+                        <li><a href="#">مسیرهای یادگیری</a></li>
+                        <li><a href="#">پرسش و پاسخ</a></li>
+                        <li><a href="#">دوره های رایگان</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-top-left">
+                <ul class="social-links">
+                    <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z" /></svg></a></li>
+                    <li><a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M9.78,18.65L11.97,16.23L11.44,11.3L17.5,6.25L9.78,18.65M20,4L3,11L8,13L10.5,19L14,15L17,18L20,4Z" /></svg></a></li>
+                    <li><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M19,3A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3H19M18.5,18.5V13.2A3.26,3.26 0 0,0 15.24,9.94C14.39,9.94 13.4,10.43 13,11.1V10.28H10.13V18.5H13V13.57C13,12.8 13.44,12.27 14,12.27C14.5,12.27 15.24,12.8 15.24,13.57V18.5H18.5M6.88,8.56A1.68,1.68 0 0,0 8.56,6.88C8.56,6 7.81,5.31 6.88,5.31C5.94,5.31 5.31,6 5.31,6.88C5.31,7.81 5.94,8.56 6.88,8.56M8.27,18.5V10.28H5.5V18.5H8.27Z" /></svg></a></li>
+                    <li><a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M22.46,6C21.69,6.35 20.86,6.58 20,6.69C20.88,6.16 21.56,5.32 21.88,4.31C21.05,4.81 20.13,5.16 19.16,5.36C18.37,4.5 17.26,4 16,4C13.65,4 11.73,5.92 11.73,8.29C11.73,8.63 11.77,8.96 11.84,9.27C8.28,9.09 5.11,7.38 3,4.79C2.63,5.42 2.42,6.16 2.42,6.94C2.42,8.43 3.17,9.75 4.33,10.5C3.62,10.5 2.96,10.3 2.38,10C2.38,10 2.38,10 2.38,10.03C2.38,12.11 3.86,13.85 5.82,14.24C5.46,14.34 5.08,14.39 4.69,14.39C4.42,14.39 4.15,14.36 3.89,14.31C4.43,16 6,17.26 7.89,17.29C6.43,18.45 4.58,19.13 2.56,19.13C2.22,19.13 1.88,19.11 1.54,19.07C3.44,20.29 5.7,21 8.12,21C16,21 20.33,14.46 20.33,8.79C20.33,8.6 20.33,8.42 20.32,8.23C21.16,7.63 21.88,6.87 22.46,6Z" /></svg></a></li>
+                    <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M10,15L15.19,12L10,9V15M21.56,7.17C21.69,7.64 21.78,8.27 21.84,9.08C21.91,9.87 21.94,10.56 21.94,11.16L22,12C22,14.19 21.84,15.8 21.56,16.83C21.31,17.73 20.73,18.31 19.83,18.56C19.36,18.69 18.73,18.78 17.92,18.84C17.13,18.91 16.44,18.94 15.84,18.94L12,19C9.81,19 8.2,18.84 7.17,18.56C6.27,18.31 5.69,17.73 5.44,16.83C5.31,16.36 5.22,15.73 5.16,14.92C5.09,14.13 5.06,13.44 5.06,12.84L5,12C5,9.81 5.16,8.2 5.44,7.17C5.69,6.27 6.27,5.69 7.17,5.44C7.64,5.31 8.27,5.22 9.08,5.16C9.87,5.09 10.56,5.06 11.16,5.06L12,5C14.19,5 15.8,5.16 16.83,5.44C17.73,5.69 18.31,6.27 18.56,7.17Z" /></svg></a></li>
+                </ul>
+                <div class="footer-support">
+                    <span>پشتیبانی: ۰۹۱۲۳۴۵۶۷۸۹</span>
+                    <svg viewBox="0 0 24 24"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" /></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Middle Section -->
+        <div class="footer-middle">
+            <p>کدیاد، تیمی تشکیل شده از مدرسان متخصص در زمینه‌ی برنامه‌نویسی می‌باشد. این تیم با هدف چشاندن لذت کدنویسی و کمک به افراد علاقه‌مند این علم تشکیل شده است. در کدیاد دوره‌های آموزش متعددی برای یادگیری تمام زبان‌های برنامه نویسی و مباحث دیگر این علم از جمله فریم ورک ها یا بلاک چین و غیره، وجود دارد. هدف ما در کدیاد، همواره آموزش صفر تا صد برنامه نویسی به علاقه‌مندان همراه با مسیر یادگیری متفاوت می‌باشد.</p>
+        </div>
+
+        <!-- Footer Bottom Section -->
+        <div class="footer-bottom">
+            <p class="copyright-text">هر کسی باید یاد بگیره که چه طور کد بزنه چرا که برنامه نویسی به شما یاد میده که چه طور فکر کنید.</p>
+            <a href="#" id="back-to-top" class="back-to-top-btn" aria-label="بازگشت به بالا">
+                <svg viewBox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z" /></svg>
+            </a>
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="script.js"></script>
+<!-- ==================== Login/Signup Modal ==================== -->
+<div id="login-modal" class="login-modal-container">
+    <div class="modal-overlay"></div>
+    <div class="modal-box">
+        <button id="modal-close-btn" class="modal-close-btn" aria-label="بستن">×</button>
+        <img src="https://codeyad.com/images/logo.png" alt="کدیاد" class="modal-logo">
+        <h3 class="modal-title">ورود یا ثبت نام</h3>
+
+        <div class="tab-container">
+            <button id="email-tab-btn" class="tab-btn active">ایمیل و رمز عبور</button>
+            <button id="mobile-tab-btn" class="tab-btn">شماره همراه</button>
+        </div>
+
+        <form class="modal-form">
+            <label id="input-label" for="login-input">ایمیل</label>
+            <input type="email" id="login-input" placeholder="example@domain.com">
+
+            <button type="submit" class="btn btn-primary modal-submit-btn">ادامه</button>
+            <button type="button" class="btn btn-secondary google-btn">
+                ادامه با حساب گوگل
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+            </button>
+        </form>
+
+        <p class="modal-terms">
+            ورود یا ثبت‌نام شما به منزله‌ی پذیرش تمامی <a href="#">قوانین و مقررات</a> مجموعه‌ی کدیاد خواهد بود!
+        </p>
+    </div>
+</div>
+</body>
+</html>

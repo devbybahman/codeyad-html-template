@@ -3316,3 +3316,88 @@ body, .blog-page-main, .container, .blog-page-wrapper {
         flex-direction: column;
     }
 }
+/* ==================== Single Post Page Styles ==================== */
+
+/* --- Main Content Column --- */
+.single-post-content {
+    flex: 2.5; /* همان عرض ستون‌های بلاگ */
+}
+
+.post-breadcrumbs {
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+.post-breadcrumbs a { color: var(--text-secondary); }
+
+.post-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+.post-meta {
+    display: flex;
+    gap: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.post-meta .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.post-meta .meta-item svg {
+    fill: currentColor;
+    width: 20px;
+}
+
+.post-featured-image {
+    width: 100%;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+}
+
+/* --- Post Body Typography --- */
+.post-body {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 2.2;
+}
+.post-body h2, .post-body h3 {
+    color: var(--text-primary);
+    font-weight: 700;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+}
+.post-body p { margin-bottom: 1.5rem; }
+.post-body a { color: var(--primary-blue); }
+.post-body ul {
+    list-style: disc;
+    padding-right: 2rem;
+    margin-bottom: 1.5rem;
+}
+.post-body ul li {
+    margin-bottom: 1rem;
+}
+.post-inline-image {
+    width: 100%;
+    border-radius: 16px;
+    margin: 2rem 0;
+}
+
+/* --- Comments Section --- */
+.comments-section {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+}
+.comments-section h3 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+}
+/* این کد باید در فایل استایل شما وجود داشته باشد تا sticky کار کند */
+body, main, .container, .blog-page-wrapper {
+    overflow: visible !important;
+}
