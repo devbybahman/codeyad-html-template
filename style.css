@@ -2088,7 +2088,7 @@ input#login-input {
     opacity: 0;
     transition: opacity 0.3s;
 }
-.sidebar-video-thumbnail:hover .play-button-overlay { opacity: 1; }
+.sidebar-video-thumbnail .play-button-overlay { opacity: 1; }
 .play-button-overlay svg {
     width: 60px; height: 60px;
     background-color: rgba(255,255,255,0.9);
@@ -4373,4 +4373,408 @@ body.light-theme .theme-label {
     width: calc(100% - 2rem); /* تطابق با پدینگ کانتینر */
     left: 1rem;
     right: 1rem;
+}
+/* ==================== Comments Section (FINAL & CORRECTED with Threading) ==================== */
+
+.comments-section { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* 1. کانتینر اصلی هر "رشته" دیدگاه */
+.comment-thread {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.comment-thread:last-child { border-bottom: none; }
+
+/* 2. استایل پایه برای همه دیدگاه‌ها */
+.comment-item {
+    position: relative; /* برای موقعیت‌دهی آینده */
+}
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+.comment-header span:first-child, .author-info span:first-child {
+    color: var(--text-primary);
+    font-weight: bold;
+}
+.comment-body p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+.author-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-direction: row-reverse; /* برای RTL صحیح */
+}
+.teacher-badge {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: var(--primary-blue);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+
+/*
+  === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
+*/
+/* 3. کانتینر پاسخ‌ها */
+.comment-replies {
+    position: relative; /* مرجع برای خط عمودی */
+    margin-right: 3rem; /* ایجاد تورفتگی */
+    padding-right: 2rem; /* ایجاد فاصله از خط عمودی */
+    margin-top: 1.5rem;
+}
+
+/* 4. خط عمودی اصلی برای تمام پاسخ‌ها */
+.comment-replies::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--border-color);
+}
+
+/* 5. خط افقی (زانویی) برای هر پاسخ جداگانه */
+.comment-reply {
+    margin-top: 1.5rem;
+}
+.comment-reply:first-child { margin-top: 0; }
+.comment-reply::before {
+    content: '';
+    position: absolute;
+    top: 22px; /* تراز با وسط هدر دیدگاه */
+    right: 0;
+    width: 2rem;
+    height: 2px;
+    background-color: var(--border-color);
+}
+/* ==================== Course Curriculum Section (FINAL & DEFINITIVE) ==================== */
+
+.curriculum-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+.curriculum-main-header h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+.header-meta {
+    display: flex;
+    gap: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.curriculum-accordion .accordion-item {
+    background-color: var(--secondary-bg);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    transition: all 0.3s;
+}
+.curriculum-accordion .accordion-item.active {
+    background-color: var(--main-bg);
+}
+
+.curriculum-accordion .accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+}
+.header-right { display: flex; align-items: center; gap: 1rem; }
+.chapter-number { color: var(--primary-blue); font-weight: 700; font-size: 1.2rem; }
+.header-right p { font-weight: 700; font-size: 1.1rem; color: var(--text-primary); }
+.header-left { display: flex; align-items: center; gap: 1.5rem; color: var(--text-secondary); }
+.accordion-arrow { transition: transform 0.3s; fill: currentColor; }
+.accordion-item.active .accordion-arrow { transform: rotate(180deg); }
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+    padding: 0 1.5rem;
+}
+.accordion-item.active .accordion-content {
+    max-height: 2000px; /* ارتفاع کافی برای تمام محتوا */
+    padding-bottom: 1rem;
+}
+
+/* --- Lesson List Styles --- */
+.lesson-list { list-style: none; padding: 0; }
+.lesson-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-color);
+}
+.lesson-list li:last-child .lesson-item { border-bottom: none; }
+.lesson-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-secondary);
+}
+.lesson-title svg { fill: currentColor; width: 24px; }
+.lesson-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+.lesson-badge {
+    background-color: rgba(255, 159, 67, 0.15);
+    color: #ff9f43;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+/* ==================== Lesson List Styles (FINAL & CORRECTED) ==================== */
+
+.lesson-list {
+    list-style: none;
+    padding: 0;
+}
+.lesson-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 1rem 0;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-color);
+}
+.lesson-list li:last-child .lesson-item {
+    border-bottom: none;
+}
+
+/*
+  === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
+*/
+.lesson-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-secondary);
+    /* این دستور به این بخش اجازه می‌دهد تا جای ممکن بزرگ شود */
+    flex-grow: 1;
+    /* برای جلوگیری از سرریز شدن متن در فضاهای خیلی کوچک */
+    min-width: 0;
+}
+.lesson-title svg {
+    fill: currentColor;
+    width: 24px;
+    flex-shrink: 0; /* جلوگیری از کوچک شدن آیکون */
+}
+.lesson-title span:not(.lesson-badge) {
+    /* برای اینکه متن در صورت نیاز، با "..." خلاصه شود */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* استایل بخش متادیتا (سمت چپ) */
+.lesson-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    flex-shrink: 0; /* جلوگیری از کوچک شدن این بخش */
+}
+
+.lesson-badge {
+    background-color: rgba(255, 159, 67, 0.15);
+    color: #ff9f43;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+/* ==================== Course Tabs (FINAL & SWIPER-READY) ==================== */
+
+.course-tabs-container {
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+
+/* در حالت دسکتاپ، swiper-wrapper مانند یک flex container معمولی عمل می‌کند */
+.course-tabs-slider .swiper-wrapper {
+    display: flex;
+    flex-wrap: wrap; /* برای جلوگیری از به هم ریختگی در اندازه‌های میانی */
+    gap: 1rem;
+}
+
+/*
+  === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
+  این دستور باعث می‌شود هر تب به اندازه محتوای خودش عرض داشته باشد.
+*/
+.course-tabs-slider .swiper-slide {
+    width: auto;
+}
+
+.tab-link {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding-bottom: 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap; /* جلوگیری از شکستن متن */
+    transition: all 0.3s;
+}
+
+.tab-link.active {
+    color: var(--primary-blue);
+    border-bottom-color: var(--primary-blue);
+}
+
+/* در حالت موبایل، swiper خودش flex-wrap را مدیریت می‌کند */
+@media (max-width: 768px) {
+    .course-tabs-slider .swiper-wrapper {
+        flex-wrap: nowrap;
+    }
+}
+/* ==================== Course Tabs (FINAL & DUAL STRUCTURE) ==================== */
+.course-tabs-area {
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+
+/* --- استایل مشترک دکمه‌ها --- */
+.tab-link {
+    background: none; border: none;
+    color: var(--text-secondary);
+    padding-bottom: 1rem;
+    font-family: inherit; font-size: 1rem; font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.3s;
+}
+.tab-link.active {
+    color: var(--primary-blue);
+    border-bottom-color: var(--primary-blue);
+}
+
+/* --- استایل‌های دسکتاپ --- */
+.course-tabs-desktop {
+    display: flex; /* پیش‌فرض برای دسکتاپ */
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+.course-tabs-slider-mobile {
+    display: none; /* مخفی در دسکتاپ */
+}
+
+/* --- استایل‌های موبایل --- */
+@media (max-width: 768px) {
+    .course-tabs-desktop {
+        display: none; /* مخفی کردن نسخه دسکتاپ */
+    }
+    .course-tabs-slider-mobile {
+        display: block; /* نمایش نسخه موبایل (اسلایدر) */
+    }
+    .course-tabs-slider-mobile .swiper-slide {
+        width: auto; /* مهم برای Swiper */
+    }
+}
+/* ==================== Course Tabs (FINAL & DEFINITIVE VERSION) ==================== */
+
+.course-tabs-area {
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+
+/* --- استایل مشترک دکمه‌ها --- */
+.tab-link {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding-bottom: 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.3s;
+}
+.tab-link.active {
+    color: var(--primary-blue);
+    border-bottom-color: var(--primary-blue);
+}
+
+/* --- استایل‌های دسکتاپ --- */
+.course-tabs-desktop {
+    display: flex; /* پیش‌فرض برای دسکتاپ */
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+.course-tabs-slider-mobile {
+    display: none; /* مخفی در دسکتاپ */
+}
+
+/* --- استایل‌های موبایل --- */
+@media (max-width: 768px) {
+    .course-tabs-desktop {
+        display: none; /* مخفی کردن نسخه دسکتاپ */
+    }
+    .course-tabs-slider-mobile {
+        display: block; /* نمایش نسخه موبایل (اسلایدر) */
+    }
+    .course-tabs-slider-mobile .swiper-slide {
+        width: auto; /* مهم برای Swiper */
+    }
+}
+/* ==================== Course Tabs (FINAL & GUARANTEED) ==================== */
+
+.course-tabs-container {
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+
+/*
+  این استایل‌ها به صورت پیش‌فرض چیدمان دسکتاپ را ایجاد می‌کنند.
+  Swiper در حالت موبایل، این استایل‌ها را با استایل‌های inline خودش بازنویسی می‌کند.
+*/
+.course-tabs-slider .swiper-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-bottom: 1rem; /* برای اینکه خط زیر دکمه دیده شود */
+}
+
+/* این دستور برای هر دو حالت دسکتاپ و موبایل ضروری است */
+.course-tabs-slider .swiper-slide {
+    width: auto;
+}
+
+/* استایل دکمه‌ها (بدون تغییر) */
+.tab-link {
+    background: none; border: none;
+    color: var(--text-secondary);
+    padding-bottom: 1rem;
+    font-family: inherit; font-size: 1rem; font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.3s;
+}
+.tab-link.active {
+    color: var(--primary-blue);
+    border-bottom-color: var(--primary-blue);
 }
