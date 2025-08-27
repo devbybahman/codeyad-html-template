@@ -449,6 +449,37 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('scroll', stickyLogic);
         window.addEventListener('resize', stickyLogic); // برای واکنش به تغییر سایز صفحه
     }
+    const openMegamenuBtn = document.getElementById('open-megamenu-btn');
+    const megamenuContainer = document.getElementById('megamenu-container');
+
+    if (openMegamenuBtn) {
+
+        openMegamenuBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            megamenuContainer.classList.toggle('active');
+        });
+
+        // بستن منو با کلیک در هر جای دیگر صفحه
+        document.addEventListener('click', (e) => {
+            if (!megamenuContainer.contains(e.target) && !openMegamenuBtn.contains(e.target)) {
+                megamenuContainer.classList.remove('active');
+            }
+        });
+
+        // جابجایی بین تب‌ها با هاور (این بخش بدون تغییر باقی می‌ماند)
+        const mainCategoryLinks = document.querySelectorAll('.main-category-link');
+        const subCategoryPanels = document.querySelectorAll('.sub-category-panel');
+
+        mainCategoryLinks.forEach(link => {
+            link.addEventListener('mouseover', () => {
+                const targetId = link.dataset.target;
+                mainCategoryLinks.forEach(l => l.classList.remove('active'));
+                subCategoryPanels.forEach(p => p.classList.remove('active'));
+                link.classList.add('active');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+    }
 });
 // ==================== JavaScript Tooltip Logic (FINAL & GUARANTEED) ====================
 

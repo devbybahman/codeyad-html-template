@@ -4164,3 +4164,58 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
         bottom: 1rem;
     }
 }
+/* ==================== Mega Menu (FINAL & GUARANTEED) ==================== */
+
+/* 1. والد اصلی (هدر) باید position: relative داشته باشد */
+.main-nav {
+    position: relative;
+}
+
+/* 2. کانتینر مگامنو که به صورت absolute زیر هدر قرار می‌گیرد */
+.megamenu-dropdown {
+    position: absolute;
+    top: 100%; /* چسبیدن به پایین والد (هدر) */
+    left: 0;
+    width: 100%;
+    z-index: 100;
+
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease-out;
+    pointer-events: none;
+}
+
+.megamenu-dropdown.active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* 3. کادر اصلی که محتوا را در بر می‌گیرد */
+.megamenu-box {
+    width: 100%;
+    max-width: 800px;
+    margin: 1rem auto 0 auto;
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* ... تمام استایل‌های داخلی دیگر (گرید، لینک‌ها و ...) بدون تغییر باقی می‌مانند ... */
+.megamenu-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; }
+.megamenu-main-categories { border-left: 1px solid var(--border-color); padding-left: 1.5rem; }
+.megamenu-main-categories ul { list-style: none; padding: 0; }
+.main-category-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem; border-radius: 8px; text-decoration: none; color: var(--text-secondary); font-weight: 500; transition: all 0.3s; }
+.main-category-link:hover { background-color: var(--main-bg); color: var(--text-primary); }
+.main-category-link.active { background-color: rgba(13, 110, 253, 0.1); color: var(--primary-blue); }
+.main-category-link svg { width: 24px; fill: currentColor; }
+.sub-category-panel { display: none; }
+.sub-category-panel.active { display: block; }
+.all-courses-link { display: block; background-color: var(--main-bg); padding: 0.8rem; border-radius: 8px; margin-bottom: 1rem; color: var(--text-primary); text-decoration: none; }
+.megamenu-sub-categories ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.megamenu-sub-categories a { color: var(--text-secondary); text-decoration: none; display: block; padding: 0.5rem 0; }
+.megamenu-sub-categories a:hover { color: var(--primary-blue); }
