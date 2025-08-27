@@ -112,6 +112,126 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
+    //Search
+    // --- داده‌های نمونه برای جستجو (بر اساس دوره‌های شما) ---
+    const mockData = [
+        { title: 'آموزش جامع لاراول', url: 'course-page.html', img: 'https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp' },
+        { title: 'آموزش PHP', url: '#', img: 'https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp' },
+        { title: 'آموزش Python', url: '#', img: 'https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp' },
+        { title: 'آموزش طراحی سایت با HTML و CSS', url: '#', img: 'https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp' },
+        { title: 'آموزش React', url: '#', img: 'https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp' },
+        { title: 'آموزش Asp.Net Core', url: '#', img: 'https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp' },
+        { title: 'آموزش Django', url: '#', img: 'https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp' },
+    ];
+
+    // --- عناصر DOM ---
+    const desktopInput = document.getElementById('desktop-search-input');
+    const desktopResults = document.getElementById('desktop-search-results');
+    const mobileOpenBtn = document.querySelector('.mobile-search-btn');
+    const mobileCloseBtn = document.getElementById('mobile-search-close-btn');
+    const mobileSearchBar = document.getElementById('mobile-search-bar');
+    const mobileInput = document.getElementById('mobile-search-input');
+    const mobileResults = document.getElementById('mobile-search-results');
+
+    // --- توابع ---
+    const performSearch = (query) => {
+        if (!query) return [];
+        return mockData.filter(item => item.title.toLowerCase().includes(query.toLowerCase()));
+    };
+
+    const displayResults = (results, query, container) => {
+        container.innerHTML = ''; // پاک کردن نتایج قبلی
+
+        const resultsList = document.createElement('div');
+        resultsList.className = 'search-results-list';
+
+        if (results.length === 0) {
+            resultsList.innerHTML = `<p class="search-no-results">نتیجه‌ای برای "${query}" یافت نشد.</p>`;
+        } else {
+            results.slice(0, 4).forEach(result => {
+                const item = document.createElement('a');
+                item.href = result.url;
+                item.className = 'search-result-item';
+                item.innerHTML = `
+                    <img src="${result.img}" alt="${result.title}">
+                    <span>${result.title}</span>
+                `;
+                resultsList.appendChild(item);
+            });
+        }
+
+        container.appendChild(resultsList);
+
+        if (results.length > 0) {
+            const viewAll = document.createElement('a');
+            viewAll.href = 'searchResults.html';
+            viewAll.className = 'view-all-results';
+            viewAll.textContent = 'مشاهده همه نتایج';
+            container.appendChild(viewAll);
+        }
+
+        container.classList.add('active');
+    };
+
+    const hideResults = (container) => {
+        container.classList.remove('active');
+    };
+
+    // --- Event Listeners ---
+    if (desktopInput) {
+        desktopInput.addEventListener('input', () => {
+            const query = desktopInput.value;
+            const results = performSearch(query);
+            if (query) {
+                displayResults(results, query, desktopResults);
+            } else {
+                hideResults(desktopResults);
+            }
+        });
+    }
+
+    if (mobileInput) {
+        mobileInput.addEventListener('input', () => {
+            const query = mobileInput.value;
+            const results = performSearch(query);
+            if (query) {
+                displayResults(results, query, mobileResults);
+            } else {
+                hideResults(mobileResults);
+            }
+        });
+    }
+
+    if (mobileOpenBtn) {
+        mobileOpenBtn.addEventListener('click', () => {
+            mobileSearchBar.classList.add('active');
+            mobileInput.focus();
+        });
+    }
+
+    if (mobileCloseBtn) {
+        mobileCloseBtn.addEventListener('click', () => {
+            mobileSearchBar.classList.remove('active');
+            hideResults(mobileResults);
+        });
+    }
+
+    // بستن دراپ‌داون با کلیک در هر جای دیگر صفحه
+    document.addEventListener('click', (e) => {
+        if (desktopInput && !desktopInput.contains(e.target) && !desktopResults.contains(e.target)) {
+            hideResults(desktopResults);
+        }
+        if (mobileInput && !mobileInput.contains(e.target) && !mobileResults.contains(e.target) && !mobileOpenBtn.contains(e.target) && !e.target.closest('.mobile-search-bar')) {
+            mobileSearchBar.classList.remove('active');
+            hideResults(mobileResults);
+        }
+    });
+
+
+
+
+
+
 });
 // ====== Swiper for Suggestions Section ======
 document.addEventListener('DOMContentLoaded', () => {

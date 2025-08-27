@@ -4272,3 +4272,105 @@ body.light-theme .theme-label {
     background-color: var(--primary-blue);
     border-color: var(--primary-blue);
 }
+/*Search*/
+/* ==================== Live Search Styles (FINAL & DEFINITIVE) ==================== */
+
+/* --- استایل‌های مشترک --- */
+.search-container {
+    position: relative; /* ضروری برای موقعیت‌دهی دراپ‌داون */
+}
+
+.live-search-dropdown {
+    position: absolute;
+    top: 120%; /* کمی فاصله از پایین input */
+    left: 0;
+    width: 350px; /* عرض بیشتر برای نمایش بهتر نتایج */
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 1001;
+
+    /* انیمیشن باز و بسته شدن */
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+}
+.live-search-dropdown.active {
+    max-height: 500px;
+    opacity: 1;
+}
+
+.search-results-list {
+    max-height: 350px;
+    overflow-y: auto;
+}
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover { background-color: var(--main-bg); }
+.search-result-item img { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; }
+.search-result-item span { color: var(--text-primary); font-weight: 500; }
+.search-no-results { padding: 1.5rem; text-align: center; color: var(--text-secondary); }
+.view-all-results {
+    display: block;
+    padding: 1rem;
+    text-align: center;
+    background-color: var(--main-bg);
+    border-top: 1px solid var(--border-color);
+    color: var(--primary-blue);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* --- استایل‌های مخصوص موبایل --- */
+.mobile-search-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--dark-bg);
+    z-index: 1000;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+
+    transform: translateY(-120%); /* در ابتدا کاملاً مخفی */
+    transition: transform 0.3s ease-in-out;
+}
+.mobile-search-bar.active {
+    transform: translateY(0);
+}
+.mobile-search-bar .container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.mobile-search-bar input {
+    width: 100%;
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+.mobile-search-bar .close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+.mobile-search-bar .live-search-dropdown {
+    width: calc(100% - 2rem); /* تطابق با پدینگ کانتینر */
+    left: 1rem;
+    right: 1rem;
+}

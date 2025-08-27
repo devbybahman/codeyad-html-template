@@ -15,22 +15,6 @@
 
 <!-- ==================== Header ==================== -->
 <header>
-    <!-- Top Banner -->
-<!--    <div class="top-banner">-->
-<!--        <div class="container banner-content">-->
-<!--            &lt;!&ndash; این بخش اول در کد می‌آید تا در سمت راست صفحه قرار بگیرد &ndash;&gt;-->
-<!--            <div class="countdown">-->
-<!--                <div class="time-box"><span>۳</span> روز</div>-->
-<!--                <div class="time-box"><span>۷</span> ساعت</div>-->
-<!--                <div class="time-box"><span>۸</span> دقیقه</div>-->
-<!--                <div class="time-box"><span>۵۶</span> ثانیه</div>-->
-<!--            </div>-->
-<!--            &lt;!&ndash; این بخش دوم در کد می‌آید تا در وسط قرار بگیرد &ndash;&gt;-->
-<!--            <p>تولد کدیاد شروع شد! <a href="#" class="special-offer">تا ۷۰٪ تخفیف ویژه</a></p>-->
-<!--            &lt;!&ndash; این بخش سوم در کد می‌آید تا در سمت چپ صفحه قرار بگیرد &ndash;&gt;-->
-<!--            <img src="https://codeyad.com/static/symbol.webp" alt="تخفیف تولد کدیاد" class="cake-icon">-->
-<!--        </div>-->
-<!--    </div>-->
 
     <!-- Main Navigation -->
     <nav class="main-nav">
@@ -38,13 +22,6 @@
             <!-- بخش سمت راست نوبار -->
             <div class="nav-right">
                 <a href="#" class="logo"><img style=" max-width: 87px;" src="https://codeyad.com/images/logo.png"></a>
-<!--                <div class="theme-toggle">-->
-<!--                    <label class="switch">-->
-<!--                        <input type="checkbox" checked id="theme-toggle-checkbox">-->
-<!--                        <span class="slider"></span>-->
-<!--                    </label>-->
-<!--                    <span class="sun-icon">☀️</span> &lt;!&ndash; آیکون خورشید در سمت چپ سوئیچ قرار می‌گیرد &ndash;&gt;-->
-<!--                </div>-->
                 <!-- ==================== New Theme Toggle (FINAL & CORRECTED) ==================== -->
                 <div class="theme-toggle-container">
                     <input type="checkbox" class="theme-checkbox" id="theme-toggle-checkbox">
@@ -60,15 +37,16 @@
                         <span class="ball"></span>
                     </label>
                 </div>
-
                 <a href="#" id="open-megamenu-btn" class="nav-button category-button">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 3H3V10H10V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 3H14V10H21V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 14H14V21H21V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 14H3V21H10V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                     دسته بندی دوره ها
                 </a>
+                <!-- کانتینر جستجوی دسکتاپ -->
                 <div class="search-container">
-                    <input type="text" placeholder="جستجو...">
+                    <input id="desktop-search-input" type="text" placeholder="جستجو...">
                     <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 21L16.65 16.65" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-
+                    <!-- دراپ‌داون نتایج جستجوی دسکتاپ -->
+                    <div id="desktop-search-results" class="live-search-dropdown"></div>
                 </div>
                 <ul class="nav-links">
                     <li><a href="#">پرسش و پاسخ</a></li>
@@ -83,6 +61,15 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 17L15 12L10 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                     ورود یا ثبت نام
                 </a>
+            </div>
+            <!-- ===== نوار جستجوی مخصوص موبایل (به صورت پیش‌فرض مخفی) ===== -->
+            <div id="mobile-search-bar" class="mobile-search-bar">
+                <div class="container">
+                    <input id="mobile-search-input" style="font-family: 'Vazirmatn', sans-serif" type="text" placeholder="جستجوی دوره مورد نظر...">
+                    <button id="mobile-search-close-btn" class="close-btn">×</button>
+                </div>
+                <!-- دراپ‌داون نتایج جستجوی موبایل -->
+                <div id="mobile-search-results" class="live-search-dropdown"></div>
             </div>
             <!-- ===== مگامنو در اینجا، داخل هدر قرار می‌گیرد ===== -->
             <div id="megamenu-container" class="megamenu-dropdown">
@@ -212,7 +199,7 @@
                 </p>
                 <div class="hero-buttons">
                     <a href="#" class="btn btn-primary">
-                         مشاهده دوره ها
+                        مشاهده دوره ها
                     </a>
                     <a href="#" class="btn btn-secondary">دریافت مشاوره</a>
                 </div>
