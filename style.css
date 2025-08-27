@@ -858,14 +858,11 @@ body.light-theme .nav-button {
 
     transition: transform 0.3s, box-shadow 0.3s;
 }
-.course-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-}
+
 
 .card-image-container img {
     width: 100%;
-    aspect-ratio: 16 / 15;
+    aspect-ratio: 16 / 16;
     object-fit: cover;
     display: block;
 }
@@ -1431,12 +1428,12 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
 
 .features-list li {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.75rem;
     font-size: 1.1rem;
     font-weight: 500;
     margin-bottom: 1.5rem;
-    flex-direction: row-reverse; /* این خط کد، مشکل را به طور قطعی حل می‌کند */
+    flex-direction: row ; /* این خط کد، مشکل را به طور قطعی حل می‌کند */
 }
 /* ==================== From Zero to Hero Section (FINAL - DEFINITIVE - CORRECTED LIST) ==================== */
 .from-zero-section {
@@ -1465,7 +1462,7 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     font-size: 1.1rem;
     font-weight: 500;
     margin-bottom: 1.5rem;
-    flex-direction: row-reverse; /* این دستور چیدمان را معکوس و صحیح می‌کند */
+    flex-direction: row; /* این دستور چیدمان را معکوس و صحیح می‌کند */
 }
 .features-list li svg { width: 24px; height: 24px; fill: var(--primary-blue); background-color: rgba(13, 110, 253, 0.1); border-radius: 50%; padding: 4px; }
 .from-zero-buttons { display: flex; gap: 1rem; justify-content: flex-start; }
@@ -3401,3 +3398,231 @@ body, .blog-page-main, .container, .blog-page-wrapper {
 body, main, .container, .blog-page-wrapper {
     overflow: visible !important;
 }
+
+/* ==================== Specific Styles for Suggestions Section Cards ==================== */
+
+.suggestions-section .card-footer {
+    gap: 0.5rem; /* فاصله بین آیتم‌ها */
+    flex-wrap: wrap; /* اجازه می‌دهد آیتم‌ها در صورت کمبود جا زیر هم بروند */
+}
+
+.suggestions-section .price-section {
+    min-width: 0; /* اجازه می‌دهد این بخش کوچک شود */
+    align-items: baseline; /* تراز "تومان" با اعداد */
+}
+
+.suggestions-section .final-price {
+    font-size: 1.1rem; /* فونت کمی کوچک‌تر */
+    white-space: nowrap; /* جلوگیری از شکستن اعداد */
+}
+
+.suggestions-section .price-section del {
+    font-size: 0.8rem; /* فونت کوچک‌تر */
+    white-space: nowrap;
+}
+
+.suggestions-section .discount-tag {
+    flex-shrink: 0; /* جلوگیری از کوچک شدن تگ تخفیف */
+}
+/* ==================== Specific Styles for Suggestions Section Cards (FINAL FIX) ==================== */
+
+.suggestions-section .card-footer {
+    gap: 0.5rem;
+    align-items: center; /* برای تراز عمودی بهتر */
+    /*
+      مهم‌ترین اصلاح: دستور flex-wrap: wrap حذف شد.
+      دیگر نیازی به آن نیست چون با کوچک کردن فونت، مشکل موبایل حل شده است.
+    */
+}
+
+.suggestions-section .price-section {
+    min-width: 0;
+    align-items: baseline;
+}
+
+.suggestions-section .final-price {
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+
+.suggestions-section .price-section del {
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.suggestions-section .discount-tag {
+    flex-shrink: 0;
+}
+/* ==================== Specific Styles for Suggestions Section Cards (FINAL & GUARANTEED FIX) ==================== */
+
+.suggestions-section .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Align to the bottom for a cleaner look */
+    gap: 0.5rem;
+}
+
+.suggestions-section .discount-tag {
+    flex-shrink: 0; /* Prevent the tag from shrinking */
+}
+
+/*
+  === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
+*/
+.suggestions-section .price-section {
+    display: flex;
+    /* 1. قیمت‌ها را به صورت ستونی زیر هم می‌چینیم */
+    flex-direction: column;
+    /* 2. آیتم‌ها را در انتهای ستون (سمت چپ در RTL) تراز می‌کنیم */
+    align-items: flex-end;
+    gap: 0.25rem; /* فاصله کم بین دو قیمت */
+}
+
+/* استایل‌های فونت بدون تغییر باقی می‌مانند */
+.suggestions-section .final-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.suggestions-section .price-section del {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+/* --- Fix for non-discounted course cards --- */
+.card-footer .price-section:only-child {
+    margin-right: auto; /* این دستور قیمت را به سمت چپ هل می‌دهد */
+}
+/* --- Center the price on non-discounted cards --- */
+/* ==================== Final Fix for Non-Discounted Cards (Isolated) ==================== */
+
+/*
+  قانون شماره ۱: برای کارت‌های اصلی (مثل بخش "آخرین به روزرسانی ها")
+  قیمت را به سمت چپ هل می‌دهد.
+*/
+.latest-courses-section .latest-courses-slider .card-footer .price-section:only-child {
+
+    margin-right: auto; /* حاشیه خودکار از دو طرف، آیتم را وسط‌چین می‌کند */
+    margin-left: auto;/* برای اطمینان از عدم وسط‌چین شدن */
+}
+
+/*
+  قانون شماره ۲: فقط و فقط برای کارت‌های بخش "پیشنهادات روز"
+  قیمت را در مرکز قرار می‌دهد.
+*/
+.suggestions-section .card-footer .price-section:only-child {
+    margin-right: auto; /* قیمت را به منتهی‌الیه سمت چپ هل می‌دهد */
+    margin-left: 0;
+}
+/* ==================== Final Fix for Hover Effect Clipping in Swiper ==================== */
+
+/* ==================== Final Hover Animation for All Course Cards ==================== */
+
+/* 1. به کانتینر تصویر، overflow: hidden می‌دهیم تا زوم از کادر بیرون نزند */
+.card-image-container {
+    overflow: hidden;
+    position: relative; /* برای اطمینان از عملکرد صحیح */
+
+}
+
+/* 2. به خود تصویر یک انیمیشن نرم برای بزرگ شدن می‌دهیم */
+.card-image-container img {
+    transition: transform 0.4s ease-in-out;
+
+}
+
+/* 3. استایل هاور جدید را تعریف می‌کنیم */
+.course-card:hover {
+
+    /* transform: translateY حذف شد */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); /* سایه را برای حس عمق نگه می‌داریم */
+}
+
+/* 4. به تصویر داخل کارت در حالت هاور، دستور زوم شدن می‌دهیم */
+.course-card:hover .card-image-container img {
+    transform: scale(1.1); /* تصویر را ۱۰٪ بزرگ‌تر کن */
+}
+/* ==================== Final Fix for Hover Animation & Border Radius ==================== */
+
+/* 1. استایل اصلی کارت را برای اطمینان از overflow: hidden نگه می‌داریم */
+.course-card {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* 2. این بخش کلیدی است: به کانتینر تصویر، هم گوشه‌های گرد و هم overflow می‌دهیم */
+.card-image-container {
+    overflow: hidden;
+    position: relative;
+    /* این دستور، فقط گوشه‌های بالا-راست و بالا-چپ را گرد می‌کند */
+    border-radius: 16px 16px 0 0;
+}
+
+/* 3. انیمیشن زوم شدن تصویر، بدون تغییر باقی می‌ماند */
+.card-image-container img {
+    transition: transform 0.4s ease-in-out;
+    width: 100%;
+    display: block;
+}
+
+/* 4. استایل هاور جدید را تعریف می‌کنیم */
+.course-card:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.course-card:hover .card-image-container img {
+    transform: scale(1.1); /* تصویر را ۱۰٪ بزرگ‌تر کن */
+}
+/* ==================== Tooltip Styles ==================== */
+
+/* ==================== Tooltip Styles (FINAL & DEFINITIVE - UNIQUE CLASSES) ==================== */
+
+/* 1. استایل پایه و مشترک برای همه تولتیپ‌ها */
+.tooltip-container {
+    position: relative;
+    display: inline-flex;
+}
+.tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    z-index: 10;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--dark-bg);
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px 12px;
+    white-space: nowrap;
+    transition: opacity 0.3s;
+}
+.tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--dark-bg) transparent transparent transparent;
+}
+.tooltip-container:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* 2. استایل‌های منحصر به فرد برای هر تولتیپ */
+
+/* برای تولتیپ "دوره تکمیل شده" */
+.tooltip-completed {
+    width: 120px; /* عرض متناسب با متن */
+}
+
+/* برای تولتیپ "دوره درحال بروزرسانی" */
+.tooltip-updating {
+    width: 150px; /* عرض متناسب با متن */
+}
+
+

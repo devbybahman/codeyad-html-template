@@ -433,3 +433,5 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('resize', stickyLogic); // برای واکنش به تغییر سایز صفحه
     }
 });
+// ==================== JavaScript Tooltip Logic (FINAL & GUARANTEED) ====================
+
