@@ -38,12 +38,27 @@
             <!-- بخش سمت راست نوبار -->
             <div class="nav-right">
                 <a href="#" class="logo"><img style=" max-width: 87px;" src="https://codeyad.com/images/logo.png"></a>
-                <div class="theme-toggle">
-                    <label class="switch">
-                        <input type="checkbox" checked id="theme-toggle-checkbox">
-                        <span class="slider"></span>
+<!--                <div class="theme-toggle">-->
+<!--                    <label class="switch">-->
+<!--                        <input type="checkbox" checked id="theme-toggle-checkbox">-->
+<!--                        <span class="slider"></span>-->
+<!--                    </label>-->
+<!--                    <span class="sun-icon">☀️</span> &lt;!&ndash; آیکون خورشید در سمت چپ سوئیچ قرار می‌گیرد &ndash;&gt;-->
+<!--                </div>-->
+                <!-- ==================== New Theme Toggle (FINAL & CORRECTED) ==================== -->
+                <div class="theme-toggle-container">
+                    <input type="checkbox" class="theme-checkbox" id="theme-toggle-checkbox">
+                    <label for="theme-toggle-checkbox" class="theme-label">
+                        <!-- آیکون ماه (برای تم تاریک) -->
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M8.27447 14.4969C10.0566 14.4969 11.5678 13.8762 12.8079 12.635C14.0481 11.3937 14.6682 9.8812 14.6682 8.09748C14.6682 6.61203 14.2089 5.29163 13.2904 4.13627C12.3719 2.9809 11.1483 2.23623 9.61981 1.90225C9.31604 1.826 9.08001 1.90032 8.91173 2.12522C8.74344 2.35011 8.72922 2.5972 8.86906 2.86649C9.02431 3.1493 9.13955 3.4431 9.21477 3.7479C9.28999 4.05269 9.3276 4.37324 9.3276 4.70956C9.3276 5.94344 8.89612 6.99224 8.03317 7.85596C7.17021 8.71967 6.12233 9.15152 4.88954 9.15152C4.5202 9.15152 4.16724 9.10471 3.83068 9.01109C3.49412 8.91747 3.1995 8.80889 2.94684 8.68534C2.70769 8.57724 2.48637 8.59438 2.28288 8.73675C2.07941 8.87911 2.00627 9.09521 2.06345 9.38504C2.33031 10.8664 3.04982 12.0887 4.222 13.0519C5.39418 14.0152 6.745 14.4969 8.27447 14.4969Z" fill="currentColor"/>
+                        </svg>
+                        <!-- آیکون خورشید (برای تم روشن) -->
+                        <svg class="sun-icon" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="ball"></span>
                     </label>
-                    <span class="sun-icon">☀️</span> <!-- آیکون خورشید در سمت چپ سوئیچ قرار می‌گیرد -->
                 </div>
 
                 <a href="#" id="open-megamenu-btn" class="nav-button category-button">
@@ -382,12 +397,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -436,12 +451,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -472,12 +487,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -522,12 +537,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -574,12 +589,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -610,12 +625,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -660,12 +675,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -712,12 +727,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -748,12 +763,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -818,13 +833,13 @@
                                     <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
                                     <hr class="card-divider">
                                     <div class="card-meta-middle">
-                                        <div class="info-item">
-                                            <span>سید ایمان هاشمی</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                            <span>سید ایمان هاشمی</span>
                                         </div>
-                                        <div class="info-item">
-                                            <span>۶۳ : ۳۰ : ۳۶</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                            <span>۶۳ : ۳۰ : ۳۶</span>
                                         </div>
                                     </div>
                                     <hr class="card-divider">
@@ -867,13 +882,13 @@
                                     <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
                                     <hr class="card-divider">
                                     <div class="card-meta-middle">
-                                        <div class="info-item">
-                                            <span>سید ایمان هاشمی</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                            <span>سید ایمان هاشمی</span>
                                         </div>
-                                        <div class="info-item">
-                                            <span>۶۳ : ۳۰ : ۳۶</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                            <span>۶۳ : ۳۰ : ۳۶</span>
                                         </div>
                                     </div>
                                     <hr class="card-divider">
@@ -906,13 +921,13 @@
                                     <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
                                     <hr class="card-divider">
                                     <div class="card-meta-middle">
-                                        <div class="info-item">
-                                            <span>سید ایمان هاشمی</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                            <span>سید ایمان هاشمی</span>
                                         </div>
-                                        <div class="info-item">
-                                            <span>۶۳ : ۳۰ : ۳۶</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                            <span>۶۳ : ۳۰ : ۳۶</span>
                                         </div>
                                     </div>
                                     <hr class="card-divider">
@@ -955,13 +970,13 @@
                                     <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
                                     <hr class="card-divider">
                                     <div class="card-meta-middle">
-                                        <div class="info-item">
-                                            <span>سید ایمان هاشمی</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                            <span>سید ایمان هاشمی</span>
                                         </div>
-                                        <div class="info-item">
-                                            <span>۶۳ : ۳۰ : ۳۶</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                            <span>۶۳ : ۳۰ : ۳۶</span>
                                         </div>
                                     </div>
                                     <hr class="card-divider">
@@ -1004,13 +1019,13 @@
                                     <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
                                     <hr class="card-divider">
                                     <div class="card-meta-middle">
-                                        <div class="info-item">
-                                            <span>سید ایمان هاشمی</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                            <span>سید ایمان هاشمی</span>
                                         </div>
-                                        <div class="info-item">
-                                            <span>۶۳ : ۳۰ : ۳۶</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                            <span>۶۳ : ۳۰ : ۳۶</span>
                                         </div>
                                     </div>
                                     <hr class="card-divider">
@@ -1043,13 +1058,13 @@
                                     <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
                                     <hr class="card-divider">
                                     <div class="card-meta-middle">
-                                        <div class="info-item">
-                                            <span>سید ایمان هاشمی</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                            <span>سید ایمان هاشمی</span>
                                         </div>
-                                        <div class="info-item">
-                                            <span>۶۳ : ۳۰ : ۳۶</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                            <span>۶۳ : ۳۰ : ۳۶</span>
                                         </div>
                                     </div>
                                     <hr class="card-divider">
@@ -1092,13 +1107,13 @@
                                     <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
                                     <hr class="card-divider">
                                     <div class="card-meta-middle">
-                                        <div class="info-item">
-                                            <span>سید ایمان هاشمی</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                            <span>سید ایمان هاشمی</span>
                                         </div>
-                                        <div class="info-item">
-                                            <span>۶۳ : ۳۰ : ۳۶</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                            <span>۶۳ : ۳۰ : ۳۶</span>
                                         </div>
                                     </div>
                                     <hr class="card-divider">
@@ -1141,13 +1156,13 @@
                                     <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
                                     <hr class="card-divider">
                                     <div class="card-meta-middle">
-                                        <div class="info-item">
-                                            <span>سید ایمان هاشمی</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                            <span>سید ایمان هاشمی</span>
                                         </div>
-                                        <div class="info-item">
-                                            <span>۶۳ : ۳۰ : ۳۶</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                            <span>۶۳ : ۳۰ : ۳۶</span>
                                         </div>
                                     </div>
                                     <hr class="card-divider">
@@ -1180,13 +1195,13 @@
                                     <h3 class="course-title">آموزش جامع لاراول به صورت پروژه محور (Laravel)</h3>
                                     <hr class="card-divider">
                                     <div class="card-meta-middle">
-                                        <div class="info-item">
-                                            <span>سید ایمان هاشمی</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                            <span>سید ایمان هاشمی</span>
                                         </div>
-                                        <div class="info-item">
-                                            <span>۶۳ : ۳۰ : ۳۶</span>
+                                        <div class="info-item-seg">
                                             <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                            <span>۶۳ : ۳۰ : ۳۶</span>
                                         </div>
                                     </div>
                                     <hr class="card-divider">
@@ -1323,12 +1338,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -1377,12 +1392,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -1413,12 +1428,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -1463,12 +1478,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -1515,12 +1530,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -1551,12 +1566,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -1601,12 +1616,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -1653,12 +1668,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
@@ -1689,12 +1704,12 @@
                                 <hr class="card-divider">
                                 <div class="card-meta-middle">
                                     <div class="info-item">
-                                        <span>سید ایمان هاشمی</span>
                                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                        <span>سید ایمان هاشمی</span>
                                     </div>
                                     <div class="info-item">
-                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                         <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path></svg>
+                                        <span>۶۳ : ۳۰ : ۳۶</span>
                                     </div>
                                 </div>
                                 <hr class="card-divider">
