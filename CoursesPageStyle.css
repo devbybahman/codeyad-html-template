@@ -22,7 +22,7 @@
 .courses-content-wrapper { display: flex; align-items: flex-start; gap: 2rem; }
 
 /* Filter Sidebar */
-.courses-filter-sidebar { flex: 0 0 280px; position: sticky; top: 2rem; }
+.courses-filter-sidebar { flex: 0 0 280px; top: 2rem; }
 .mobile-filter-toggle { display: none; }
 .filter-group { margin-bottom: 1.5rem; }
 .filter-group summary {
@@ -205,3 +205,559 @@
 .category-slider-item span {
     font-weight: 500;
 }
+/* ==================== Courses Page Filter Sidebar (FINAL & DEFINITIVE) ==================== */
+
+/* --- Wrapper & Header --- */
+.courses-filter-sidebar { flex: 0 0 300px; }
+.sidebar-filters-content { background-color: var(--secondary-bg); border-radius: 16px; padding: 1.5rem; }
+.filter-main-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.filter-main-header .title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.2rem; font-weight: 700; }
+.filter-main-header .title svg { fill: currentColor; }
+.clear-filters-btn { color: var(--primary-blue); text-decoration: none; font-size: 0.9rem; }
+.filter-search-box { display: flex; margin-bottom: 1.5rem; }
+.filter-search-box input { flex-grow: 1; border: 1px solid var(--border-color); background-color: var(--main-bg); border-radius: 0 8px 8px 0; padding: 0.75rem; color: var(--text-primary); }
+.filter-search-box button { background-color: var(--primary-blue); border: none; border-radius: 8px 0 0 8px; padding: 0 1rem; color: white; cursor: pointer; }
+
+/* --- Accordion Group --- */
+.filter-group { margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; }
+.filter-group summary { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; cursor: pointer; list-style: none; padding: 0.5rem 0; }
+.filter-group summary::-webkit-details-marker { display: none; }
+.filter-group summary::after { content: '‹'; font-size: 1.5rem; transition: transform 0.3s; }
+.filter-group[open] summary::after { transform: rotate(-90deg); }
+.filter-group-content { padding-top: 1rem; }
+.category-search-box { position: relative; margin-bottom: 1rem; }
+.category-search-box input { width: 100%; background-color: var(--main-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.6rem 2.5rem 0.6rem 1rem; color: var(--text-primary); }
+.category-search-box svg { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); fill: var(--text-secondary); }
+.category-scroll-list { list-style: none; padding: 0; max-height: 200px; overflow-y: auto; }
+.category-scroll-list::-webkit-scrollbar { width: 5px; }
+.category-scroll-list::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 5px; }
+
+/* --- Status Buttons --- */
+.status-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.status-buttons label { text-align: center; }
+.status-buttons input { display: none; }
+.status-buttons span { display: block; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-secondary); cursor: pointer; transition: all 0.3s; }
+.status-buttons input:checked + span { background-color: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+
+/* --- Toggle Switches --- */
+.filter-toggles { display: flex; flex-direction: column; gap: 1rem; padding-top: 1rem; }
+.filter-switch { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.filter-switch input { display: none; }
+.switch-slider { position: relative; width: 44px; height: 24px; background-color: var(--main-bg); border-radius: 12px; transition: background-color 0.3s; }
+.switch-slider::before { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background-color: white; border-radius: 50%; transition: transform 0.3s; }
+.filter-switch input:checked + .switch-slider { background-color: var(--primary-blue); }
+.filter-switch input:checked + .switch-slider::before { transform: translateX(20px); }
+
+/* --- Responsive --- */
+.mobile-filter-toggle { display: none; }
+@media (max-width: 992px) {
+    .courses-filter-sidebar { position: static; width: 100%; flex: auto; }
+    .mobile-filter-toggle { display: flex; width: 100%; padding: 0.8rem; background-color: var(--secondary-bg); border: 1px solid var(--border-color); border-radius: 12px; font-size: 1.1rem; color: var(--text-primary); justify-content: center; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; cursor: pointer; }
+    .sidebar-filters-content { max-height: 0; padding: 0; overflow: hidden; transition: max-height 0.4s ease-out, padding 0.4s ease-out; }
+    .sidebar-filters-content.active { max-height: 2000px; padding: 1.5rem; }
+}
+/* ==================== Courses Page Sort Bar (FINAL & CORRECTED) ==================== */
+
+/* کانتینر جدید برای هدر و گرید */
+.courses-grid-area {
+    flex: 1;
+    min-width: 0;
+}
+
+/* هدر گرید که شامل نوار مرتب‌سازی است */
+.courses-grid-header {
+
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.sort-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; /* برای ریسپانسیو */
+    gap: 0.75rem;
+}
+.sort-options svg {
+    fill: var(--text-secondary);
+}
+.sort-options span {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.sort-btn {
+    background-color: var(--main-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.sort-btn:hover {
+    border-color: var(--primary-blue);
+    color: var(--text-primary);
+}
+.sort-btn.active {
+    background-color: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+}
+/* --- Responsive (Final Correction) --- */
+@media (max-width: 992px) {
+    .courses-content-wrapper {
+        flex-direction: column;
+    }
+    .courses-filter-sidebar {
+        position: static;
+        width: 100%;
+        flex: auto;
+    }
+    /* در موبایل، نوار مرتب‌سازی بالای فیلترها قرار می‌گیرد */
+    .courses-grid-area {
+        order: -1;
+    }
+}
+/* ==================== Courses Page (FINAL & DEFINITIVE) ==================== */
+/* ... (کدهای اصلی و دسکتاپ برای فیلتر، گرید و مرتب‌سازی که قبلاً داشتیم) ... */
+
+/* --- استایل‌های جدید برای کارت‌های موبایل --- */
+.mobile-controls, .courses-grid-mobile { display: none; } /* مخفی در دسکتاپ */
+.mobile-course-card {
+    display: flex;
+    gap: 1rem;
+    background-color: var(--secondary-bg);
+    padding: 1rem;
+    border-radius: 16px;
+    text-decoration: none;
+}
+.card-thumb img { width: 100px; height: 100%; object-fit: cover; border-radius: 12px; }
+.card-details { flex-grow: 1; display: flex; flex-direction: column; }
+.card-details h4 { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; }
+.card-meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+.card-info { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: auto; }
+.card-info svg { fill: currentColor; }
+.card-pricing { display: flex; align-items: center; gap: 0.75rem; justify-content: flex-end; }
+.card-pricing .discount-badge { background-color: rgba(255, 159, 67, 0.15); color: #ff9f43; padding: 0.2rem 0.6rem; border-radius: 6px; }
+.card-pricing .final-price { font-weight: bold; color: var(--text-primary); }
+
+/* --- استایل‌های مودال‌های موبایل --- */
+#mobile-modals-container { display: none; }
+.mobile-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1001; }
+.mobile-modal {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--secondary-bg);
+    z-index: 1002;
+    border-radius: 20px 20px 0 0;
+    padding: 1.5rem;
+    transform: translateY(100%);
+    transition: transform 0.4s ease-out;
+}
+
+
+/* ==================== Responsive (FINAL & DEFINITIVE) ==================== */
+@media (max-width: 992px) {
+    /* مخفی کردن المان‌های دسکتاپ */
+    .courses-filter-sidebar, .courses-grid-header, .courses-grid {
+        display: none;
+    }
+
+    /* نمایش المان‌های موبایل */
+    .mobile-controls, .courses-grid-mobile {
+        display: flex;
+    }
+    .mobile-controls { gap: 1rem; margin-bottom: 1.5rem; }
+    .mobile-control-btn { flex: 1; /* ... استایل دکمه‌ها ... */ }
+    .courses-grid-mobile { flex-direction: column; gap: 1rem; }
+}
+/* ==================== Courses Page (FINAL & UNIFIED) ==================== */
+/* ... (تمام استایل‌های قبلی برای هدر و اسلایدر دسته‌بندی‌ها صحیح بودند) ... */
+
+/* --- Main Layout --- */
+.courses-content-wrapper { display: flex; align-items: flex-start; gap: 2rem; }
+.courses-filter-sidebar { flex: 0 0 300px; /* ... استایل‌های قبلی فیلتر ... */ }
+.courses-grid-area { flex: 1; min-width: 0; }
+
+/* --- Desktop Sort Bar --- */
+.courses-grid-header { /* ... استایل‌های قبلی نوار مرتب‌سازی ... */ }
+
+/* --- Mobile Controls --- */
+.mobile-controls { display: none; } /* مخفی در دسکتاپ */
+
+/* --- Courses Grid --- */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+/* ما از همان کلاس .course-card که در کل سایت استفاده می‌شود، در اینجا هم استفاده می‌کنیم */
+
+
+/* ==================== Responsive (FINAL & CORRECTED) ==================== */
+@media (max-width: 992px) {
+    /* 1. مخفی کردن المان‌های دسکتاپ */
+    .courses-filter-sidebar,
+    .courses-grid-header {
+        display: none;
+    }
+
+    /* 2. نمایش المان‌های موبایل */
+    .mobile-controls {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .mobile-control-btn {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem;
+        background-color: var(--secondary-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-primary);
+    }
+    .mobile-control-btn svg { fill: currentColor; width: 24px; }
+
+    /* 3. تغییر گرید به لیست */
+    .courses-grid {
+        grid-template-columns: 1fr; /* گرید به یک ستون تبدیل می‌شود */
+        gap: 1rem;
+    }
+
+    /* 4. تبدیل هر کارت به یک آیتم لیست افقی */
+    .courses-grid .course-card {
+        flex-direction: row; /* چیدمان داخلی کارت افقی می‌شود */
+        align-items: stretch;
+    }
+    .courses-grid .card-image-container {
+        flex: 0 0 120px; /* عرض ثابت برای تصویر */
+        border-radius: 12px 0 0 12px;
+    }
+    .courses-grid .card-content {
+        padding: 0.75rem;
+    }
+    .courses-grid .course-title {
+        font-size: 0.9rem;
+        min-height: auto;
+    }
+    .courses-grid .card-meta-middle {
+        display: none; /* برای سادگی، اطلاعات میانی را در موبایل حذف می‌کنیم */
+    }
+}
+/* ==================== Responsive Courses Page (FINAL & DEFINITIVE) ==================== */
+
+@media (max-width: 992px) {
+    /* --- مخفی کردن المان‌های دسکتاپ --- */
+    .courses-filter-sidebar,
+    .courses-grid-header {
+        display: none;
+    }
+
+    /* --- نمایش المان‌های موبایل --- */
+    .mobile-controls {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .mobile-control-btn {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem;
+        background-color: var(--secondary-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-primary);
+    }
+    .mobile-control-btn svg { fill: currentColor; width: 24px; }
+
+    /* --- تغییر گرید به لیست و اصلاح کارت‌ها --- */
+    .courses-grid {
+        grid-template-columns: 1fr; /* گرید به یک ستون تبدیل می‌شود */
+        gap: 1rem;
+    }
+
+    /*
+      === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
+    */
+    .courses-grid .course-card {
+        display: flex; /* چیدمان افقی */
+        flex-direction: row; /* تصویر در سمت چپ (RTL) */
+        align-items: center; /* تراز عمودی در مرکز */
+    }
+    .courses-grid .card-image-container {
+        flex: 0 0 100px; /* عرض ثابت برای تصویر */
+        height: 100px; /* ارتفاع ثابت برای تصویر */
+        border-radius: 12px;
+    }
+    .courses-grid .card-image-container img {
+        height: 100%; /* تصویر کل کانتینر را پر می‌کند */
+    }
+
+    .courses-grid .card-content {
+        padding: 0.75rem;
+        width: 100%; /* برای اینکه عرض کامل بگیرد */
+    }
+    .courses-grid .course-title {
+        font-size: 0.9rem;
+        min-height: auto;
+    }
+
+    /* نمایش مجدد اطلاعات میانی و استایل‌دهی به آن */
+    .courses-grid .card-meta-middle {
+        display: flex;
+        justify-content: flex-end; /* تراز از راست */
+        padding: 0.5rem 0;
+        font-size: 0.8rem;
+    }
+    .courses-grid .info-item {
+        flex-direction: row-reverse; /* برعکس کردن جهت برای نمایش صحیح */
+    }
+
+    /* اصلاح فوتر کارت برای چیدمان بهتر */
+    .courses-grid .card-footer {
+        flex-direction: row; /* قیمت در سمت راست */
+        align-items: center;
+    }
+    .courses-grid .price-section {
+        flex-direction: row; /* قیمت‌ها کنار هم */
+        align-items: baseline;
+    }
+}/* ==================== Final & Definitive Responsive for Courses Page ==================== */
+
+/* --- استایل برای تبلت (992px) --- */
+@media (max-width: 992px) {
+    /* 1. مخفی کردن المان‌های دسکتاپ */
+    .courses-filter-sidebar,
+    .courses-grid-header {
+        display: none;
+    }
+
+    /* 2. نمایش المان‌های موبایل/تبلت */
+    .mobile-controls {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .mobile-control-btn {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem;
+        background-color: var(--secondary-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-primary);
+    }
+    .mobile-control-btn svg { fill: currentColor; width: 24px; }
+
+    /*
+      3. مهم‌ترین اصلاح: در حالت تبلت، گرید را دو ستونی می‌کنیم
+      و کارت‌ها به صورت خودکار کش می‌آیند.
+    */
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* --- استایل برای موبایل (768px) --- */
+@media (max-width: 768px) {
+    /* 1. گرید را به یک ستون تبدیل می‌کنیم */
+    .courses-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    /* 2. هر کارت را به یک آیتم لیست افقی تبدیل می‌کنیم */
+    .courses-grid .course-card {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+    .courses-grid .card-image-container {
+        flex: 0 0 100px;
+        height: 100px;
+        border-radius: 12px 0 0 12px;
+    }
+    .courses-grid .card-image-container img {
+        height: 100%;
+    }
+    .courses-grid .card-content {
+        padding: 0.75rem;
+        width: 100%;
+    }
+    .courses-grid .course-title {
+        font-size: 0.9rem;
+        min-height: auto;
+    }
+    .courses-grid .card-meta-middle {
+        display: flex;
+        justify-content: flex-end;
+        padding: 0.5rem 0;
+        font-size: 0.8rem;
+    }
+    .courses-grid .info-item {
+        flex-direction: row;
+    }
+    .courses-grid .card-footer {
+        flex-direction: row;
+        align-items: center;
+    }
+    .courses-grid .price-section {
+        flex-direction: row;
+        align-items: baseline;
+    }
+}
+/* ==================== Final & Definitive Tooltip Styles (with Mobile Fallback) ==================== */
+
+
+
+/* --- استایل‌های موبایل و تبلت (کوچکتر از 992px) --- */
+@media (max-width: 992px) {
+    .tooltip-container {
+        /* در موبایل، کانتینر فقط یک عنصر عادی است */
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        /* حذف استایل‌های اضافی */
+        background-color: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+
+    /* 1. آیکون SVG را مخفی می‌کنیم */
+    .tooltip-container svg {
+        display: none;
+    }
+
+    /* 2. متن تولتیپ را به صورت یک متن عادی نمایش می‌دهیم */
+    .tooltip-text {
+        /* ریست کردن تمام استایل‌های دسکتاپ */
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: static !important;
+        transform: none !important;
+        width: auto !important;
+
+        /* استایل جدید برای متن عادی */
+        background: none !important;
+        color: var(--text-secondary) !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        white-space: normal !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* 3. فلش تولتیپ را در موبایل مخفی می‌کنیم */
+    .tooltip-text::after {
+        display: none !important;
+    }
+}
+/* ==================== Final & Correct Responsive Fix for Category Slider ==================== */
+
+@media (max-width: 768px) {
+    /* 1. کوچک کردن ارتفاع و پدینگ کلی کارت */
+    .category-slider-item {
+        height: 90px;
+        padding: 1rem 0.5rem;
+        gap: 0.5rem; /* کاهش فاصله بین آیکون و متن */
+    }
+
+    /* 2. کوچک کردن اندازه آیکون */
+    .category-slider-item svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* 3. مهم‌ترین اصلاح: جلوگیری از شکستن متن و کوچک کردن فونت */
+    .category-slider-item span {
+        font-size: 0.8rem;
+        white-space: nowrap; /* از شکستن متن و رفتن به خط بعدی جلوگیری می‌کند */
+    }
+}
+/* حالت پیش‌فرض: همه مودال‌ها پایین مخفی باشن */
+
+
+/* فقط همون مودالی که کلاس active می‌گیره بالا میاد */
+.mobile-modal.active {
+    transform: translateY(0);
+}
+/* ==================== Mobile Modals (FINAL & CORRECTED) ==================== */
+#mobile-modals-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1000;
+    display: none; /* مخفی به صورت پیش‌فرض */
+}
+#mobile-modals-container.active { display: block; }
+
+.mobile-modal-overlay {
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+#mobile-modals-container.active .mobile-modal-overlay { opacity: 1; }
+
+.mobile-modal {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%;
+    max-height: 80vh; /* حداکثر ارتفاع */
+    display: flex;
+    flex-direction: column;
+    background: var(--secondary-bg);
+    z-index: 1002;
+    border-radius: 20px 20px 0 0;
+    transform: translateY(100%);
+    transition: transform 0.4s ease-out;
+}
+.mobile-modal.active { transform: translateY(0); }
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0; /* جلوگیری از کوچک شدن هدر */
+}
+.modal-header h3 { font-size: 1.2rem; font-weight: 700; }
+.close-modal-btn { background: none; border: none; font-size: 2rem; color: var(--text-secondary); cursor: pointer; }
+
+.modal-content {
+    padding: 1.5rem;
+    overflow-y: auto; /* فعال کردن اسکرول داخلی در صورت نیاز */
+}
+
+/* استایل لیست مرتب‌سازی */
+.sort-modal-list { list-style: none; padding: 0; }
+.sort-modal-list li a {
+    display: block;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+    text-decoration: none;
+    color: var(--text-secondary);
+}
+.sort-modal-list li:last-child a { border-bottom: none; }
+.sort-modal-list li a.active { color: var(--primary-blue); font-weight: bold; }
