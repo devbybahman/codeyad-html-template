@@ -1,0 +1,207 @@
+/* ==================== Courses Page Styles ==================== */
+.courses-page-main { padding: 3rem 0; }
+.courses-page-title { text-align: right; font-size: 1.8rem; margin-bottom: 1.5rem; }
+
+/* Category Slider */
+.category-slider { margin-bottom: 2rem; }
+.category-slider-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    background-color: var(--secondary-bg);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    transition: all 0.3s;
+}
+.category-slider-item:hover { background-color: var(--main-bg); color: var(--text-primary); }
+.category-slider-item.active { background-color: var(--primary-blue); color: white; }
+
+.courses-content-wrapper { display: flex; align-items: flex-start; gap: 2rem; }
+
+/* Filter Sidebar */
+.courses-filter-sidebar { flex: 0 0 280px; position: sticky; top: 2rem; }
+.mobile-filter-toggle { display: none; }
+.filter-group { margin-bottom: 1.5rem; }
+.filter-group summary {
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    list-style: none; /* Hide default arrow */
+    position: relative;
+}
+.filter-group summary::-webkit-details-marker { display: none; }
+.filter-group summary::after {
+    content: '‹';
+    position: absolute;
+    left: 0;
+    font-size: 1.5rem;
+    transition: transform 0.3s;
+}
+.filter-group[open] summary::after { transform: rotate(-90deg); }
+.filter-list { list-style: none; padding: 1rem 0 0 0; }
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+}
+.filter-option input { /* Hide default checkbox/radio */
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.filter-option span::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    margin-left: 0.5rem;
+    transition: all 0.3s;
+}
+.filter-option input:checked + span::before {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z'/%3E%3C/svg%3E");
+}
+
+/* Courses Grid */
+.courses-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+
+/* Responsive */
+@media (max-width: 992px) {
+    .courses-content-wrapper { flex-direction: column; }
+    .courses-filter-sidebar {
+        position: static;
+        width: 100%;
+    }
+    .mobile-filter-toggle {
+        display: flex;
+        width: 100%;
+        padding: 0.8rem;
+        background-color: var(--secondary-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        font-size: 1.1rem;
+        color: var(--text-primary);
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .sidebar-filters-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-out;
+    }
+    .sidebar-filters-content.active {
+        max-height: 1000px; /* Large enough to show all filters */
+    }
+}
+/* ==================== Category Slider (FINAL & CORRECTED) ==================== */
+.category-slider {
+    margin-bottom: 2rem;
+}
+
+.category-slider-item {
+    display: flex;
+    /* 1. چیدمان را ستونی می‌کنیم */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem; /* فاصله بین آیکون و متن */
+
+    padding: 1.5rem 1rem;
+    height: 120px; /* ارتفاع ثابت برای زیبایی */
+
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    transition: all 0.3s;
+}
+
+.category-slider-item:hover {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+.category-slider-item.active {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+}
+
+.category-slider-item svg {
+    width: 32px;
+    height: 32px;
+    fill: currentColor; /* رنگ آیکون از والدش به ارث می‌رسد */
+}
+
+.category-slider-item span {
+    font-weight: 500;
+}
+/* ==================== Category Slider (FINAL & GUARANTEED ICON FIX) ==================== */
+
+.category-slider {
+    margin-bottom: 2rem;
+}
+
+.category-slider-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+    height: 120px;
+
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    text-decoration: none;
+
+    /* 1. رنگ پیش‌فرض برای متن و آیکون */
+    color: var(--text-secondary);
+    transition: all 0.3s;
+}
+
+.category-slider-item:hover {
+    border-color: var(--primary-blue);
+    /* 2. در حالت هاور، رنگ متن و آیکون آبی می‌شود */
+    color: var(--primary-blue);
+}
+
+.category-slider-item.active {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    /* 3. در حالت فعال، رنگ متن و آیکون سفید می‌شود */
+    color: white;
+}
+
+.category-slider-item svg {
+    width: 32px;
+    height: 32px;
+}
+
+/*
+  === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
+  این کد به تمام خطوط (path) داخل SVG دستور می‌دهد که رنگ stroke خود را
+  از پدرشان (تگ a) به ارث ببرند و هر رنگ هاردکد شده‌ای را نادیده بگیرند.
+*/
+.category-slider-item svg path {
+    stroke: currentColor !important;
+    fill: none;
+}
+
+.category-slider-item span {
+    font-weight: 500;
+}
