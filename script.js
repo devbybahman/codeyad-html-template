@@ -159,23 +159,40 @@ document.addEventListener('DOMContentLoaded', () => {
     // کد جدید برای اسلایدر پرومو
     const promoSwiper = new Swiper('.promo-slider', {
         loop: true,
-        effect: 'fade', // افکت محو شدن برای زیبایی بیشتر
+        effect: 'fade',
         fadeEffect: {
             crossFade: true
         },
-
-        // پخش خودکار
         autoplay: {
-            delay: 5000, // هر 5 ثانیه
+            delay: 5000,
             disableOnInteraction: false,
         },
 
-        // دکمه‌های صفحه‌بندی
+        // ===== بخش جدید برای فعال‌سازی دکمه‌ها =====
         pagination: {
-            el: '.promo-pagination-external',
-            clickable: true,
+            el: '.swiper-pagination', // به Swiper می‌گوییم از این عنصر استفاده کن
+            clickable: true,       // باعث می‌شود دکمه‌ها قابل کلیک باشند
         },
     });
+    const heroSwiper = new Swiper('.hero-main-slider', {
+        loop: true,
+        effect: 'fade',
+        fadeEffect: {
+            crossFade: true
+        },
+        // پخش خودکار
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false,
+        },
+
+        // اتصال دکمه‌های چپ و راست
+        navigation: {
+            nextEl: '.hero-slider-next',
+            prevEl: '.hero-slider-prev',
+        },
+    });
+
 });
 // ====== FAQ Accordion Logic ======
 document.addEventListener('DOMContentLoaded', () => {

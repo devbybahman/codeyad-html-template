@@ -359,7 +359,7 @@ input:checked + .slider:before { background-color: #222; transform: translateX(1
 /* Light Theme Variables */
 body.light-theme {
     --main-bg: #f8f9fa;
-    --secondary-bg: #e9ecef;
+    --secondary-bg: #ffffff;
     --text-primary: #212529;
     --text-secondary: #6c757d;
     --border-color: #dee2e6;
@@ -3503,7 +3503,7 @@ body, main, .container, .blog-page-wrapper {
 .latest-courses-section .latest-courses-slider .card-footer .price-section:only-child {
 
     margin-right: auto; /* حاشیه خودکار از دو طرف، آیتم را وسط‌چین می‌کند */
-    margin-left: auto;/* برای اطمینان از عدم وسط‌چین شدن */
+    margin-left: 0;/* برای اطمینان از عدم وسط‌چین شدن */
 }
 
 /*
@@ -3626,3 +3626,541 @@ body, main, .container, .blog-page-wrapper {
 }
 
 
+.price-section {
+    display: flex;
+    flex-direction: column; /* 1. قیمت‌ها را به صورت ستونی زیر هم می‌چینیم */
+    align-items: flex-end; /* 2. آیتم‌ها را در انتهای ستون (سمت چپ در RTL) تراز می‌کنیم */
+    gap: 0.25rem;
+}
+.card-footer .price-section:only-child::before {
+    content: '';
+    /* ارتفاعی معادل با تگ تخفیف به آن می‌دهیم */
+    height: 23px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==================== Styling for Promo Section Swiper Pagination ==================== */
+
+/* ==================== Promo Section & Pagination (FINAL CENTERING FIX) ==================== */
+
+.promo-section {
+    padding: 5rem 0;
+}
+
+/* 1. مهم‌ترین اصلاح: اضافه کردن position: relative */
+.promo-slider {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative; /* این دستور قطعی، مشکل را حل می‌کند */
+}
+
+.promo-slide-link {
+    display: block;
+    width: 100%;
+    padding-top: 28%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 2. استایل موقعیت‌یابی که حالا به درستی کار خواهد کرد */
+.promo-slider .swiper-pagination {
+    position: absolute;
+    bottom: 15px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: auto !important;
+}
+
+/* استایل خود دکمه‌ها (بدون تغییر) */
+.promo-slider .swiper-pagination-bullet {
+    width: 20px;
+    height: 6px;
+    border-radius: 4px;
+    background-color: rgba(171, 171, 171, 0.6) ;
+    opacity: 1;
+    transition: background-color 0.3s;
+}
+
+.promo-slider .swiper-pagination-bullet-active {
+    background-color: var(--primary-blue);
+}
+
+/* === ریسپانسیو === */
+@media (max-width: 768px) {
+    .promo-section {
+        padding: 3rem 0;
+    }
+    .promo-slide-link {
+        padding-top: 40%;
+    }
+}
+/* ==================== Pagination Centering (FINAL & GUARANTEED FIX) ==================== */
+
+.promo-slider {
+    position: relative; /* این خط برای مرجع بودن والد ضروری است */
+}
+
+.promo-slider .swiper-pagination {
+    position: absolute;
+    bottom: 15px !important;
+
+    /* --- تکنیک جدید و قطعی برای وسط‌چین کردن --- */
+    left: 0;
+    right: 0;
+    margin-right: auto;
+    margin-left: auto;
+
+    /*
+      این دستور عرض کانتینر را به اندازه محتوای داخلی‌اش (دایره‌ها) محدود می‌کند
+      و به margin: auto اجازه می‌دهد تا آن را به درستی در مرکز قرار دهد.
+    */
+
+    width: fit-content;
+}
+
+/* استایل خود دایره‌ها بدون تغییر باقی می‌ماند */
+.promo-slider .swiper-pagination-bullet {
+    width: 20px;
+    height: 6px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.6);
+    opacity: 1;
+    transition: background-color 0.3s;
+}
+
+.promo-slider .swiper-pagination-bullet-active {
+    background-color: var(--primary-blue);
+}
+/* ==================== Promo Section (FINAL & CORRECTED with <img> tag) ==================== */
+
+.promo-section {
+
+}
+
+.promo-slider {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden; /* ضروری برای اعمال border-radius */
+    position: relative;
+}
+
+/*
+  مهم‌ترین اصلاح: ما دیگر به لینک استایل پس‌زمینه نمی‌دهیم.
+  لینک فقط یک کانتینر ساده است.
+*/
+.promo-slide-link {
+    display: block;
+    width: 100%;
+}
+
+/* استایل اصلی تصویر که باعث می‌شود همیشه کامل و ریسپانسیو باشد */
+.promo-slide-link img {
+    display: block; /* برای حذف فاصله اضافی زیر تصویر */
+    width: 100% !important; /* همیشه عرض کامل را می‌گیرد */
+    height: 100% !important; /* ارتفاع به صورت خودکار و با حفظ نسبت تصویر تنظیم می‌شود */
+}
+
+/* استایل Pagination بدون تغییر باقی می‌ماند و به درستی کار خواهد کرد */
+.promo-slider .swiper-pagination {
+    position: absolute;
+    bottom: 5px !important;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto !important;
+}
+.promo-slider .swiper-pagination-bullet {
+    width: 20px;
+    height: 6px;
+    border-radius: 4px !important;
+    background-color: rgba(255, 255, 255, 0.6);
+    opacity: 1;
+    transition: background-color 0.3s;
+}
+.promo-slider .swiper-pagination-bullet-active {
+    background-color: var(--primary-blue);
+}
+
+/* ریسپانسیو دیگر نیازی به تغییر padding-top ندارد */
+@media (max-width: 768px) {
+    .promo-section {
+        padding: 3rem 0;
+    }
+}
+
+
+
+
+
+
+
+
+
+/* ==================== Hero Slider (FINAL & INTERACTIVE) ==================== */
+
+/* Main Swiper Container */
+.hero-main-slider {
+    flex-basis: 45%;
+    position: relative;
+    border-radius: 20px;
+    height: 500px;
+    overflow: hidden;
+}
+
+/* Individual Slide Styles */
+.hero-slide-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.slide-bg-text { position: absolute; font-size: 8rem; font-weight: 900; color: rgba(0,0,0,0.1); user-select: none; z-index: 1; }
+.slide-character { position: absolute; bottom: -15px; width: 90%; max-width: 450px; z-index: 2; }
+.slide-content { position: relative; width: 100%; height: 100%; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 1.5rem; }
+.slide-title-top { font-size: 1.8rem; font-weight: 700; color: #4b3a2f; }
+.laptop-logo { position: absolute; top: 59%; left: 50%; transform: translate(-50%, -50%); color: #333; font-weight: bold; }
+.slide-title-bottom { font-size: 1.2rem; font-weight: 500; color: #4b3a2f; margin-bottom: 3.5rem; }
+
+/* Navigation Buttons */
+.hero-slider-nav {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.5rem;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+.hero-nav-arrow {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 0.5rem;
+    transition: color 0.3s;
+}
+.hero-nav-arrow:hover { color: var(--text-primary); }
+.nav-divider {
+    width: 1px;
+    height: 20px;
+    background-color: var(--border-color);
+    transition: background-color 0.3s;
+}
+
+/* Light Theme Styles for Navigation */
+body.light-theme .hero-slider-nav {
+    background-color: #fff;
+    border-color: #dee2e6;
+}
+body.light-theme .hero-nav-arrow {
+    color: #6c757d;
+}
+body.light-theme .hero-nav-arrow:hover {
+    color: #212529;
+}
+body.light-theme .nav-divider {
+    background-color: #dee2e6;
+}
+/* ==================== Hero Section (FINAL & CORRECT RESPONSIVE SLIDER) ==================== */
+
+/* === استایل‌های کلی بخش Hero === */
+.hero-section { padding: 5rem 0; }
+.hero-content { display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
+.hero-text { flex: 1; }
+/* ... (تمام استایل‌های دیگر بخش .hero-text, .hero-buttons, .hero-stats که قبلاً صحیح بودند) ... */
+
+/* === استایل‌های اسلایدر تعاملی (مشترک برای دسکتاپ و موبایل) === */
+.hero-main-slider {
+    flex-basis: 45%;
+    position: relative;
+    border-radius: 20px;
+    height: 500px;
+    overflow: hidden;
+}
+.hero-slide-item { position: relative; display: flex; align-items: center; justify-content: center; }
+.slide-bg-text { position: absolute; font-size: 8rem; font-weight: 900; color: rgba(0,0,0,0.1); user-select: none; z-index: 1; }
+.slide-character { position: absolute; bottom: -15px; width: 90%; max-width: 450px; z-index: 2; }
+.slide-content { position: relative; width: 100%; height: 100%; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 1.5rem; }
+.slide-title-top { font-size: 1.8rem; font-weight: 700; color: #4b3a2f; }
+.laptop-logo { position: absolute; top: 59%; left: 50%; transform: translate(-50%, -50%); color: #333; font-weight: bold; }
+.slide-title-bottom { font-size: 1.2rem; font-weight: 500; color: #4b3a2f; margin-bottom: 3.5rem; }
+.hero-slider-nav { position: absolute; bottom: 1.5rem; left: 1.5rem; z-index: 4; display: flex; align-items: center; background-color: var(--secondary-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 0.5rem; transition: background-color 0.3s, border-color 0.3s; }
+.hero-nav-arrow { background: none; border: none; color: var(--text-secondary); font-size: 1.8rem; cursor: pointer; line-height: 1; padding: 0 0.5rem; transition: color 0.3s; }
+.hero-nav-arrow:hover { color: var(--text-primary); }
+.nav-divider { width: 1px; height: 20px; background-color: var(--border-color); transition: background-color 0.3s; }
+
+/* استایل تم روشن */
+body.light-theme .hero-slider-nav { background-color: #fff; border-color: #dee2e6; }
+body.light-theme .hero-nav-arrow { color: #6c757d; }
+body.light-theme .hero-nav-arrow:hover { color: #212529; }
+body.light-theme .nav-divider { background-color: #dee2e6; }
+
+
+/* =================================================================== */
+/* === کدهای ریسپانسیو قدیمی و صحیح (مهم‌ترین بخش) === */
+/* =================================================================== */
+
+@media (max-width: 992px) {
+    .hero-content {
+        flex-direction: column;
+    }
+    .hero-text {
+        order: 2;
+        text-align: center;
+    }
+    .hero-main-slider {
+        order: 1;
+        width: 100%;
+        max-width: 450px;
+        margin-bottom: 2rem;
+        flex-basis: auto; /* ریست کردن عرض در موبایل */
+    }
+}
+
+
+/* ==================== Final & Correct Responsive Styles for Hero Section ==================== */
+
+@media (max-width: 992px) {
+    /* 1. چیدمان اصلی را ستونی می‌کنیم */
+    .hero-content {
+        flex-direction: column;
+    }
+    .hero-text {
+        order: 2;
+        text-align: center;
+    }
+
+    /* 2. استایل‌های اسلایدر در حالت تبلت و موبایل */
+    .hero-main-slider {
+        order: 1;
+        width: 100%;
+        max-width: 450px ; /* برای حفظ ظاهر در مرکز */
+        margin-bottom: 0rem ;
+        flex-basis: auto;
+
+        /*
+          === مهم‌ترین اصلاح کلیدی ===
+          ارتفاع را داینامیک می‌کنیم تا به اندازه محتوای داخلی (عکس) باشد.
+        */
+        height: auto;
+        background: none !important; /* پس‌زمینه رنگی دیگر لازم نیست */
+    }
+
+    /* 3. موقعیت کاراکتر را برای چیدمان ستونی ریست می‌کنیم */
+    .slide-character {
+        position: static; /* از حالت absolute خارج می‌شود تا در جریان عادی صفحه قرار بگیرد */
+        transform: none;  /* هرگونه transform را ریست می‌کنیم */
+    }
+
+    /* 4. برای سادگی، متن‌ها و دکمه‌های روی اسلایدر را در موبایل مخفی می‌کنیم */
+    .slide-content,
+    .slide-bg-text,
+    .hero-slider-nav {
+        display: none;
+    }
+}
+/* ==================== Final & Correct Mobile Styles for Hero Slider ==================== */
+
+@media (max-width: 576px) {
+    /* ارتفاع اسلایدر را داینامیک می‌کنیم */
+    .hero-main-slider {
+        height: auto;
+        background: none;
+    }
+
+    /* موقعیت کاراکتر را ریست می‌کنیم */
+    .slide-character {
+        position: static;
+        transform: none;
+    }
+
+    /*
+      === مهم‌ترین اصلاح کلیدی ===
+      ما فقط متن‌های روی تصویر را مخفی می‌کنیم، اما دکمه‌ها را نگه می‌داریم.
+    */
+    .slide-content,
+    .slide-bg-text {
+        display: none;
+    }
+
+    /* استایل دکمه‌ها را برای نمایش بهتر در پایین تصویر، کمی تغییر می‌دهیم */
+    .hero-slider-nav {
+        /* به جای چسبیدن به گوشه، در مرکز پایین قرار می‌گیرد */
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+    }
+}
+/* ==================== Hero Section (FINAL & DEFINITIVE RESPONSIVE FIX) ==================== */
+
+/* === استایل‌های کلی بخش Hero === */
+.hero-section {
+    padding: 5rem 0; /* پدینگ برای دسکتاپ */
+}
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+.hero-text { flex: 1; }
+/* ... (تمام استایل‌های دیگر بخش .hero-text, .hero-buttons, .hero-stats که قبلاً صحیح بودند) ... */
+
+/* === استایل‌های اسلایدر تعاملی (مشترک) === */
+.hero-main-slider {
+    flex-basis: 45%;
+    position: relative;
+    border-radius: 20px;
+    height: 500px;
+    overflow: hidden;
+}
+.hero-slide-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.slide-bg-text, .slide-content { /* استایل‌های متن‌های روی اسلایدر */ }
+.slide-character { position: absolute; bottom: -15px; width: 90%; max-width: 450px; z-index: 2; }
+/* ... (سایر استایل‌های داخلی اسلایدر که قبلاً صحیح بودند) ... */
+
+/* استایل دکمه‌های ناوبری */
+.hero-slider-nav {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.5rem;
+    transition: all 0.3s;
+}
+/* ... (سایر استایل‌های دکمه‌ها و تم روشن که قبلاً صحیح بودند) ... */
+
+
+/* =================================================================== */
+/* === کدهای ریسپانسیو نهایی و تضمینی === */
+/* =================================================================== */
+@media (max-width: 992px) {
+    /* 1. کاهش پدینگ کلی */
+    .hero-section {
+        padding: 2rem 0;
+    }
+
+    /* 2. چیدمان ستونی */
+    .hero-content {
+        flex-direction: column;
+    }
+    .hero-text {
+        order: 2;
+        text-align: center;
+    }
+
+    /* 3. استایل‌های کانتینر اسلایدر */
+    .hero-main-slider {
+        order: 1;
+        width: 100%;
+        max-width: 450px;
+        margin-bottom: 2rem;
+        flex-basis: auto;
+        height: auto;
+        background: none !important;
+        /* border-radius و overflow: hidden از حالت دسکتاپ به ارث می‌رسد و صحیح است */
+    }
+
+    /*
+      === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
+      ما به تصویر دستور می‌دهیم که عرض کامل داشته باشد.
+    */
+    .slide-character {
+        position: static;
+        transform: none;
+        width: 100%; /* عرض را به ۱۰۰٪ تغییر می‌دهیم */
+        max-width: 100%; /* برای اطمینان از بازنویسی استایل دسکتاپ */
+    }
+
+    /* 5. مخفی کردن عناصر اضافی */
+    .slide-content,
+    .slide-bg-text {
+        display: none;
+    }
+
+    /* 6. موقعیت‌دهی دکمه‌ها */
+    .hero-slider-nav {
+        left: 10%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+    }
+}
+@media (max-width: 992px) {
+    /* 1. کاهش پدینگ کلی */
+    .hero-section {
+        padding: 2rem 0;
+    }
+
+    /* 2. چیدمان ستونی */
+    .hero-content {
+        flex-direction: column;
+    }
+    .hero-text {
+        order: 2;
+        text-align: center;
+    }
+
+    /* 3. استایل‌های کانتینر اسلایدر */
+    .hero-main-slider {
+        order: 1;
+        width: 100%;
+        max-width: 450px;
+        margin-bottom: 2rem;
+        flex-basis: auto;
+        height: auto;
+        background: none !important;
+        /* border-radius و overflow: hidden از حالت دسکتاپ به ارث می‌رسد و صحیح است */
+    }
+
+    /*
+      === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
+      ما به تصویر دستور می‌دهیم که عرض کامل داشته باشد.
+    */
+    .slide-character {
+        position: static;
+        transform: none;
+        width: 100%; /* عرض را به ۱۰۰٪ تغییر می‌دهیم */
+        max-width: 100%; /* برای اطمینان از بازنویسی استایل دسکتاپ */
+    }
+
+    /* 5. مخفی کردن عناصر اضافی */
+    .slide-content,
+    .slide-bg-text {
+        display: none;
+    }
+
+    /* 6. موقعیت‌دهی دکمه‌ها */
+    .hero-slider-nav {
+        left: 10%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+    }
+}
