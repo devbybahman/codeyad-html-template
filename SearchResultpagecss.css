@@ -1,0 +1,150 @@
+/*SearchResult*/
+/* ==================== Search Results Page Styles ==================== */
+.search-page-main {
+    padding: 3rem 0;
+}
+.search-page-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+.search-page-header h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+.search-page-header h3 span {
+    font-weight: 800;
+    color: var(--primary-blue);
+}
+
+.search-tabs-container {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+.search-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.search-tab-btn:hover {
+    border-color: var(--primary-blue);
+}
+.search-tab-btn.active {
+    background-color: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+}
+.count-badge {
+    background-color: var(--main-bg);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.8rem;
+}
+.search-tab-btn.active .count-badge {
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+}
+
+.search-panel {
+    display: none;
+}
+.search-panel.active {
+    display: block;
+}
+
+.search-results-grid {
+    display: grid;
+    /* گرید ریسپانسیو برای کارت‌ها */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* --- Responsive for Search Page --- */
+@media (max-width: 768px) {
+    /*
+      خلاقیت ریسپانسیو:
+      - تب‌ها تمام عرض را می‌گیرند.
+      - گرید به یک ستون تبدیل می‌شود.
+    */
+    .search-tabs-container {
+        flex-direction: column;
+    }
+    .search-tab-btn {
+        justify-content: center; /* برای وسط‌چین شدن محتوای دکمه */
+    }
+
+    .search-results-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==================== Search Results Tabs (FINAL & CORRECTED) ==================== */
+
+/* 1. کانتینر اصلی تب‌ها که پس‌زمینه تیره و لبه‌های گرد دارد */
+.search-tabs-container {
+    display: flex;
+    background-color: var(--secondary-bg); /* پس‌زمینه اصلی */
+    border-radius: 12px;
+    padding: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+/* 2. استایل دکمه‌های تب */
+.search-tab-btn {
+    flex: 1; /* هر دکمه نصف عرض را می‌گیرد */
+    display: flex;
+    justify-content: center; /* برای وسط‌چین کردن محتوای داخلی */
+    align-items: center;
+    gap: 0.75rem;
+
+    border: none; /* حذف بوردر پیش‌فرض */
+    background-color: transparent; /* پس‌زمینه پیش‌فرض شفاف است */
+    color: var(--text-secondary); /* رنگ متن غیرفعال */
+
+    padding: 0.8rem 1rem;
+    border-radius: 8px; /* لبه‌های گرد برای دکمه داخلی */
+    font-family: inherit;
+    font-size: 1.1rem; /* فونت کمی بزرگتر */
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+/* 3. استایل دکمه فعال */
+.search-tab-btn.active {
+    background-color: var(--primary-blue);
+    color: white;
+    box-shadow: 0 4px 10px rgba(13, 110, 253, 0.2);
+}
+
+/* 4. استایل شمارنده */
+.count-badge {
+    color: var(--primary-blue);
+    font-weight: 500;
+}
+
+/* 5. استایل شمارنده در حالت فعال */
+.search-tab-btn.active .count-badge {
+    color: white;
+}
+
+/* === ریسپانسیو (بدون تغییر و عالی) === */
+@media (max-width: 768px) {
+    .search-tabs-container {
+        flex-direction: column;
+    }
+    .search-tab-btn {
+        justify-content: center;
+    }
+}
