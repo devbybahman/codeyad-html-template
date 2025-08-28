@@ -1,0 +1,246 @@
+/* ==================== Donate Page Styles ==================== */
+.donate-page-main { padding: 3rem 0; }
+.donate-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+}
+.donate-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+.donate-subtitle { color: var(--text-secondary); margin-bottom: 2rem; }
+
+.coffee-counter {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+.counter-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.coffee-icon { font-size: 2rem; }
+.preset-btn, #coffee-quantity {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: var(--main-bg);
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.preset-btn:hover { border-color: var(--primary-blue); }
+.preset-btn.active { background-color: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+#coffee-quantity {
+    border-radius: 12px;
+    text-align: center;
+}
+
+.total-amount {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+.total-amount span:last-child {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.donate-form { display: flex; flex-direction: column; gap: 1.5rem; }
+.form-group { text-align: right; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-family: inherit;
+}
+.donate-submit-btn {
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background-color: #312e81; /* A nice dark purple */
+    border-color: #312e81;
+}
+.donate-submit-btn:hover { background-color: #282569; }
+/* ==================== Donate Page Instructor Info ==================== */
+
+.instructor-info-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--secondary-bg);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+.instructor-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--border-color);
+}
+
+.instructor-info-box p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.instructor-info-box strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+/* ==================== Donate Page (FINAL & CREATIVE VERSION) ==================== */
+
+.donate-page-main { padding: 3rem 0; }
+.donate-wrapper-creative {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start; /* تراز از بالا */
+}
+
+/* --- Right Column: Personal Card --- */
+.donate-personal-card {
+    flex: 1;
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    position: relative; /* برای پترن پس‌زمینه */
+    overflow: hidden;
+}
+.coffee-bean-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none; /* اجازه می‌دهد کلیک از روی آن عبور کند */
+}
+.instructor-avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid var(--border-color);
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+}
+.instructor-name-large {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+}
+.instructor-support-message {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    position: relative; z-index: 1;
+}
+
+/* --- Left Column: Action Area --- */
+.donate-action-column {
+    flex: 1.2; /* کمی فضای بیشتر به این ستون می‌دهیم */
+}
+.donate-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+/* ... بقیه استایل‌های فرم و شمارنده که قبلاً داشتیم، بدون تغییر باقی می‌مانند ... */
+.coffee-counter, .form-group, .donate-submit-btn {
+    /* Existing correct styles */
+}
+.coffee-counter {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: center; /* === این خط کد، مشکل را به طور قطعی حل می‌کند === */
+}
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    .donate-wrapper-creative {
+        flex-direction: column;
+    }
+}
+#coffee-quantity {
+    width: 52px;
+    height: 63px;
+    padding: 1px;
+}
+/* ==================== Donate Page (FINAL & DEFINITIVE RESPONSIVE) ==================== */
+.donate-page-main { padding: 3rem 0; }
+
+/* --- Mobile First Design --- */
+.donate-page-wrapper { max-width: 500px; margin: 0 auto; }
+.donate-content-box {
+    background-color: var(--secondary-bg);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+.donate-title-mobile { font-size: 1.8rem; font-weight: 800; text-align: center; margin-bottom: 1.5rem; }
+.donate-instructor-summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--main-bg);
+    padding: 0.75rem;
+    border-radius: 12px;
+}
+.donate-instructor-summary img { width: 50px; height: 50px; border-radius: 50%; }
+.donate-instructor-summary p { color: var(--text-secondary); }
+.donate-instructor-summary strong { color: var(--text-primary); }
+.donate-sidebar { display: none; } /* سایدبار در موبایل مخفی است */
+/* ... (تمام استایل‌های دیگر شمارنده و فرم که قبلاً داشتیم، صحیح هستند) ... */
+
+/* --- Desktop Styles --- */
+@media (min-width: 993px) {
+    .donate-page-wrapper {
+        display: flex;
+        flex-direction: row-reverse;
+        max-width: 1000px;
+        gap: 2rem;
+        padding: 3rem;
+    }
+    .donate-content-box { flex: 1.2; }
+    .donate-sidebar {
+        display: flex; /* نمایش سایدبار در دسکتاپ */
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        background-color: var(--secondary-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    .donate-title-mobile, .donate-instructor-summary { display: none; } /* مخفی کردن المان‌های موبایل در دسکتاپ */
+
+    /* استایل‌های داخلی سایدبار دسکتاپ */
+    .coffee-bean-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .instructor-avatar-large { width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--border-color); margin-bottom: 1rem; position: relative; z-index: 1; }
+    .instructor-name-large { font-size: 1.8rem; font-weight: 800; color: var(--text-primary); margin-bottom: 1rem; position: relative; z-index: 1; }
+    .instructor-support-message { font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); position: relative; z-index: 1; }
+}
