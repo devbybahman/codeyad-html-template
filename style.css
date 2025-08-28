@@ -4885,3 +4885,33 @@ body.light-theme .theme-label {
     color: var(--primary-blue);
     border-bottom-color: var(--primary-blue);
 }
+/* ==================== Comments Section Header (FINAL & CORRECTED) ==================== */
+
+/* 1. کانتینر اصلی که flexbox را اعمال می‌کند */
+.comments-section-header {
+    display: flex;
+    justify-content: space-between; /* آیتم‌ها را به دو طرف هل می‌دهد */
+    align-items: center; /* تراز عمودی در مرکز */
+    margin-bottom: 2rem; /* فاصله از لیست دیدگاه‌ها */
+}
+
+/* 2. اطمینان از حذف حاشیه اضافی از عنوان */
+.comments-section-header .tab-content-title {
+    margin-bottom: 0;
+}
+
+/* 3. استایل دکمه "افزودن دیدگاه" */
+.add-comment-btn {
+    /* این استایل‌ها از کلاس .btn-secondary شما الهام گرفته شده‌اند */
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-direction: row-reverse; /* برای RTL صحیح (آیکون در چپ) */
+}
+.add-comment-btn:hover {
+    background-color: var(--light-bg);
+}
