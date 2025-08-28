@@ -2130,13 +2130,13 @@ input#login-input {
     align-items: center;
 }
 .meta-label { font-size: 0.9rem; color: var(--text-secondary); }
-.meta-value { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; font-size: 1rem; }
+.meta-value { display: flex; align-items: center;flex-direction: row-reverse; gap: 0.5rem; font-weight: 500; font-size: 1rem; }
 .meta-value svg { fill: var(--text-secondary); width: 24px; height: 24px; order: 2; /* Icon on the left */ }
 
 /* Bonus Box */
 .sidebar-bonus {
     display: flex;
-    justify-content: flex-end; /* RTL */
+    justify-content: flex-start !important; /* RTL */
     align-items: center; gap: 0.75rem;
     font-weight: 500;
 }
