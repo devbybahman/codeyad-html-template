@@ -2256,7 +2256,6 @@ body.light-theme .discount-bar {
 /* --- Comments/Reviews Styles --- */
 .comments-section { display: flex; flex-direction: column; gap: 1.5rem; }
 .comment-item { border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; }
-.comment-item:last-child { border-bottom: none; }
 .comment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.9rem; }
 .comment-header span:first-child { color: var(--text-primary); font-weight: bold; }
 .comment-body p { color: var(--text-secondary); line-height: 1.8; }
@@ -2265,9 +2264,12 @@ body.light-theme .discount-bar {
 .teacher-badge { background-color: rgba(13, 110, 253, 0.1); color: var(--primary-blue); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.8rem; }
 
 /* --- Instructor Styles --- */
-.instructor-info { display: flex; justify-content: flex-end; align-items: center; gap: 1.5rem; text-align: right; margin-bottom: 1.5rem; }
+.instructor-info {
+    display: flex; justify-content: flex-end; align-items: center; gap: 1.5rem; text-align: left; margin-bottom: 1.5rem;
+flex-direction: row-reverse;
+}
 .instructor-avatar { width: 80px; height: 80px; border-radius: 50%; }
-.instructor-details { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+.instructor-details { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
 .instructor-name { font-size: 1.2rem; font-weight: bold; }
 .instructor-email { color: var(--primary-blue); text-decoration: none; }
 .instructor-stats { display: flex; gap: 1.5rem; color: var(--text-secondary); }
@@ -2350,7 +2352,7 @@ body.light-theme .discount-bar {
         margin-right: 1rem;
     }
     .instructor-info {
-        flex-direction: column-reverse;
+        flex-direction: row-reverse;
         text-align: center;
     }
     .instructor-details {
@@ -4381,13 +4383,17 @@ body.light-theme .theme-label {
 /* 1. کانتینر اصلی هر "رشته" دیدگاه */
 .comment-thread {
     padding-bottom: 1.5rem;
+
     border-bottom: 1px solid var(--border-color);
+
 }
 .comment-thread:last-child { border-bottom: none; }
 
 /* 2. استایل پایه برای همه دیدگاه‌ها */
 .comment-item {
     position: relative; /* برای موقعیت‌دهی آینده */
+    margin-bottom: 1rem;
+
 }
 .comment-header {
     display: flex;
@@ -4396,6 +4402,12 @@ body.light-theme .theme-label {
     margin-bottom: 1rem;
     color: var(--text-secondary);
     font-size: 0.9rem;
+}
+.comment-main {
+    background-color: var(--secondary-bg); /* <<<< اصلاح شد */
+    border: 1px solid var(--border-color);
+    border-radius: 0.8rem;
+    padding: 1rem;
 }
 .comment-header span:first-child, .author-info span:first-child {
     color: var(--text-primary);
@@ -4444,14 +4456,17 @@ body.light-theme .theme-label {
 /* 5. خط افقی (زانویی) برای هر پاسخ جداگانه */
 .comment-reply {
     margin-top: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.8rem;
+    padding: 1rem;
 }
 .comment-reply:first-child { margin-top: 0; }
 .comment-reply::before {
     content: '';
     position: absolute;
-    top: 22px; /* تراز با وسط هدر دیدگاه */
+    top: 29px; /* تراز با وسط هدر دیدگاه */
     right: 0;
-    width: 2rem;
+    width: 1rem;
     height: 2px;
     background-color: var(--border-color);
 }
@@ -4632,9 +4647,12 @@ body.light-theme .theme-label {
     font-size: 1rem;
     font-weight: 500;
     cursor: pointer;
-    border-bottom: 2px solid transparent;
+
     white-space: nowrap; /* جلوگیری از شکستن متن */
     transition: all 0.3s;
+    border: solid 1px white;
+    border-radius: 15px 15px 0px 0px;
+    padding: 5px 10px 10px 10px;
 }
 
 .tab-link.active {
@@ -4773,6 +4791,95 @@ body.light-theme .theme-label {
     border-bottom: 2px solid transparent;
     white-space: nowrap;
     transition: all 0.3s;
+}
+.tab-link.active {
+    color: var(--primary-blue);
+    border-bottom-color: var(--primary-blue);
+}
+/** ==================== Course Tabs (FINAL & DEFINITIVE VERSION) ==================== *!*/
+
+.course-tabs-area {
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+
+/* --- استایل مشترک دکمه‌ها --- */
+.tab-link {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding-bottom: 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.3s;
+}
+.tab-link.active {
+    color: var(--primary-blue);
+    border-bottom-color: var(--primary-blue);
+}
+
+/* --- استایل‌های دسکتاپ --- */
+.course-tabs-desktop {
+    display: flex; /* پیش‌فرض برای دسکتاپ */
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+.course-tabs-slider-mobile {
+    display: none; /* مخفی در دسکتاپ */
+}
+
+/* --- استایل‌های موبایل --- */
+@media (max-width: 768px) {
+    .course-tabs-desktop {
+        display: none; /* مخفی کردن نسخه دسکتاپ */
+    }
+    .course-tabs-slider-mobile {
+        display: block; /* نمایش نسخه موبایل (اسلایدر) */
+    }
+    .course-tabs-slider-mobile .swiper-slide {
+        width: auto; /* مهم برای Swiper */
+    }
+}
+/* ==================== Course Tabs (FINAL & GUARANTEED) ==================== */
+
+.course-tabs-container {
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+
+/*
+  این استایل‌ها به صورت پیش‌فرض چیدمان دسکتاپ را ایجاد می‌کنند.
+  Swiper در حالت موبایل، این استایل‌ها را با استایل‌های inline خودش بازنویسی می‌کند.
+*/
+.course-tabs-slider .swiper-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-bottom: 1rem; /* برای اینکه خط زیر دکمه دیده شود */
+}
+
+/* این دستور برای هر دو حالت دسکتاپ و موبایل ضروری است */
+.course-tabs-slider .swiper-slide {
+    width: auto;
+}
+
+/* استایل دکمه‌ها (بدون تغییر) */
+.tab-link {
+    background: none; border: none;
+    color: var(--text-secondary);
+    padding-bottom: 1rem;
+    font-family: inherit; font-size: 1rem; font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.3s;
+    border: solid 1px var(--border-color) !important;
+    border-radius: 15px 15px 0px 0px !important;
+    padding: 5px 10px 10px 10px  !important;
 }
 .tab-link.active {
     color: var(--primary-blue);

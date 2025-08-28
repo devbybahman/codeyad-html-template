@@ -214,7 +214,8 @@
 
         <!-- ===== Tab Navigation ===== -->
         <!-- ==================== Course Tabs (FINAL & SIMPLIFIED) ==================== -->
-        <nav class="course-tabs-container">
+        <!-- ==================== Course Tabs (FINAL & GUARANTEED) ==================== -->
+        <nav class="course-tabs">
           <button class="tab-link active" data-tab-target="#tab-curriculum">سرفصل های دوره</button>
           <button class="tab-link" data-tab-target="#tab-content">محتوای دوره</button>
           <button class="tab-link" data-tab-target="#tab-faq">سوالات متداول</button>
@@ -222,7 +223,8 @@
           <button class="tab-link" data-tab-target="#tab-reviews">دیدگاه کاربران</button>
           <button class="tab-link" data-tab-target="#tab-instructor">مدرس</button>
         </nav>
-        <!-- ===== Tab Content Panels ===== -->
+
+          <!-- ===== Tab Content Panels ===== -->
         <div class="tab-content-container">
           <!-- Panel 1: Curriculum (سرفصل ها) -->
           <div id="tab-curriculum" class="tab-content active">
@@ -336,7 +338,7 @@
               <!-- Thread 1 -->
               <div class="comment-thread">
                 <!-- Parent Comment -->
-                <article class="comment-item">
+                <article class="comment-item comment-main">
                   <div class="comment-header">
                     <span>Parsa Khaleghi</span>
                     <span>سه شنبه ۱۰ تیر ۱۴۰۴</span>
@@ -382,7 +384,7 @@
 
               <!-- Thread 2 (A new top-level comment) -->
               <div class="comment-thread">
-                <article class="comment-item">
+                <article class="comment-item comment-main">
                   <div class="comment-header">
                     <span>رضا</span>
                     <span>جمعه ۱۳ تیر ۱۴۰۴</span>
@@ -417,7 +419,7 @@
                   <span>۱۵,۹۶۳ دانشجو</span>
                 </div>
               </div>
-              <img src="https://codeyad.com/storage/media/users/2022/May/avatar/user-2-1653735390.png" alt="سید ایمان هاشمی" class="instructor-avatar">
+              <img src="https://codeyad.com/_ipx/f_webp&q_100/codeyad/assets/img/UserAvatars/ec568d0e-5736-459c-b16d-d94a96c44b971631171124588.jpg" alt="سید ایمان هاشمی" class="instructor-avatar">
             </div>
             <p class="instructor-bio">از سال ۹۴ به برنامه‌نویسی علاقمند شدم و الان بیشتر از ۸ ساله که در زمینه برنامه نویسی وب فعالیت میکنم. به تدریس علاقه دارم و دوست دارم دانشی که در این راه بدست آوردم را در اختیار دیگران هم قرار بدم.</p>
           </div>
@@ -1004,63 +1006,8 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="script.js"></script>
-<script>
-  // ==================== Course Page Tabs (FINAL & GUARANTEED) ====================
-  document.addEventListener('DOMContentLoaded', () => {
-    // ... تمام کدهای قبلی شما برای بخش‌های دیگر اینجا هستند ...
-
-    // --- منطق عمومی تب‌ها (برای هر دو نسخه کار می‌کند) ---
-    const allTabs = document.querySelectorAll('.course-tabs-area .tab-link');
-    const allTabContents = document.querySelectorAll('.tab-content');
-
-    const handleTabClick = (clickedTab) => {
-      allTabs.forEach(t => t.classList.remove('active'));
-      allTabContents.forEach(tc => tc.classList.remove('active'));
-
-      const targetId = clickedTab.dataset.tabTarget;
-      const targetContent = document.querySelector(targetId);
-      const correspondingTabs = document.querySelectorAll(`.tab-link[data-tab-target="${targetId}"]`);
-
-      correspondingTabs.forEach(t => t.classList.add('active'));
-      if (targetContent) {
-        targetContent.classList.add('active');
-      }
-    };
-
-    allTabs.forEach(tab => {
-      tab.addEventListener('click', (e) => {
-        e.preventDefault();
-        handleTabClick(tab);
-      });
-    });
-
-    // --- منطق اسلایدر شرطی برای تب‌ها ---
-    let courseTabsSwiper; // متغیر برای نگهداری نمونه swiper
-    const courseTabsSliderEl = document.querySelector('.course-tabs-slider');
-
-    const handleTabsSlider = () => {
-      const isMobile = window.innerWidth <= 768; // نقطه شکست موبایل
-
-      if (isMobile && !courseTabsSwiper) {
-        // اگر موبایل بود و اسلایدر هنوز ساخته نشده بود، آن را بساز
-        courseTabsSwiper = new Swiper(courseTabsSliderEl, {
-          slidesPerView: 'auto',
-          spaceBetween: 20,
-          freeMode: true,
-        });
-      } else if (!isMobile && courseTabsSwiper) {
-        // اگر دسکتاپ بود و اسلایدر وجود داشت، آن را نابود کن
-        courseTabsSwiper.destroy(true, true);
-        courseTabsSwiper = undefined;
-      }
-    };
-
-    // اجرای تابع در هنگام بارگذاری و تغییر اندازه صفحه
-    handleTabsSlider();
-    window.addEventListener('resize', handleTabsSlider);
-  });
-</script>
 <!-- ==================== video-trailer-modal ==================== -->
+
 <div id="video-trailer-modal" class="video-modal-container">
   <div class="modal-overlay"></div>
   <div class="video-modal-box">
