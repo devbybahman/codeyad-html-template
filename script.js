@@ -1,29 +1,25 @@
 // ====== Theme Toggle Logic ======
 
-// انتخاب عناصر لازم از صفحه
 const desktopToggle = document.getElementById('theme-toggle-checkbox');
 const mobileToggle = document.getElementById('mobile-theme-toggle-checkbox');
 const body = document.body;
 
-// تابع برای همگام‌سازی وضعیت هر دو دکمه
 const syncToggles = (isLight) => {
     if (desktopToggle) desktopToggle.checked = isLight;
     if (mobileToggle) mobileToggle.checked = isLight;
 };
 
-// تابع برای اعمال تم
 const applyTheme = (theme) => {
     if (theme === 'light') {
         body.classList.add('light-theme');
-        syncToggles(false); // در تم روشن، چک‌باکس ما خاموش است
+        syncToggles(false); 
     } else {
-        body.classList.add('dark-theme'); // برای اطمینان از وجود یکی از کلاس‌ها
+        body.classList.add('dark-theme'); 
         body.classList.remove('light-theme');
-        syncToggles(true); // در تم تاریک، چک‌باکس روشن است
+        syncToggles(true); 
     }
 };
 
-// تغییر رنگ با توجه به انتخاب کاربر
 const toggleTheme = () => {
     if (body.classList.contains('light-theme')) {
         localStorage.setItem('theme', 'dark');
@@ -34,9 +30,7 @@ const toggleTheme = () => {
     }
 };
 
-// هنگام بارگذاری صفحه، تم ذخیره شده را بررسی و اعمال کن
 document.addEventListener('DOMContentLoaded', () => {
-    // طبق طراحی شما، تم پیش‌فرض تاریک است (checkbox=checked)
     const savedTheme = localStorage.getItem('theme') || 'dark';
     if(savedTheme === 'light') {
         body.classList.remove('dark-theme');
@@ -49,7 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// به هر دو دکمه event listener اضافه کن
 if (desktopToggle) desktopToggle.addEventListener('change', toggleTheme);
 if (mobileToggle) mobileToggle.addEventListener('change', toggleTheme);
 
@@ -74,9 +67,7 @@ if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
 if (menuOverlay) menuOverlay.addEventListener('click', closeMenu);
 // ====== Swiper for Latest Courses ======
 document.addEventListener('DOMContentLoaded', () => {
-    // ... کدهای قبلی تم و منو اینجا هستند ...
 
-    // کد جدید برای اسلایدر
     const swiper = new Swiper('.latest-courses-slider', {
         // Optional parameters
         direction: 'horizontal',
@@ -113,7 +104,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     //Search
-    // --- داده‌های نمونه برای جستجو (بر اساس دوره‌های شما) ---
     const mockData = [
         { title: 'آموزش جامع لاراول', url: 'course-page.html', img: 'https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp' },
         { title: 'آموزش PHP', url: '#', img: 'https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp' },
@@ -124,7 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'آموزش Django', url: '#', img: 'https://codeyad.com/_ipx/w_600&f_webp&q_100&fit_contain/codeyad/assets/images/Courses/5f28d2f5-8c00-4f2f-a84f-250e95fe8121.webp' },
     ];
 
-    // --- عناصر DOM ---
     const desktopInput = document.getElementById('desktop-search-input');
     const desktopResults = document.getElementById('desktop-search-results');
     const mobileOpenBtn = document.querySelector('.mobile-search-btn');
@@ -133,14 +122,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileInput = document.getElementById('mobile-search-input');
     const mobileResults = document.getElementById('mobile-search-results');
 
-    // --- توابع ---
     const performSearch = (query) => {
         if (!query) return [];
         return mockData.filter(item => item.title.toLowerCase().includes(query.toLowerCase()));
     };
 
     const displayResults = (results, query, container) => {
-        container.innerHTML = ''; // پاک کردن نتایج قبلی
+        container.innerHTML = ''; 
 
         const resultsList = document.createElement('div');
         resultsList.className = 'search-results-list';
@@ -216,7 +204,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // بستن دراپ‌داون با کلیک در هر جای دیگر صفحه
     document.addEventListener('click', (e) => {
         if (desktopInput && !desktopInput.contains(e.target) && !desktopResults.contains(e.target)) {
             hideResults(desktopResults);
@@ -235,12 +222,9 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 // ====== Swiper for Suggestions Section ======
 document.addEventListener('DOMContentLoaded', () => {
-    // ... کدهای قبلی تم، منو و اسلایدر "آخرین بروزرسانی‌ها" اینجا هستند ...
 
-    // کد جدید برای اسلایدر پیشنهادات
     const suggestionsSwiper = new Swiper('.suggestions-slider', {
         loop: true,
-        // این اسلایدر دکمه ندارد و فقط با کشیدن حرکت می‌کند
 
         // Responsive breakpoints
         breakpoints: {
@@ -256,7 +240,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 slidesPerView: 2.5,
                 spaceBetween: 24
             },
-            // در حالت دسکتاپ به خاطر وجود کارت ثابت، تعداد کمتری نمایش میدهیم
             992: {
                 slidesPerView: 2.5,
                 spaceBetween: 24
@@ -274,9 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 // ====== Swiper for Full-Width Promo Section ======
 document.addEventListener('DOMContentLoaded', () => {
-    // ... کدهای قبلی برای تمام بخش‌ها اینجا هستند ...
 
-    // کد جدید برای اسلایدر پرومو
     const promoSwiper = new Swiper('.promo-slider', {
         loop: true,
         effect: 'fade',
@@ -288,10 +269,9 @@ document.addEventListener('DOMContentLoaded', () => {
             disableOnInteraction: false,
         },
 
-        // ===== بخش جدید برای فعال‌سازی دکمه‌ها =====
         pagination: {
-            el: '.swiper-pagination', // به Swiper می‌گوییم از این عنصر استفاده کن
-            clickable: true,       // باعث می‌شود دکمه‌ها قابل کلیک باشند
+            el: '.swiper-pagination', 
+            clickable: true,       
         },
     });
     const heroSwiper = new Swiper('.hero-main-slider', {
@@ -300,13 +280,11 @@ document.addEventListener('DOMContentLoaded', () => {
         fadeEffect: {
             crossFade: true
         },
-        // پخش خودکار
         autoplay: {
             delay: 5000,
             disableOnInteraction: false,
         },
 
-        // اتصال دکمه‌های چپ و راست
         navigation: {
             nextEl: '.hero-slider-next',
             prevEl: '.hero-slider-prev',
@@ -316,7 +294,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 // ====== FAQ Accordion Logic ======
 document.addEventListener('DOMContentLoaded', () => {
-    // ... تمام کدهای قبلی شما اینجا هستند ...
 
     const faqItems = document.querySelectorAll('.faq-item');
 
@@ -327,16 +304,13 @@ document.addEventListener('DOMContentLoaded', () => {
         question.addEventListener('click', () => {
             const currentlyActive = document.querySelector('.faq-item.active');
 
-            // اگر آیتمی باز است و آن آیتم، آیتم فعلی نیست، آن را ببند
             if (currentlyActive && currentlyActive !== item) {
                 currentlyActive.classList.remove('active');
                 currentlyActive.querySelector('.faq-icon').textContent = '+';
             }
 
-            // آیتم فعلی را باز یا بسته کن
             item.classList.toggle('active');
 
-            // آیکون را تغییر بده
             if (item.classList.contains('active')) {
                 icon.textContent = '−'; // Minus sign
             } else {
@@ -372,7 +346,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ====== Login/Signup Modal Logic ======
 document.addEventListener('DOMContentLoaded', () => {
-    // ... تمام کدهای قبلی شما اینجا هستند ...
 
     const openModalBtns = document.querySelectorAll('.open-login-modal-btn');
     const closeModalBtn = document.getElementById('modal-close-btn');
@@ -423,7 +396,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 // ====== Video Trailer Modal Logic (Corrected to use data-video-src) ======
 document.addEventListener('DOMContentLoaded', () => {
-    // ... تمام کدهای قبلی شما اینجا هستند ...
 
     const openVideoBtn = document.querySelector('.open-video-modal-btn');
     const videoModal = document.getElementById('video-trailer-modal');
@@ -432,20 +404,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const trailerIframe = document.getElementById('trailer-iframe');
 
     if (openVideoBtn) {
-        // 1. خواندن آدرس کامل از HTML
         const baseVideoSrc = openVideoBtn.dataset.videoSrc;
 
-        // 2. اضافه کردن پارامترهای پخش خودکار به آدرس خوانده شده
         const videoSrcWithParams = `${baseVideoSrc}?autoplay=1&rel=0`;
 
         const openModal = () => {
-            trailerIframe.src = videoSrcWithParams; // تنظیم سورس نهایی
+            trailerIframe.src = videoSrcWithParams; 
             videoModal.classList.add('visible');
         };
 
         const closeModal = () => {
             videoModal.classList.remove('visible');
-            trailerIframe.src = ''; // متوقف کردن پخش ویدیو
+            trailerIframe.src = ''; 
         };
 
         openVideoBtn.addEventListener('click', (e) => {
@@ -459,7 +429,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 // ====== Course Page Tab Logic ======
 document.addEventListener('DOMContentLoaded', () => {
-    // ... تمام کدهای قبلی شما اینجا هستند ...
 
     const tabs = document.querySelectorAll('.course-tabs .tab-link');
     const tabContents = document.querySelectorAll('.tab-content-container .tab-content');
@@ -489,7 +458,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 // ====== Dashboard Panel (Tab) Switching Logic ======
 document.addEventListener('DOMContentLoaded', () => {
-    // ... تمام کدهای قبلی شما اینجا هستند ...
 
     const dashboardNavLinks = document.querySelectorAll('.dashboard-nav a:not(.logout-link)');
     const dashboardPanels = document.querySelectorAll('.dashboard-panel');
@@ -515,17 +483,14 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 // ====== JavaScript-Powered Sticky Sidebar for Blog Page ======
 document.addEventListener('DOMContentLoaded', () => {
-    // ... تمام کدهای قبلی شما اینجا هستند ...
 
     const sidebar = document.querySelector('.sidebar-inner-sticky');
     const sidebarContainer = document.querySelector('.blog-sidebar');
     const mainContent = document.querySelector('.blog-grid-container');
 
-    // این کد را فقط در صفحاتی اجرا کن که سایدبار بلاگ وجود دارد
     if (sidebar && sidebarContainer && mainContent) {
 
         const stickyLogic = () => {
-            // فقط در حالت دسکتاپ این منطق را اجرا کن
             if (window.innerWidth <= 992) {
                 sidebar.classList.remove('is-sticky-fixed', 'is-sticky-bottom');
                 sidebar.style.width = 'auto';
@@ -538,36 +503,29 @@ document.addEventListener('DOMContentLoaded', () => {
             const sidebarHeight = sidebar.offsetHeight;
             const contentHeight = mainContent.offsetHeight;
 
-            // اگر محتوای اصلی از سایدبار کوتاه‌تر باشد، نچسب
             if (contentHeight < sidebarHeight) {
                 return;
             }
 
-            // نقطه شروع چسبیدن (با فاصله 2rem)
             const startStickyPoint = containerTop - 32; // 2rem = 32px
 
-            // نقطه پایان چسبیدن (انتهای کانتینر والد)
             const endStickyPoint = containerTop + containerHeight - sidebarHeight - 32;
 
-            // تنظیم عرض سایدبار برای جلوگیری از به هم ریختن چیدمان
             sidebar.style.width = `${sidebarContainer.offsetWidth}px`;
 
             if (scrollY > startStickyPoint && scrollY < endStickyPoint) {
-                // حالت چسبیده در وسط
                 sidebar.classList.add('is-sticky-fixed');
                 sidebar.classList.remove('is-sticky-bottom');
             } else if (scrollY >= endStickyPoint) {
-                // حالت چسبیده به انتهای والد
                 sidebar.classList.remove('is-sticky-fixed');
                 sidebar.classList.add('is-sticky-bottom');
             } else {
-                // حالت عادی در بالای صفحه
                 sidebar.classList.remove('is-sticky-fixed', 'is-sticky-bottom');
             }
         };
 
         window.addEventListener('scroll', stickyLogic);
-        window.addEventListener('resize', stickyLogic); // برای واکنش به تغییر سایز صفحه
+        window.addEventListener('resize', stickyLogic); 
     }
     const openMegamenuBtn = document.getElementById('open-megamenu-btn');
     const megamenuContainer = document.getElementById('megamenu-container');
@@ -579,14 +537,12 @@ document.addEventListener('DOMContentLoaded', () => {
             megamenuContainer.classList.toggle('active');
         });
 
-        // بستن منو با کلیک در هر جای دیگر صفحه
         document.addEventListener('click', (e) => {
             if (!megamenuContainer.contains(e.target) && !openMegamenuBtn.contains(e.target)) {
                 megamenuContainer.classList.remove('active');
             }
         });
 
-        // جابجایی بین تب‌ها با هاور (این بخش بدون تغییر باقی می‌ماند)
         const mainCategoryLinks = document.querySelectorAll('.main-category-link');
         const subCategoryPanels = document.querySelectorAll('.sub-category-panel');
 

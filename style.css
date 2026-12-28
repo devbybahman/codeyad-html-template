@@ -69,7 +69,7 @@ ul {
 
 .countdown {
     display: flex;
-    flex-direction: row-reverse; /* برای نمایش درست از راست به چپ */
+    flex-direction: row-reverse; 
     gap: 1rem;
 }
 
@@ -137,7 +137,7 @@ input:checked + .slider:before { background-color: #222; transform: translateX(1
     background-color: var(--light-bg);
     border: 1px solid var(--border-color);
     border-radius: 8px;
-    padding: 0.6rem 1rem 0.6rem 2.5rem; /* پدینگ برای آیکون اصلاح شد */
+    padding: 0.6rem 1rem 0.6rem 2.5rem; 
     color: var(--text-light);
     font-family: inherit;
     width: 250px;
@@ -222,7 +222,7 @@ input:checked + .slider:before { background-color: #222; transform: translateX(1
 .btn-primary {
     background-color: var(--primary-blue);
     color: white;
-    flex-direction: column; /* برای قرارگیری آیکون در سمت چپ */
+    flex-direction: column; 
 }
 .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4); }
 
@@ -378,7 +378,6 @@ body {
     transition: background-color 0.3s, color 0.3s;
 }
 
-/* ... بقیه استایل‌ها ... */
 
 /* Main Navigation */
 .main-nav {
@@ -402,7 +401,6 @@ input:checked + .slider:before { transform: translateX(20px); background-color: 
     background-color: var(--secondary-bg);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
-    /* ... بقیه استایل‌های اینپوت ... */
 }
 .search-icon { color: var(--text-secondary); }
 
@@ -432,13 +430,11 @@ input:checked + .slider:before { transform: translateX(20px); background-color: 
 .stat-number { color: var(--text-primary); }
 
 
-/* (تمام کدهای CSS قبلی را اینجا کپی کنید و فقط بخش‌های بالا را تغییر دهید یا اضافه کنید) */
-/* برای سادگی، می‌توانید کل CSS بالا را جایگزین CSS قبلی کنید */
 /* ==================== Mobile Navigation & Menu ==================== */
 
 .logo-mobile,
 .mobile-nav-icons {
-    display: none; /* در حالت دسکتاپ مخفی هستن */
+    display: none; 
 }
 
 .menu-overlay {
@@ -463,14 +459,13 @@ input:checked + .slider:before { transform: translateX(20px); background-color: 
     height: 100%;
     background-color: var(--secondary-bg);
     z-index: 999;
-    transform: translateX(100%); /* برای شروع از بیرون صفحه در حالت راست به چپ */
+    transform: translateX(100%); 
     transition: transform 0.4s ease-in-out;
     display: flex;
     flex-direction: column;
     padding: 1.5rem;
 }
 
-/* حالت فعال برای منو */
 body.menu-open .menu-overlay {
     opacity: 1;
     visibility: visible;
@@ -538,12 +533,10 @@ body.menu-open .mobile-menu {
 
 /* ==================== Media Queries for Responsiveness ==================== */
 @media (max-width: 992px) {
-    /* مخفی کردن المان‌های دسکتاپ */
     .nav-right, .nav-left {
         display: none;
     }
 
-    /* نمایش المان‌های موبایل */
     .logo-mobile, .mobile-nav-icons {
         display: flex;
         align-items: center;
@@ -563,19 +556,18 @@ body.menu-open .mobile-menu {
         justify-content: space-between;
     }
 
-    /* تغییر چیدمان بخش Hero */
     .hero-section {
         padding: 3rem 0;
     }
     .hero-content {
-        flex-direction: column; /* المان‌ها زیر هم قرار می‌گیرند */
+        flex-direction: column; 
     }
     .hero-text {
-        order: 2; /* متن زیر عکس قرار میگیرد */
+        order: 2; 
         text-align: center;
     }
     .hero-slider {
-        order: 1; /* عکس بالای متن قرار میگیرد */
+        order: 1; 
         width: 100%;
         max-width: 450px;
         height: auto;
@@ -591,12 +583,11 @@ body.menu-open .mobile-menu {
         font-size: 2.5rem;
     }
 
-    /* مخفی کردن تایمر در موبایل */
     .top-banner .countdown {
         display: none;
     }
     .banner-content {
-        justify-content: center; /* وسط‌چین کردن متن بنر */
+        justify-content: center; 
     }
     .banner-content .cake-icon {
         display: none;
@@ -623,12 +614,10 @@ body.light-theme .nav-button {
 
 /* ==================== Media Queries for Responsiveness (Corrected Version) ==================== */
 @media (max-width: 992px) {
-    /* مخفی کردن المان‌های دسکتاپ */
     .nav-right, .nav-left {
         display: none;
     }
 
-    /* نمایش المان‌های موبایل */
     .logo-mobile, .mobile-nav-icons {
         display: flex;
         align-items: center;
@@ -648,31 +637,28 @@ body.light-theme .nav-button {
         justify-content: space-between;
     }
 
-    /* ====== اصلاح چیدمان بخش Hero ====== */
     .hero-section {
         padding: 3rem 0;
     }
     .hero-content {
-        flex-direction: column; /* المان‌ها زیر هم قرار می‌گیرند */
+        flex-direction: column; 
     }
 
-    /* 1. نمایش اسلایدر در موبایل */
     .hero-slider {
-        order: 1; /* اسلایدر بالای متن قرار می‌گیرد */
+        order: 1; 
         width: 100%;
-        max-width: 400px; /* برای جلوگیری از بزرگ شدن بیش از حد */
-        margin: 0 auto 2rem auto; /* وسط چین کردن و ایجاد فاصله از پایین */
-        background: none; /* حذف پس زمینه در موبایل برای سادگی */
-        height: auto; /* ارتفاع خودکار بر اساس محتوا */
+        max-width: 400px; 
+        margin: 0 auto 2rem auto; 
+        background: none; 
+        height: auto; 
     }
 
     .slider-character {
-        position: static; /* برای نمایش صحیح در چیدمان ستونی */
+        position: static; 
         width: 100%;
         height: auto;
     }
 
-    /* 2. قرار دادن متن زیر اسلایدر */
     .hero-text {
         order: 2;
         text-align: center;
@@ -686,12 +672,11 @@ body.light-theme .nav-button {
         margin-top: 3rem;
     }
 
-    /* مخفی کردن تایمر در موبایل */
     .top-banner .countdown {
         display: none;
     }
     .banner-content {
-        justify-content: center; /* وسط‌چین کردن متن بنر */
+        justify-content: center; 
     }
     .banner-content .cake-icon {
         display: none;
@@ -713,7 +698,6 @@ body.light-theme .nav-button {
     }
 }
 
-/* Fix for nav-button color in light theme (این کد را اگر قبلا اضافه کرده‌اید، نگه دارید) */
 body.light-theme .nav-button {
     color: var(--text-primary);
 }
@@ -763,7 +747,7 @@ body.light-theme .nav-button {
     width: 45px;
     height: 45px;
     margin-bottom: 1rem;
-    filter: grayscale(1) brightness(1.5); /* آیکون‌ها در حالت عادی خاکستری هستند */
+    filter: grayscale(1) brightness(1.5); 
     transition: filter 0.3s ease-in-out;
 }
 
@@ -779,24 +763,22 @@ body.light-theme .nav-button {
 }
 
 .category-card:hover img {
-    filter: grayscale(0) brightness(1); /* در حالت هاور رنگی میشوند */
+    filter: grayscale(0) brightness(1); 
 }
 
-/* Hover آبی رنگ */
 .category-card.category-card--hover-blue:hover {
     background-color: var(--primary-blue);
 }
 
 .category-card.category-card--hover-blue:hover img {
-    filter: brightness(0) invert(1); /* آیکون را سفید میکند */
+    filter: brightness(0) invert(1); 
 }
 
-/* استایل کارت ویژه کدیاد پلاس */
 .category-card--plus .plus-icon {
     position: absolute;
     top: 10px;
-    left: 15px; /* برای RTL در سمت چپ */
-    color: #ff9f43; /* رنگ نارنجی */
+    left: 15px; 
+    color: #ff9f43; 
     font-size: 1.5rem;
     font-weight: bold;
 }
@@ -818,7 +800,6 @@ body.light-theme .nav-button {
 }
 
 @media (max-width: 768px) {
-    /* چیدمان دو ستونی مطابق تصویر ریسپانسیو شما */
     .categories-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -833,9 +814,8 @@ body.light-theme .nav-button {
         min-height: 130px;
     }
 }
-/* این استایل فقط روی کارتی اعمال می‌شود که کلاس اضافی را داشته باشد */
 .category-card:hover {
-    background-color: var(--primary-blue); /* پس‌زمینه را آبی کن */
+    background-color: var(--primary-blue); 
 }
 /* ==================== Latest Courses Section (Final Unified Card Design) ==================== */
 .latest-courses-section { padding: 1rem 0; }
@@ -853,7 +833,7 @@ body.light-theme .nav-button {
     height: 100%;
     text-decoration: none;
     color: var(--text-primary);
-    background-color: var(--secondary-bg); /* مهم: کل کارت یکپارچه شد */
+    background-color: var(--secondary-bg); 
     border-radius: 16px;
 
     transition: transform 0.3s, box-shadow 0.3s;
@@ -872,7 +852,6 @@ body.light-theme .nav-button {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    /* مهم: حذف شد تا کارت یکپارچه شود */
     /* background-color, border-radius, margin-top */
 }
 
@@ -919,7 +898,7 @@ body.light-theme .nav-button {
     font-size: 0.85rem;
     color: var(--text-secondary);
     padding: 0.75rem 0;
-    min-height: 50px; /* برای یکسان سازی ارتفاع حتی اگر خالی باشد */
+    min-height: 50px; 
 }
 .info-item {
     display: flex;
@@ -952,7 +931,7 @@ body.light-theme .nav-button {
 .price-section del { color: var(--text-secondary); font-size: 0.9rem; }
 
 .discount-tag {
-    background-color: rgba(255, 159, 67, 0.15); /* رنگ نارنجی کم‌رنگ */
+    background-color: rgba(255, 159, 67, 0.15); 
     border-radius: 8px;
     padding: 0.3rem 0.7rem;
     display: flex;
@@ -972,7 +951,6 @@ body.light-theme .nav-button {
 
 .suggestions-wrapper {
     display: grid;
-    /* ستون اول (کارت ثابت) عرض ثابت و ستون دوم (اسلایدر) بقیه فضا را می‌گیرد */
     grid-template-columns: 280px 1fr;
     gap: 1.5rem;
 }
@@ -1009,7 +987,7 @@ body.light-theme .nav-button {
     position: relative;
     z-index: 2;
     padding: 1rem;
-    background-color: rgba(0,0,0,0.2); /* یک لایه تیره برای خوانایی بهتر متن */
+    background-color: rgba(0,0,0,0.2); 
     width: 100%;
     height: 100%;
     display: flex;
@@ -1034,22 +1012,22 @@ body.light-theme .nav-button {
 /* --- Responsive for Suggestions Section --- */
 @media (max-width: 992px) {
     .suggestions-wrapper {
-        grid-template-columns: 1fr; /* در تبلت و موبایل تک ستونی می‌شود */
+        grid-template-columns: 1fr; 
     }
 
     .static-suggestion-card {
-        height: 200px; /* یک ارتفاع ثابت برای حالت موبایل */
-        margin-bottom: 1.5rem; /* فاصله از اسلایدر زیرین */
+        height: 200px; 
+        margin-bottom: 1.5rem; 
     }
     .static-suggestion-card {
         display: none;
     }
     .mobile-section-title {
-        display: block; /* عنوان را فقط در این حالت نمایش بده */
+        display: block; 
         font-size: 1.5rem;
         font-weight: 700;
-        margin-bottom: 1.5rem; /* فاصله تا اسلایدر */
-        text-align: left; /* تراز از راست */
+        margin-bottom: 1.5rem; 
+        text-align: left; 
     }
 }
 .mobile-section-title {
@@ -1067,12 +1045,11 @@ body.light-theme .nav-button {
     gap: 1.5rem;
 }
 
-/* کارت ثابت پیشنهادات (فقط در دسکتاپ) */
 .static-suggestion-card {
     position: relative;
     border-radius: 16px;
     overflow: hidden;
-    display: flex; /* با display: none در موبایل مخفی می‌شود */
+    display: flex; 
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -1106,35 +1083,30 @@ body.light-theme .nav-button {
 .suggestion-overlay-text h3 { font-size: 2rem; font-weight: 500; }
 .suggestion-overlay-text h2 { font-size: 2.5rem; font-weight: 800; }
 
-/* عنوان مخصوص موبایل (در دسکتاپ مخفی است) */
 .mobile-section-title {
     display: none;
 }
 
-/* اسلایدر */
 .suggestions-slider {
     width: 100%;
 }
 
 /* === 2. Responsive Styles for Tablet & Mobile === */
 @media (max-width: 992px) {
-    /* چیدمان کلی را تک ستونی می‌کنیم */
     .suggestions-wrapper {
         grid-template-columns: 1fr;
     }
 
-    /* کارت ثابت پیشنهادات را کامل مخفی می‌کنیم */
     .static-suggestion-card {
         display: none;
     }
 
-    /* عنوان موبایل را ظاهر و استایل‌دهی می‌کنیم */
     .mobile-section-title {
-        display: block; /* مهم: نمایش عنوان */
+        display: block; 
         font-size: 1.5rem;
         font-weight: 700;
         margin-bottom: 1.5rem;
-        text-align: right; /* مهم: تراز راست برای RTL */
+        text-align: right; 
     }
 }
 /* ==================== Full-Width Promo Section ==================== */
@@ -1144,15 +1116,15 @@ body.light-theme .nav-button {
 
 .promo-slider {
     width: 100%;
-    border-radius: 20px; /* گرد کردن گوشه‌های اسلایدر */
-    overflow: hidden; /* ضروری برای اعمال border-radius */
-    position: relative; /* برای جای‌گیری صحیح pagination */
+    border-radius: 20px; 
+    overflow: hidden; 
+    position: relative; 
 }
 
 .promo-slide-link {
     display: block;
     width: 100%;
-    padding-top: 28%; /* نسبت تصویر (ارتفاع به عرض). این مقدار را می‌توانید تنظیم کنید */
+    padding-top: 28%; 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -1161,7 +1133,7 @@ body.light-theme .nav-button {
 /* Styling for Swiper Pagination */
 .promo-slider .swiper-pagination {
     position: absolute;
-    bottom: 15px !important; /* کمی بالاتر از لبه */
+    bottom: 15px !important; 
     left: 50%;
     transform: translateX(-50%);
     width: auto !important;
@@ -1171,13 +1143,13 @@ body.light-theme .nav-button {
     width: 20px;
     height: 6px;
     border-radius: 4px;
-    background-color: rgba(255, 255, 255, 0.6); /* رنگ پیش‌فرض دات‌ها */
+    background-color: rgba(255, 255, 255, 0.6); 
     opacity: 1;
     transition: background-color 0.3s;
 }
 
 .promo-slider .swiper-pagination-bullet-active {
-    background-color: var(--primary-blue); /* رنگ دات فعال */
+    background-color: var(--primary-blue); 
 }
 
 /* --- Responsive for Promo Section --- */
@@ -1186,31 +1158,29 @@ body.light-theme .nav-button {
         padding: 3rem 0;
     }
     .promo-slide-link {
-        padding-top: 40%; /* افزایش ارتفاع در موبایل برای خوانایی بهتر */
+        padding-top: 40%; 
     }
 }
 /* Styling for Swiper Pagination (Corrected for External Position) */
 .promo-pagination-external {
-    position: static; /* حذف حالت absolute */
-    text-align: center; /* وسط‌چین کردن دات‌ها */
-    margin-top: 1rem; /* ایجاد فاصله از بالای اسلایدر */
+    position: static; 
+    text-align: center; 
+    margin-top: 1rem; 
 }
 
-/* استایل خود دات‌ها بدون تغییر باقی می‌ماند */
 .promo-pagination-external .swiper-pagination-bullet {
     width: 20px;
     height: 6px;
     border-radius: 4px;
-    background-color: rgba(136, 136, 136, 0.6); /* رنگ پیش‌فرض برای هر دو تم */
+    background-color: rgba(136, 136, 136, 0.6); 
     opacity: 1;
     transition: background-color 0.3s;
 }
 
 .promo-pagination-external .swiper-pagination-bullet-active {
-    background-color: var(--primary-blue); /* رنگ دات فعال */
+    background-color: var(--primary-blue); 
 }
 
-/* استایل برای تم روشن */
 body.light-theme .promo-pagination-external .swiper-pagination-bullet {
     background-color: rgba(0, 0, 0, 0.2);
 }
@@ -1225,22 +1195,12 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     display: flex;
     align-items: center;
     gap: 3rem;
-    /*
-      مهم: هیچ دستوری برای direction اینجا لازم نیست.
-      چون کل سند dir="rtl" است، flexbox به طور خودکار عناصر را از راست به چپ می‌چیند.
-      بنابراین، عنصر اول (متن) در سمت راست و عنصر دوم (تصویر) در سمت چپ قرار می‌گیرد.
-      *این اشتباه من بود. حالا تصحیح شده و چیدمان برعکس خواهد شد.*
-
-      اصلاح نهایی: بر اساس ساختار HTML جدید (متن اول، عکس دوم)، در حالت RTL، عکس سمت چپ و متن سمت راست قرار میگیرد.
-      برای اینکه عکس سمت راست باشد، باید flex-direction را معکوس کنیم.
-    */
 }
 
-/* === ستون چپ (متن) === */
 .from-zero-text {
     flex: 1;
     text-align: right;
-    order: 2; /* متن را به ستون دوم میفرستیم */
+    order: 2; 
 }
 .from-zero-text h2 { font-size: 2.8rem; font-weight: 800; line-height: 1.5; margin-bottom: 1.5rem; }
 .from-zero-text p { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; max-width: 500px; margin-bottom: 2.5rem; }
@@ -1249,17 +1209,15 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
 .features-list li svg { width: 24px; height: 24px; fill: var(--primary-blue); background-color: rgba(13, 110, 253, 0.1); border-radius: 50%; padding: 4px; }
 .from-zero-buttons { display: flex; gap: 1rem; justify-content: flex-start; }
 
-/* === ستون راست (تصویر) === */
 .from-zero-image-container {
     flex: 1;
     position: relative;
     min-height: 500px;
-    order: 1; /* تصویر را به ستون اول میفرستیم */
+    order: 1; 
 }
 .blue-bg-shape { position: absolute; top: 5%; left: 10%; width: 80%; height: 90%; background-color: var(--primary-blue); border-radius: 40px; z-index: 1; }
 .person-image { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 90%; max-width: 450px; z-index: 2; }
 
-/* آیکون‌های شناور */
 .floating-icon { position: absolute; z-index: 3; background-color: var(--secondary-bg); padding: 0.8rem; border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); width: 50px; animation: float 6s ease-in-out infinite; }
 .icon-1 { top: 5%; left: 30%; animation-delay: -2s; }
 .icon-2 { top: 15%; right: 10%; animation-delay: -4s; }
@@ -1270,12 +1228,10 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
 
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
 
-/* === ریسپانسیو === */
 @media (max-width: 992px) {
     .from-zero-wrapper {
         flex-direction: column;
     }
-    /* در موبایل، ترتیب DOM رعایت می‌شود. برای اینکه عکس بالا باشد، به آن order کوچکتر میدهیم */
     .from-zero-text { order: 2; }
     .from-zero-image-container { order: 1; margin-bottom: 3rem;}
 }
@@ -1290,7 +1246,6 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     gap: 3rem;
 }
 
-/* === ستون راست (متن) === */
 .from-zero-text {
     flex: 1;
     text-align: right;
@@ -1303,7 +1258,6 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
 .features-list li svg { width: 24px; height: 24px; fill: var(--primary-blue); background-color: rgba(13, 110, 253, 0.1); border-radius: 50%; padding: 4px; }
 .from-zero-buttons { display: flex; gap: 1rem; justify-content: flex-start; }
 
-/* === ستون چپ (تصویر) === */
 .from-zero-image-container {
     flex: 1;
     position: relative;
@@ -1311,38 +1265,31 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     order: 1;
 }
 
-/* تصویر پس‌زمینه جدید */
 .lead-bg-image {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain; /* برای حفظ نسبت تصویر */
+    object-fit: contain; 
     z-index: 1;
 }
 
-/* تصویر شخص (روی پس‌زمینه) */
 .person-image {
     position: absolute;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 70%; /* کمی کوچک‌تر تا بهتر در تصویر پس‌زمینه جا شود */
+    width: 70%; 
     max-width: 400px;
-    z-index: 2; /* روی پس‌زمینه قرار می‌گیرد */
+    z-index: 2; 
 }
-/*
-  تمام استایل‌های مربوط به .blue-bg-shape, .floating-icon و @keyframes float
-  به طور کامل حذف شده‌اند.
-*/
 
-/* === ریسپانسیو === */
 @media (max-width: 992px) {
     .from-zero-wrapper {
         flex-direction: column;
     }
-    .from-zero-text { order: 2; text-align: center; } /* متن در موبایل وسط‌چین می‌شود */
+    .from-zero-text { order: 2; text-align: center; } 
     .from-zero-buttons { justify-content: center; }
     .from-zero-image-container { order: 1; margin-bottom: 3rem; }
 }
@@ -1360,11 +1307,10 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     gap: 3rem;
 }
 
-/* === ستون راست (متن) === */
 .from-zero-text {
     flex: 1;
     text-align: right;
-    order: 2; /* در دسکتاپ، ستون دوم (چپ) است */
+    order: 2; 
 }
 .from-zero-text h2 { font-size: 2.8rem; font-weight: 800; line-height: 1.5; margin-bottom: 1.5rem; }
 .from-zero-text p { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; max-width: 500px; margin-bottom: 2.5rem; }
@@ -1373,12 +1319,11 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
 .features-list li svg { width: 24px; height: 24px; fill: var(--primary-blue); background-color: rgba(13, 110, 253, 0.1); border-radius: 50%; padding: 4px; }
 .from-zero-buttons { display: flex; gap: 1rem; justify-content: flex-start; }
 
-/* === ستون چپ (تصویر) === */
 .from-zero-image-container {
     flex: 1;
     position: relative;
     min-height: 500px;
-    order: 1; /* در دسکتاپ، ستون اول (راست) است */
+    order: 1; 
 }
 .lead-bg-image {
     position: absolute;
@@ -1399,19 +1344,13 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     z-index: 2;
 }
 
-/* === ریسپانسیو (بخش اصلاح شده) === */
 @media (max-width: 992px) {
     .from-zero-wrapper {
         flex-direction: column;
     }
 
-    /*
-      مهم‌ترین اصلاح: ترتیب نمایش در موبایل.
-      چون در HTML متن بعد از عکس آمده، به طور طبیعی متن پایین‌تر قرار می‌گیرد.
-      بنابراین، نیازی به order در حالت موبایل نیست.
-    */
     .from-zero-text, .from-zero-image-container {
-        order: initial; /* ریست کردن order به حالت پیش‌فرض */
+        order: initial; 
     }
 
     .from-zero-text {
@@ -1422,7 +1361,7 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     }
     .from-zero-image-container {
         margin-bottom: 3rem;
-        width: 100%; /* اطمینان از گرفتن عرض کامل */
+        width: 100%; 
     }
 }
 @media (max-width: 576px) {
@@ -1438,7 +1377,7 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     font-size: 1.1rem;
     font-weight: 500;
     margin-bottom: 1.5rem;
-    flex-direction: row ; /* این خط کد، مشکل را به طور قطعی حل می‌کند */
+    flex-direction: row ; 
 }
 /* ==================== From Zero to Hero Section (FINAL - DEFINITIVE - CORRECTED LIST) ==================== */
 .from-zero-section {
@@ -1450,7 +1389,6 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     gap: 3rem;
 }
 
-/* === ستون راست (متن) === */
 .from-zero-text {
     flex: 1;
     text-align: right;
@@ -1467,12 +1405,11 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     font-size: 1.1rem;
     font-weight: 500;
     margin-bottom: 1.5rem;
-    flex-direction: row; /* این دستور چیدمان را معکوس و صحیح می‌کند */
+    flex-direction: row; 
 }
 .features-list li svg { width: 24px; height: 24px; fill: var(--primary-blue); background-color: rgba(13, 110, 253, 0.1); border-radius: 50%; padding: 4px; }
 .from-zero-buttons { display: flex; gap: 1rem; justify-content: flex-start; }
 
-/* === ستون چپ (تصویر) === */
 .from-zero-image-container {
     flex: 1;
     position: relative;
@@ -1498,7 +1435,6 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     z-index: 2;
 }
 
-/* === ریسپانسیو === */
 @media (max-width: 992px) {
     .from-zero-wrapper {
         flex-direction: column;
@@ -1531,7 +1467,6 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     gap: 1.5rem;
 }
 
-/* === Right Column: Blog List (می‌آید اول در HTML) === */
 .blog-list-column {
     flex: 1;
     display: flex;
@@ -1573,9 +1508,8 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
 .blog-item-meta svg { width: 18px; height: 18px; fill: currentColor; }
 
 
-/* === Left Column: Featured Post (می‌آید دوم در HTML) === */
 .blog-featured-post {
-    flex: 1.5; /* فضای بیشتری به آن می‌دهیم */
+    flex: 1.5; 
     background-color: var(--secondary-bg);
     border-radius: 20px;
     overflow: hidden;
@@ -1613,7 +1547,6 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
         flex-direction: column;
     }
 
-    /* خلاقیت ریسپانسیو: مقاله ویژه اول نمایش داده می‌شود */
     .blog-featured-post {
         order: 1;
     }
@@ -1633,7 +1566,7 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
 
 /* === Featured Post (First in DOM -> will be on the RIGHT) === */
 .blog-featured-post {
-    flex: 1.5; /* فضای بیشتری به آن می‌دهیم */
+    flex: 1.5; 
     background-color: var(--secondary-bg);
     border-radius: 20px;
     overflow: visible;
@@ -1679,10 +1612,6 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
     .blog-wrapper {
         flex-direction: column;
     }
-    /*
-      چون در HTML مقاله ویژه اول آمده، در حالت ستونی به طور خودکار بالا قرار می‌گیرد.
-      نیازی به استفاده از 'order' نیست.
-    */
 }
 /* ==================== FAQ Section ==================== */
 .faq-section {
@@ -1690,7 +1619,7 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
 }
 .faq-header {
     margin-bottom: 2rem;
-    text-align: right; /* راست‌چین برای RTL */
+    text-align: right; 
 }
 .faq-header h2 {
     font-size: 2rem;
@@ -1740,7 +1669,7 @@ body.light-theme .promo-pagination-external .swiper-pagination-bullet-active {
 
 /* --- Active State --- */
 .faq-item.active .faq-answer {
-    max-height: 200px; /* یک ارتفاع حداکثری برای نمایش محتوا */
+    max-height: 200px; 
 }
 .faq-item.active .faq-icon {
     transform: rotate(180deg);
@@ -2059,8 +1988,8 @@ input#login-input {
 /* ==================== Single Course Page Sidebar (FINAL DEFINITIVE VERSION) ==================== */
 .course-page-sidebar {
     flex: 1;
-    position: sticky; /* رفتار چسبنده */
-    top: 2rem; /* فاصله از بالای صفحه */
+    position: sticky; 
+    top: 2rem; 
 
 }
 
@@ -2159,20 +2088,18 @@ input#login-input {
 .course-page-wrapper {
     display: flex;
     gap: 2rem;
-    /* این دستور بسیار مهم است و به سایدبار اجازه می‌دهد ارتفاع طبیعی داشته باشد */
     align-items: flex-start;
 }
 
 .course-page-content {
-    flex: 2; /* ستون محتوا دو برابر سایدبار فضا می‌گیرد */
+    flex: 2; 
 
 
 }
 
 .course-page-sidebar {
-    flex: 0.87; /* سایدبار یک بخش از فضا را می‌گیرد */
+    flex: 0.87; 
 
-    /* این دو خط، تمام چیزی است که برای چسبنده بودن لازم است */
     position: sticky;
     top: 2rem;
 }
@@ -2184,15 +2111,14 @@ input#login-input {
     width: 100%;
     height: 100%;
     z-index: 1000;
-    display: none; /* مخفی به صورت پیش‌فرض */
+    display: none; 
     align-items: center;
     justify-content: center;
 }
 .video-modal-container.visible {
-    display: flex; /* برای نمایش مودال */
+    display: flex; 
 }
 
-/* استایل overlay و دکمه بستن را از مودال قبلی قرض می‌گیریم */
 .modal-overlay {
     position: absolute;
     top: 0; left: 0;
@@ -2204,13 +2130,13 @@ input#login-input {
 .video-modal-box {
     position: relative;
     width: 90%;
-    max-width: 900px; /* عرض بیشتر برای ویدیو */
+    max-width: 900px; 
     z-index: 1001;
     animation: fadeIn 0.3s ease-out;
 }
 .modal-close-btn {
     position: absolute;
-    top: 15px; /* بالای کادر ویدیو */
+    top: 15px; 
     right: 25px;
     background: none; border: none;
     font-size: 3rem; color: white;
@@ -2218,7 +2144,6 @@ input#login-input {
     line-height: 1;
 }
 
-/* کانتینر ریسپانسیو برای ویدیو (حفظ نسبت 16:9) */
 .video-responsive-container {
     position: relative;
     padding-top: 56.25%; /* 16:9 Aspect Ratio */
@@ -2240,8 +2165,8 @@ input#login-input {
 
 /* --- Discount bar on course page --- */
 body.light-theme .discount-bar {
-    background-color: #d6d6d6; /* رنگ خاکستری روشن برای پس‌زمینه */
-    color: #5a483f; /* رنگ قهوه‌ای تیره برای متن جهت خوانایی بهتر */
+    background-color: #d6d6d6; 
+    color: #5a483f; 
 }
 /* ==================== Course Page Tabs Content ==================== */
 .tab-content-container { padding-top: 2rem; }
@@ -2277,16 +2202,13 @@ flex-direction: row-reverse;
 /* ==================== Responsive for Course Page (FINAL CORRECTED VERSION) ==================== */
 @media (max-width: 992px) {
     .course-page-wrapper {
-        /* چیدمان را به ستونی معکوس تغییر می‌دهیم */
-        /* این کار باعث می‌شود عنصر دوم در HTML (سایدبار) بالا قرار بگیرد */
         flex-direction: column-reverse;
     }
 
     .course-page-sidebar {
-        /* رفتار sticky را در موبایل غیرفعال می‌کنیم */
         position: static;
         width: 100%;
-        margin-bottom: 2rem; /* فاصله از محتوای اصلی که حالا زیر آن است */
+        margin-bottom: 2rem; 
     }
 
     .course-main-title {
@@ -2294,18 +2216,15 @@ flex-direction: row-reverse;
     }
 
     .course-tabs {
-        /* اجازه می‌دهد تب‌ها در صورت کمبود جا زیر هم بروند */
         flex-wrap: wrap;
     }
 
-    /* اصلاح چیدمان کامنت‌ها در موبایل */
     .comment-reply {
         margin-right: 1rem;
     }
 
-    /* اصلاح چیدمان بخش مدرس در موبایل */
     .instructor-info {
-        flex-direction: column-reverse; /* عکس بالای متن قرار می‌گیرد */
+        flex-direction: column-reverse; 
         text-align: center;
     }
     .instructor-details {
@@ -2314,7 +2233,6 @@ flex-direction: row-reverse;
 }
 /* ==================== Responsive for Course Page (FINAL TITLE FIX) ==================== */
 
-/* استایل پیش‌فرض برای عنوان موبایل (در دسکتاپ مخفی است) */
 .mobile-only-title {
     display: none;
 }
@@ -2330,12 +2248,10 @@ flex-direction: row-reverse;
         margin-bottom: 2rem;
     }
 
-    /* 1. مخفی کردن عنوان اصلی در موبایل */
     .desktop-only-title {
         display: none;
     }
 
-    /* 2. نمایش و استایل‌دهی به عنوان جدید در موبایل */
     .mobile-only-title {
         display: block;
         font-size: 1.5rem;
@@ -2461,10 +2377,10 @@ flex-direction: row-reverse;
 }
 /* ==================== Dashboard Panel System ==================== */
 .dashboard-panel {
-    display: none; /* مخفی کردن تمام پنل‌ها به صورت پیش‌فرض */
+    display: none; 
 }
 .dashboard-panel.active {
-    display: block; /* نمایش پنل فعال */
+    display: block; 
 }
 
 /* ==================== My Courses Panel Styles ==================== */
@@ -2497,7 +2413,7 @@ flex-direction: row-reverse;
 }
 .my-course-item {
     display: flex;
-    flex-direction: row; /* برای چیدمان تصویر در چپ */
+    flex-direction: row; 
     gap: 1.5rem;
     background-color: var(--secondary-bg);
     border-radius: 16px;
@@ -2513,7 +2429,7 @@ flex-direction: row-reverse;
 .course-item-level { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
 .course-item-details h4 a { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); text-decoration: none; margin-bottom: 0.75rem; display: block; }
 .course-item-meta { display: flex; align-items: center; gap: 0.75rem; color: var(--text-secondary); }
-.course-item-meta svg { fill: currentColor; order: 2; /* آیکون در چپ متن */ }
+.course-item-meta svg { fill: currentColor; order: 2;  }
 .course-progress-bar {
     width: 100%;
     height: 8px;
@@ -2542,7 +2458,7 @@ flex-direction: row-reverse;
         gap: 1rem;
     }
     .my-course-item {
-        flex-direction: column; /* چیدمان عمودی برای موبایل */
+        flex-direction: column; 
     }
     .course-item-thumb img {
         width: 100%;
@@ -2831,7 +2747,6 @@ flex-direction: row-reverse;
 /* --- Sidebar (Right Column) --- */
 .dashboard-sidebar { flex: 0 0 280px; background-color: var(--secondary-bg); border-radius: 16px; padding: 1.5rem; }
 .sidebar-title { font-size: 1.5rem; margin-bottom: 1.5rem; }
-/* ... (تمام استایل‌های داخلی سایدبار که قبلاً صحیح بودند، اینجا قرار می‌گیرند) ... */
 .gem-card { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); border-radius: 12px; padding: 1rem; color: white; margin-bottom: 1.5rem; }
 .gem-card-header { display: flex; justify-content: space-between; align-items: center; }
 .gem-info { display: flex; flex-direction: column; gap: 0.25rem; }
@@ -2870,7 +2785,7 @@ flex-direction: row-reverse;
 
 /* --- Header for Mobile View --- */
 .dashboard-page-header {
-    display: none; /* مخفی در دسکتاپ */
+    display: none; 
 }
 
 /* =================================================================== */
@@ -2878,27 +2793,22 @@ flex-direction: row-reverse;
 /* =================================================================== */
 
 @media (max-width: 992px) {
-    /* 1. هدر اصلی (همبرگری) را در موبایل نمایش می‌دهیم */
     .dashboard-page-header {
         display: block;
     }
 
-    /* 2. سایدبار کامل داشبورد را در موبایل مخفی می‌کنیم */
     .dashboard-sidebar {
         display: none;
     }
 
-    /* 3. محتوای اصلی تمام عرض صفحه را می‌گیرد */
     .dashboard-wrapper {
         flex-direction: column;
     }
 
-    /* 4. کارت‌های بالایی را به صورت ستونی زیر هم می‌چینیم */
     .dashboard-grid {
         grid-template-columns: 1fr;
     }
 
-    /* 5. چیدمان داخلی کارت پروفایل را برای RTL اصلاح می‌کنیم */
     .profile-summary-card {
         flex-direction: row-reverse;
     }
@@ -2908,7 +2818,6 @@ flex-direction: row-reverse;
 }
 
 @media (max-width: 768px) {
-    /* استایل‌های ریسپانسیو برای بخش "دوره های من" */
     .my-courses-header {
         flex-direction: column;
         align-items: flex-start;
@@ -3103,7 +3012,6 @@ flex-direction: row-reverse;
 
 
 .sidebar-inner-sticky {
-    /* این دو خط، تمام چیزی است که برای چسبنده بودن لازم است */
     position: sticky;
     top: 2rem;
 }
@@ -3113,7 +3021,7 @@ flex-direction: row-reverse;
 
 
     .sidebar-inner-sticky {
-        position: static; /* غیرفعال کردن چسبندگی در موبایل */
+        position: static; 
     }
 }
 
@@ -3152,8 +3060,7 @@ flex-direction: row-reverse;
 /* === Sidebar (Left Column) === */
 
 .sidebar-inner-sticky {
-    /* position: sticky حذف شد و با JS کنترل می‌شود */
-    transition: top 0.1s; /* برای حرکت نرم‌تر */
+    transition: top 0.1s; 
 }
 .sidebar-inner-sticky h3 { font-size: 1.5rem; margin-bottom: 1.5rem; }
 .popular-posts-list { display: flex; flex-direction: column; gap: 1rem; }
@@ -3166,7 +3073,7 @@ flex-direction: row-reverse;
 /* === Helper classes for JS sticky logic === */
 .is-sticky-fixed {
     position: fixed;
-    top: 2rem; /* همان فاصله ۲rem از بالا */
+    top: 2rem; 
 }
 .is-sticky-bottom {
     position: absolute;
@@ -3184,21 +3091,16 @@ flex-direction: row-reverse;
 }
 /* ==================== Blog Page Layout (FINAL & GUARANTEED STICKY FIX) ==================== */
 
-/*
-  === راه‌حل قطعی: این کد هرگونه overflow مخرب را در پدرهای سایدبار خنثی می‌کند ===
-*/
 .blog-page-wrapper, .container, .blog-page-main {
     overflow: visible !important;
 }
 
-/* === چیدمان اصلی صفحه بلاگ === */
 .blog-page-wrapper {
     display: flex;
     gap: 2rem;
-    align-items: flex-start; /* این دستور برای sticky ضروری است */
+    align-items: flex-start; 
 }
 
-/* محتوای اصلی (مقالات) */
 .blog-grid-container {
     flex: 2.5;
     display: flex;
@@ -3211,18 +3113,15 @@ flex-direction: row-reverse;
     gap: 1.5rem;
 }
 
-/* سایدبار (مقالات محبوب) */
 .blog-sidebar {
     flex: 1;
     min-width: 0;
 }
 .sidebar-inner-sticky {
-    /* این دو خط، تمام چیزی است که برای چسبنده بودن لازم است */
     position: sticky;
     top: 2rem;
 }
 
-/* === استایل‌های داخلی سایدبار و کارت‌ها (بدون تغییر) === */
 .sidebar-inner-sticky h3 { font-size: 1.5rem; margin-bottom: 1.5rem; }
 .popular-posts-list { display: flex; flex-direction: column; gap: 1rem; }
 .popular-post-item { display: flex; gap: 1rem; text-decoration: none; padding: 0.75rem; border-radius: 12px; transition: background-color 0.3s; }
@@ -3231,7 +3130,6 @@ flex-direction: row-reverse;
 .popular-post-content p { font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem; }
 .popular-post-content span { font-size: 0.8rem; color: var(--text-secondary); }
 
-/* === ریسپانسیو === */
 @media (max-width: 992px) {
     .blog-page-wrapper {
         flex-direction: column;
@@ -3240,7 +3138,7 @@ flex-direction: row-reverse;
         order: -1;
     }
     .sidebar-inner-sticky {
-        position: static; /* غیرفعال کردن چسبندگی در موبایل */
+        position: static; 
     }
 }
 
@@ -3251,21 +3149,16 @@ flex-direction: row-reverse;
 }
 /* ==================== Blog Page Layout (FINAL & GUARANTEED STICKY FIX) ==================== */
 
-/*
-  === راه‌حل قطعی: این کد هرگونه overflow مخرب را در پدرهای سایدبار خنثی می‌کند ===
-*/
 body, .blog-page-main, .container, .blog-page-wrapper {
     overflow: visible !important;
 }
 
-/* === چیدمان اصلی صفحه بلاگ === */
 .blog-page-wrapper {
     display: flex;
     gap: 2rem;
-    align-items: flex-start; /* این دستور برای sticky ضروری است */
+    align-items: flex-start; 
 }
 
-/* محتوای اصلی (مقالات) */
 .blog-grid-container {
     flex: 2.5;
     display: flex;
@@ -3278,18 +3171,15 @@ body, .blog-page-main, .container, .blog-page-wrapper {
     gap: 1.5rem;
 }
 
-/* سایدبار (مقالات محبوب) */
 .blog-sidebar {
     flex: 1;
     min-width: 0;
 }
 .sidebar-inner-sticky {
-    /* این دو خط، تمام چیزی است که برای چسبنده بودن لازم است */
     position: sticky;
     top: 2rem;
 }
 
-/* === استایل‌های داخلی سایدبار و کارت‌ها (بدون تغییر) === */
 .sidebar-inner-sticky h3 { font-size: 1.5rem; margin-bottom: 1.5rem; }
 .popular-posts-list { display: flex; flex-direction: column; gap: 1rem; }
 .popular-post-item { display: flex; gap: 1rem; text-decoration: none; padding: 0.75rem; border-radius: 12px; transition: background-color 0.3s; }
@@ -3298,11 +3188,8 @@ body, .blog-page-main, .container, .blog-page-wrapper {
 .popular-post-content p { font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem; }
 .popular-post-content span { font-size: 0.8rem; color: var(--text-secondary); }
 .blog-post-card, .category-link, .blog-page-title, .blog-categories-nav {
-    /* صرفا برای کامل بودن، استایل‌های دیگر بخش بلاگ را اضافه می‌کنم */
-    /* شما اینها را از قبل دارید و نیازی به تغییرشان نیست */
 }
 
-/* === ریسپانسیو === */
 @media (max-width: 992px) {
     .blog-page-wrapper {
         flex-direction: column;
@@ -3311,7 +3198,7 @@ body, .blog-page-main, .container, .blog-page-wrapper {
         order: -1;
     }
     .sidebar-inner-sticky {
-        position: static; /* غیرفعال کردن چسبندگی در موبایل */
+        position: static; 
     }
 }
 
@@ -3324,7 +3211,7 @@ body, .blog-page-main, .container, .blog-page-wrapper {
 
 /* --- Main Content Column --- */
 .single-post-content {
-    flex: 2.5; /* همان عرض ستون‌های بلاگ */
+    flex: 2.5; 
 }
 
 .post-breadcrumbs {
@@ -3401,7 +3288,6 @@ body, .blog-page-main, .container, .blog-page-wrapper {
     font-size: 1.8rem;
     margin-bottom: 2rem;
 }
-/* این کد باید در فایل استایل شما وجود داشته باشد تا sticky کار کند */
 body, main, .container, .blog-page-wrapper {
     overflow: visible !important;
 }
@@ -3409,37 +3295,33 @@ body, main, .container, .blog-page-wrapper {
 /* ==================== Specific Styles for Suggestions Section Cards ==================== */
 
 .suggestions-section .card-footer {
-    gap: 0.5rem; /* فاصله بین آیتم‌ها */
-    flex-wrap: wrap; /* اجازه می‌دهد آیتم‌ها در صورت کمبود جا زیر هم بروند */
+    gap: 0.5rem; 
+    flex-wrap: wrap; 
 }
 
 .suggestions-section .price-section {
-    min-width: 0; /* اجازه می‌دهد این بخش کوچک شود */
-    align-items: baseline; /* تراز "تومان" با اعداد */
+    min-width: 0; 
+    align-items: baseline; 
 }
 
 .suggestions-section .final-price {
-    font-size: 1.1rem; /* فونت کمی کوچک‌تر */
-    white-space: nowrap; /* جلوگیری از شکستن اعداد */
+    font-size: 1.1rem; 
+    white-space: nowrap; 
 }
 
 .suggestions-section .price-section del {
-    font-size: 0.8rem; /* فونت کوچک‌تر */
+    font-size: 0.8rem; 
     white-space: nowrap;
 }
 
 .suggestions-section .discount-tag {
-    flex-shrink: 0; /* جلوگیری از کوچک شدن تگ تخفیف */
+    flex-shrink: 0; 
 }
 /* ==================== Specific Styles for Suggestions Section Cards (FINAL FIX) ==================== */
 
 .suggestions-section .card-footer {
     gap: 0.5rem;
-    align-items: center; /* برای تراز عمودی بهتر */
-    /*
-      مهم‌ترین اصلاح: دستور flex-wrap: wrap حذف شد.
-      دیگر نیازی به آن نیست چون با کوچک کردن فونت، مشکل موبایل حل شده است.
-    */
+    align-items: center; 
 }
 
 .suggestions-section .price-section {
@@ -3473,19 +3355,13 @@ body, main, .container, .blog-page-wrapper {
     flex-shrink: 0; /* Prevent the tag from shrinking */
 }
 
-/*
-  === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
-*/
 .suggestions-section .price-section {
     display: flex;
-    /* 1. قیمت‌ها را به صورت ستونی زیر هم می‌چینیم */
     flex-direction: column;
-    /* 2. آیتم‌ها را در انتهای ستون (سمت چپ در RTL) تراز می‌کنیم */
     align-items: flex-end;
-    gap: 0.25rem; /* فاصله کم بین دو قیمت */
+    gap: 0.25rem; 
 }
 
-/* استایل‌های فونت بدون تغییر باقی می‌مانند */
 .suggestions-section .final-price {
     font-size: 1.2rem;
     font-weight: bold;
@@ -3498,93 +3374,74 @@ body, main, .container, .blog-page-wrapper {
 }
 /* --- Fix for non-discounted course cards --- */
 .card-footer .price-section:only-child {
-    margin-right: auto; /* این دستور قیمت را به سمت چپ هل می‌دهد */
+    margin-right: auto; 
 }
 /* --- Center the price on non-discounted cards --- */
 /* ==================== Final Fix for Non-Discounted Cards (Isolated) ==================== */
 
-/*
-  قانون شماره ۱: برای کارت‌های اصلی (مثل بخش "آخرین به روزرسانی ها")
-  قیمت را به سمت چپ هل می‌دهد.
-*/
 .latest-courses-section .latest-courses-slider .card-footer .price-section:only-child {
 
-    margin-right: auto; /* حاشیه خودکار از دو طرف، آیتم را وسط‌چین می‌کند */
-    margin-left: 0;/* برای اطمینان از عدم وسط‌چین شدن */
+    margin-right: auto; 
+    margin-left: 0;
 }
 
-/*
-  قانون شماره ۲: فقط و فقط برای کارت‌های بخش "پیشنهادات روز"
-  قیمت را در مرکز قرار می‌دهد.
-*/
 .suggestions-section .card-footer .price-section:only-child {
-    margin-right: auto; /* قیمت را به منتهی‌الیه سمت چپ هل می‌دهد */
+    margin-right: auto; 
     margin-left: 0;
 }
 /* ==================== Final Fix for Hover Effect Clipping in Swiper ==================== */
 
 /* ==================== Final Hover Animation for All Course Cards ==================== */
 
-/* 1. به کانتینر تصویر، overflow: hidden می‌دهیم تا زوم از کادر بیرون نزند */
 .card-image-container {
     overflow: hidden;
-    position: relative; /* برای اطمینان از عملکرد صحیح */
+    position: relative; 
 
 }
 
-/* 2. به خود تصویر یک انیمیشن نرم برای بزرگ شدن می‌دهیم */
 .card-image-container img {
     transition: transform 0.4s ease-in-out;
 
 }
 
-/* 3. استایل هاور جدید را تعریف می‌کنیم */
 .course-card:hover {
 
-    /* transform: translateY حذف شد */
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2); /* سایه را برای حس عمق نگه می‌داریم */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
 }
 
-/* 4. به تصویر داخل کارت در حالت هاور، دستور زوم شدن می‌دهیم */
 .course-card:hover .card-image-container img {
-    transform: scale(1.1); /* تصویر را ۱۰٪ بزرگ‌تر کن */
+    transform: scale(1.1); 
 }
 /* ==================== Final Fix for Hover Animation & Border Radius ==================== */
 
-/* 1. استایل اصلی کارت را برای اطمینان از overflow: hidden نگه می‌داریم */
 .course-card {
     border-radius: 16px;
     overflow: hidden;
 }
 
-/* 2. این بخش کلیدی است: به کانتینر تصویر، هم گوشه‌های گرد و هم overflow می‌دهیم */
 .card-image-container {
     overflow: hidden;
     position: relative;
-    /* این دستور، فقط گوشه‌های بالا-راست و بالا-چپ را گرد می‌کند */
     border-radius: 16px 16px 0 0;
 }
 
-/* 3. انیمیشن زوم شدن تصویر، بدون تغییر باقی می‌ماند */
 .card-image-container img {
     transition: transform 0.4s ease-in-out;
     width: 100%;
     display: block;
 }
 
-/* 4. استایل هاور جدید را تعریف می‌کنیم */
 .course-card:hover {
     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
 
 .course-card:hover .card-image-container img {
-    transform: scale(1.1); /* تصویر را ۱۰٪ بزرگ‌تر کن */
+    transform: scale(1.1); 
 }
 /* ==================== Tooltip Styles ==================== */
 
 /* ==================== Tooltip Styles (FINAL & DEFINITIVE - UNIQUE CLASSES) ==================== */
 
-/* 1. استایل پایه و مشترک برای همه تولتیپ‌ها */
 .tooltip-container {
     position: relative;
     display: inline-flex;
@@ -3620,28 +3477,24 @@ body, main, .container, .blog-page-wrapper {
     opacity: 1;
 }
 
-/* 2. استایل‌های منحصر به فرد برای هر تولتیپ */
 
-/* برای تولتیپ "دوره تکمیل شده" */
 .tooltip-completed {
-    width: 120px; /* عرض متناسب با متن */
+    width: 120px; 
 }
 
-/* برای تولتیپ "دوره درحال بروزرسانی" */
 .tooltip-updating {
-    width: 150px; /* عرض متناسب با متن */
+    width: 150px; 
 }
 
 
 .price-section {
     display: flex;
-    flex-direction: column; /* 1. قیمت‌ها را به صورت ستونی زیر هم می‌چینیم */
-    align-items: flex-end; /* 2. آیتم‌ها را در انتهای ستون (سمت چپ در RTL) تراز می‌کنیم */
+    flex-direction: column; 
+    align-items: flex-end; 
     gap: 0.25rem;
 }
 .card-footer .price-section:only-child::before {
     content: '';
-    /* ارتفاعی معادل با تگ تخفیف به آن می‌دهیم */
     height: 23px;
 }
 
@@ -3665,12 +3518,11 @@ body, main, .container, .blog-page-wrapper {
     padding: 5rem 0;
 }
 
-/* 1. مهم‌ترین اصلاح: اضافه کردن position: relative */
 .promo-slider {
     width: 100%;
     border-radius: 20px;
     overflow: hidden;
-    position: relative; /* این دستور قطعی، مشکل را حل می‌کند */
+    position: relative; 
 }
 
 .promo-slide-link {
@@ -3682,7 +3534,6 @@ body, main, .container, .blog-page-wrapper {
     background-repeat: no-repeat;
 }
 
-/* 2. استایل موقعیت‌یابی که حالا به درستی کار خواهد کرد */
 .promo-slider .swiper-pagination {
     position: absolute;
     bottom: 15px !important;
@@ -3691,7 +3542,6 @@ body, main, .container, .blog-page-wrapper {
     width: auto !important;
 }
 
-/* استایل خود دکمه‌ها (بدون تغییر) */
 .promo-slider .swiper-pagination-bullet {
     width: 20px;
     height: 6px;
@@ -3705,7 +3555,6 @@ body, main, .container, .blog-page-wrapper {
     background-color: var(--primary-blue);
 }
 
-/* === ریسپانسیو === */
 @media (max-width: 768px) {
     .promo-section {
         padding: 3rem 0;
@@ -3717,28 +3566,22 @@ body, main, .container, .blog-page-wrapper {
 /* ==================== Pagination Centering (FINAL & GUARANTEED FIX) ==================== */
 
 .promo-slider {
-    position: relative; /* این خط برای مرجع بودن والد ضروری است */
+    position: relative; 
 }
 
 .promo-slider .swiper-pagination {
     position: absolute;
     bottom: 15px !important;
 
-    /* --- تکنیک جدید و قطعی برای وسط‌چین کردن --- */
     left: 0;
     right: 0;
     margin-right: auto;
     margin-left: auto;
 
-    /*
-      این دستور عرض کانتینر را به اندازه محتوای داخلی‌اش (دایره‌ها) محدود می‌کند
-      و به margin: auto اجازه می‌دهد تا آن را به درستی در مرکز قرار دهد.
-    */
 
     width: fit-content;
 }
 
-/* استایل خود دایره‌ها بدون تغییر باقی می‌ماند */
 .promo-slider .swiper-pagination-bullet {
     width: 20px;
     height: 6px;
@@ -3760,27 +3603,21 @@ body, main, .container, .blog-page-wrapper {
 .promo-slider {
     width: 100%;
     border-radius: 20px;
-    overflow: hidden; /* ضروری برای اعمال border-radius */
+    overflow: hidden; 
     position: relative;
 }
 
-/*
-  مهم‌ترین اصلاح: ما دیگر به لینک استایل پس‌زمینه نمی‌دهیم.
-  لینک فقط یک کانتینر ساده است.
-*/
 .promo-slide-link {
     display: block;
     width: 100%;
 }
 
-/* استایل اصلی تصویر که باعث می‌شود همیشه کامل و ریسپانسیو باشد */
 .promo-slide-link img {
-    display: block; /* برای حذف فاصله اضافی زیر تصویر */
-    width: 100% !important; /* همیشه عرض کامل را می‌گیرد */
-    height: 100% !important; /* ارتفاع به صورت خودکار و با حفظ نسبت تصویر تنظیم می‌شود */
+    display: block; 
+    width: 100% !important; 
+    height: 100% !important; 
 }
 
-/* استایل Pagination بدون تغییر باقی می‌ماند و به درستی کار خواهد کرد */
 .promo-slider .swiper-pagination {
     position: absolute;
     bottom: 5px !important;
@@ -3800,7 +3637,6 @@ body, main, .container, .blog-page-wrapper {
     background-color: var(--primary-blue);
 }
 
-/* ریسپانسیو دیگر نیازی به تغییر padding-top ندارد */
 @media (max-width: 768px) {
     .promo-section {
         padding: 3rem 0;
@@ -3888,13 +3724,10 @@ body.light-theme .nav-divider {
 }
 /* ==================== Hero Section (FINAL & CORRECT RESPONSIVE SLIDER) ==================== */
 
-/* === استایل‌های کلی بخش Hero === */
 .hero-section { padding: 5rem 0; }
 .hero-content { display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
 .hero-text { flex: 1; }
-/* ... (تمام استایل‌های دیگر بخش .hero-text, .hero-buttons, .hero-stats که قبلاً صحیح بودند) ... */
 
-/* === استایل‌های اسلایدر تعاملی (مشترک برای دسکتاپ و موبایل) === */
 .hero-main-slider {
     flex-basis: 45%;
     position: relative;
@@ -3914,7 +3747,6 @@ body.light-theme .nav-divider {
 .hero-nav-arrow:hover { color: var(--text-primary); }
 .nav-divider { width: 1px; height: 20px; background-color: var(--border-color); transition: background-color 0.3s; }
 
-/* استایل تم روشن */
 body.light-theme .hero-slider-nav { background-color: #fff; border-color: #dee2e6; }
 body.light-theme .hero-nav-arrow { color: #6c757d; }
 body.light-theme .hero-nav-arrow:hover { color: #212529; }
@@ -3922,7 +3754,6 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
 
 
 /* =================================================================== */
-/* === کدهای ریسپانسیو قدیمی و صحیح (مهم‌ترین بخش) === */
 /* =================================================================== */
 
 @media (max-width: 992px) {
@@ -3938,7 +3769,7 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
         width: 100%;
         max-width: 450px;
         margin-bottom: 2rem;
-        flex-basis: auto; /* ریست کردن عرض در موبایل */
+        flex-basis: auto; 
     }
 }
 
@@ -3946,7 +3777,6 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
 /* ==================== Final & Correct Responsive Styles for Hero Section ==================== */
 
 @media (max-width: 992px) {
-    /* 1. چیدمان اصلی را ستونی می‌کنیم */
     .hero-content {
         flex-direction: column;
     }
@@ -3955,29 +3785,22 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
         text-align: center;
     }
 
-    /* 2. استایل‌های اسلایدر در حالت تبلت و موبایل */
     .hero-main-slider {
         order: 1;
         width: 100%;
-        max-width: 450px ; /* برای حفظ ظاهر در مرکز */
+        max-width: 450px ; 
         margin-bottom: 0rem ;
         flex-basis: auto;
 
-        /*
-          === مهم‌ترین اصلاح کلیدی ===
-          ارتفاع را داینامیک می‌کنیم تا به اندازه محتوای داخلی (عکس) باشد.
-        */
         height: auto;
-        background: none !important; /* پس‌زمینه رنگی دیگر لازم نیست */
+        background: none !important; 
     }
 
-    /* 3. موقعیت کاراکتر را برای چیدمان ستونی ریست می‌کنیم */
     .slide-character {
-        position: static; /* از حالت absolute خارج می‌شود تا در جریان عادی صفحه قرار بگیرد */
-        transform: none;  /* هرگونه transform را ریست می‌کنیم */
+        position: static; 
+        transform: none;  
     }
 
-    /* 4. برای سادگی، متن‌ها و دکمه‌های روی اسلایدر را در موبایل مخفی می‌کنیم */
     .slide-content,
     .slide-bg-text,
     .hero-slider-nav {
@@ -3987,30 +3810,22 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
 /* ==================== Final & Correct Mobile Styles for Hero Slider ==================== */
 
 @media (max-width: 576px) {
-    /* ارتفاع اسلایدر را داینامیک می‌کنیم */
     .hero-main-slider {
         height: auto;
         background: none;
     }
 
-    /* موقعیت کاراکتر را ریست می‌کنیم */
     .slide-character {
         position: static;
         transform: none;
     }
 
-    /*
-      === مهم‌ترین اصلاح کلیدی ===
-      ما فقط متن‌های روی تصویر را مخفی می‌کنیم، اما دکمه‌ها را نگه می‌داریم.
-    */
     .slide-content,
     .slide-bg-text {
         display: none;
     }
 
-    /* استایل دکمه‌ها را برای نمایش بهتر در پایین تصویر، کمی تغییر می‌دهیم */
     .hero-slider-nav {
-        /* به جای چسبیدن به گوشه، در مرکز پایین قرار می‌گیرد */
         left: 50%;
         transform: translateX(-50%);
         bottom: 1rem;
@@ -4018,9 +3833,8 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
 }
 /* ==================== Hero Section (FINAL & DEFINITIVE RESPONSIVE FIX) ==================== */
 
-/* === استایل‌های کلی بخش Hero === */
 .hero-section {
-    padding: 5rem 0; /* پدینگ برای دسکتاپ */
+    padding: 5rem 0; 
 }
 .hero-content {
     display: flex;
@@ -4029,9 +3843,7 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
     gap: 3rem;
 }
 .hero-text { flex: 1; }
-/* ... (تمام استایل‌های دیگر بخش .hero-text, .hero-buttons, .hero-stats که قبلاً صحیح بودند) ... */
 
-/* === استایل‌های اسلایدر تعاملی (مشترک) === */
 .hero-main-slider {
     flex-basis: 45%;
     position: relative;
@@ -4045,11 +3857,9 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
     align-items: center;
     justify-content: center;
 }
-.slide-bg-text, .slide-content { /* استایل‌های متن‌های روی اسلایدر */ }
+.slide-bg-text, .slide-content {  }
 .slide-character { position: absolute; bottom: -15px; width: 90%; max-width: 450px; z-index: 2; }
-/* ... (سایر استایل‌های داخلی اسلایدر که قبلاً صحیح بودند) ... */
 
-/* استایل دکمه‌های ناوبری */
 .hero-slider-nav {
     position: absolute;
     bottom: 1.5rem;
@@ -4063,19 +3873,15 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
     padding: 0.5rem;
     transition: all 0.3s;
 }
-/* ... (سایر استایل‌های دکمه‌ها و تم روشن که قبلاً صحیح بودند) ... */
 
 
 /* =================================================================== */
-/* === کدهای ریسپانسیو نهایی و تضمینی === */
 /* =================================================================== */
 @media (max-width: 992px) {
-    /* 1. کاهش پدینگ کلی */
     .hero-section {
         padding: 2rem 0;
     }
 
-    /* 2. چیدمان ستونی */
     .hero-content {
         flex-direction: column;
     }
@@ -4084,7 +3890,6 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
         text-align: center;
     }
 
-    /* 3. استایل‌های کانتینر اسلایدر */
     .hero-main-slider {
         order: 1;
         width: 100%;
@@ -4093,27 +3898,20 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
         flex-basis: auto;
         height: auto;
         background: none !important;
-        /* border-radius و overflow: hidden از حالت دسکتاپ به ارث می‌رسد و صحیح است */
     }
 
-    /*
-      === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
-      ما به تصویر دستور می‌دهیم که عرض کامل داشته باشد.
-    */
     .slide-character {
         position: static;
         transform: none;
-        width: 100%; /* عرض را به ۱۰۰٪ تغییر می‌دهیم */
-        max-width: 100%; /* برای اطمینان از بازنویسی استایل دسکتاپ */
+        width: 100%; 
+        max-width: 100%; 
     }
 
-    /* 5. مخفی کردن عناصر اضافی */
     .slide-content,
     .slide-bg-text {
         display: none;
     }
 
-    /* 6. موقعیت‌دهی دکمه‌ها */
     .hero-slider-nav {
         left: 10%;
         transform: translateX(-50%);
@@ -4121,12 +3919,10 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
     }
 }
 @media (max-width: 992px) {
-    /* 1. کاهش پدینگ کلی */
     .hero-section {
         padding: 2rem 0;
     }
 
-    /* 2. چیدمان ستونی */
     .hero-content {
         flex-direction: column;
     }
@@ -4135,7 +3931,6 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
         text-align: center;
     }
 
-    /* 3. استایل‌های کانتینر اسلایدر */
     .hero-main-slider {
         order: 1;
         width: 100%;
@@ -4144,27 +3939,20 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
         flex-basis: auto;
         height: auto;
         background: none !important;
-        /* border-radius و overflow: hidden از حالت دسکتاپ به ارث می‌رسد و صحیح است */
     }
 
-    /*
-      === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
-      ما به تصویر دستور می‌دهیم که عرض کامل داشته باشد.
-    */
     .slide-character {
         position: static;
         transform: none;
-        width: 100%; /* عرض را به ۱۰۰٪ تغییر می‌دهیم */
-        max-width: 100%; /* برای اطمینان از بازنویسی استایل دسکتاپ */
+        width: 100%; 
+        max-width: 100%; 
     }
 
-    /* 5. مخفی کردن عناصر اضافی */
     .slide-content,
     .slide-bg-text {
         display: none;
     }
 
-    /* 6. موقعیت‌دهی دکمه‌ها */
     .hero-slider-nav {
         left: 10%;
         transform: translateX(-50%);
@@ -4173,15 +3961,13 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
 }
 /* ==================== Mega Menu (FINAL & GUARANTEED) ==================== */
 
-/* 1. والد اصلی (هدر) باید position: relative داشته باشد */
 .main-nav {
     position: relative;
 }
 
-/* 2. کانتینر مگامنو که به صورت absolute زیر هدر قرار می‌گیرد */
 .megamenu-dropdown {
     position: absolute;
-    top: 100%; /* چسبیدن به پایین والد (هدر) */
+    top: 100%; 
     left: 0;
     width: 100%;
     z-index: 100;
@@ -4200,7 +3986,6 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
     pointer-events: auto;
 }
 
-/* 3. کادر اصلی که محتوا را در بر می‌گیرد */
 .megamenu-box {
     width: 100%;
     max-width: 800px;
@@ -4212,7 +3997,6 @@ body.light-theme .nav-divider { background-color: #dee2e6; }
     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
 
-/* ... تمام استایل‌های داخلی دیگر (گرید، لینک‌ها و ...) بدون تغییر باقی می‌مانند ... */
 .megamenu-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; }
 .megamenu-main-categories { border-left: 1px solid var(--border-color); padding-left: 1.5rem; }
 .megamenu-main-categories ul { list-style: none; padding: 0; }
@@ -4277,23 +4061,21 @@ body.light-theme .theme-label {
 /*Search*/
 /* ==================== Live Search Styles (FINAL & DEFINITIVE) ==================== */
 
-/* --- استایل‌های مشترک --- */
 .search-container {
-    position: relative; /* ضروری برای موقعیت‌دهی دراپ‌داون */
+    position: relative; 
 }
 
 .live-search-dropdown {
     position: absolute;
-    top: 120%; /* کمی فاصله از پایین input */
+    top: 120%; 
     left: 0;
-    width: 350px; /* عرض بیشتر برای نمایش بهتر نتایج */
+    width: 350px; 
     background-color: var(--secondary-bg);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
     z-index: 1001;
 
-    /* انیمیشن باز و بسته شدن */
     max-height: 0;
     opacity: 0;
     overflow: hidden;
@@ -4333,18 +4115,17 @@ body.light-theme .theme-label {
     text-decoration: none;
 }
 
-/* --- استایل‌های مخصوص موبایل --- */
 .mobile-search-bar {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    background-color: var(--main-bg); /* <<<< اصلاح شد */
+    background-color: var(--main-bg); 
     z-index: 1000;
     padding: 1rem 0;
     border-bottom: 1px solid var(--border-color);
 
-    transform: translateY(-120%); /* در ابتدا کاملاً مخفی */
+    transform: translateY(-120%); 
     transition: transform 0.3s ease-in-out;
 }
 .mobile-search-bar.active {
@@ -4372,7 +4153,7 @@ body.light-theme .theme-label {
     cursor: pointer;
 }
 .mobile-search-bar .live-search-dropdown {
-    width: calc(100% - 2rem); /* تطابق با پدینگ کانتینر */
+    width: calc(100% - 2rem); 
     left: 1rem;
     right: 1rem;
 }
@@ -4380,7 +4161,6 @@ body.light-theme .theme-label {
 
 .comments-section { display: flex; flex-direction: column; gap: 1.5rem; }
 
-/* 1. کانتینر اصلی هر "رشته" دیدگاه */
 .comment-thread {
     padding-bottom: 1.5rem;
 
@@ -4389,9 +4169,8 @@ body.light-theme .theme-label {
 }
 .comment-thread:last-child { border-bottom: none; }
 
-/* 2. استایل پایه برای همه دیدگاه‌ها */
 .comment-item {
-    position: relative; /* برای موقعیت‌دهی آینده */
+    position: relative; 
     margin-bottom: 1rem;
 
 }
@@ -4404,7 +4183,7 @@ body.light-theme .theme-label {
     font-size: 0.9rem;
 }
 .comment-main {
-    background-color: var(--secondary-bg); /* <<<< اصلاح شد */
+    background-color: var(--secondary-bg); 
     border: 1px solid var(--border-color);
     border-radius: 0.8rem;
     padding: 1rem;
@@ -4421,7 +4200,7 @@ body.light-theme .theme-label {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    flex-direction: row-reverse; /* برای RTL صحیح */
+    flex-direction: row-reverse; 
 }
 .teacher-badge {
     background-color: rgba(13, 110, 253, 0.1);
@@ -4431,18 +4210,13 @@ body.light-theme .theme-label {
     font-size: 0.8rem;
 }
 
-/*
-  === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
-*/
-/* 3. کانتینر پاسخ‌ها */
 .comment-replies {
-    position: relative; /* مرجع برای خط عمودی */
-    margin-right: 3rem; /* ایجاد تورفتگی */
-    padding-right: 2rem; /* ایجاد فاصله از خط عمودی */
+    position: relative; 
+    margin-right: 3rem; 
+    padding-right: 2rem; 
     margin-top: 1.5rem;
 }
 
-/* 4. خط عمودی اصلی برای تمام پاسخ‌ها */
 .comment-replies::before {
     content: '';
     position: absolute;
@@ -4453,7 +4227,6 @@ body.light-theme .theme-label {
     background-color: var(--border-color);
 }
 
-/* 5. خط افقی (زانویی) برای هر پاسخ جداگانه */
 .comment-reply {
     margin-top: 1.5rem;
     border: 1px solid var(--border-color);
@@ -4464,7 +4237,7 @@ body.light-theme .theme-label {
 .comment-reply::before {
     content: '';
     position: absolute;
-    top: 29px; /* تراز با وسط هدر دیدگاه */
+    top: 29px; 
     right: 0;
     width: 1rem;
     height: 2px;
@@ -4519,7 +4292,7 @@ body.light-theme .theme-label {
     padding: 0 1.5rem;
 }
 .accordion-item.active .accordion-content {
-    max-height: 2000px; /* ارتفاع کافی برای تمام محتوا */
+    max-height: 2000px; 
     padding-bottom: 1rem;
 }
 
@@ -4573,39 +4346,32 @@ body.light-theme .theme-label {
     border-bottom: none;
 }
 
-/*
-  === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
-*/
 .lesson-title {
     display: flex;
     align-items: center;
     gap: 1rem;
     color: var(--text-secondary);
-    /* این دستور به این بخش اجازه می‌دهد تا جای ممکن بزرگ شود */
     flex-grow: 1;
-    /* برای جلوگیری از سرریز شدن متن در فضاهای خیلی کوچک */
     min-width: 0;
 }
 .lesson-title svg {
     fill: currentColor;
     width: 24px;
-    flex-shrink: 0; /* جلوگیری از کوچک شدن آیکون */
+    flex-shrink: 0; 
 }
 .lesson-title span:not(.lesson-badge) {
-    /* برای اینکه متن در صورت نیاز، با "..." خلاصه شود */
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-/* استایل بخش متادیتا (سمت چپ) */
 .lesson-meta {
     display: flex;
     align-items: center;
     gap: 1rem;
     color: var(--text-secondary);
     font-size: 0.9rem;
-    flex-shrink: 0; /* جلوگیری از کوچک شدن این بخش */
+    flex-shrink: 0; 
 }
 
 .lesson-badge {
@@ -4623,17 +4389,12 @@ body.light-theme .theme-label {
     margin-bottom: 2rem;
 }
 
-/* در حالت دسکتاپ، swiper-wrapper مانند یک flex container معمولی عمل می‌کند */
 .course-tabs-slider .swiper-wrapper {
     display: flex;
-    flex-wrap: wrap; /* برای جلوگیری از به هم ریختگی در اندازه‌های میانی */
+    flex-wrap: wrap; 
     gap: 1rem;
 }
 
-/*
-  === مهم‌ترین و کلیدی‌ترین اصلاح اینجاست ===
-  این دستور باعث می‌شود هر تب به اندازه محتوای خودش عرض داشته باشد.
-*/
 .course-tabs-slider .swiper-slide {
     width: auto;
 }
@@ -4648,7 +4409,7 @@ body.light-theme .theme-label {
     font-weight: 500;
     cursor: pointer;
 
-    white-space: nowrap; /* جلوگیری از شکستن متن */
+    white-space: nowrap; 
     transition: all 0.3s;
     border: solid 1px white;
     border-radius: 15px 15px 0px 0px;
@@ -4660,7 +4421,6 @@ body.light-theme .theme-label {
     border-bottom-color: var(--primary-blue);
 }
 
-/* در حالت موبایل، swiper خودش flex-wrap را مدیریت می‌کند */
 @media (max-width: 768px) {
     .course-tabs-slider .swiper-wrapper {
         flex-wrap: nowrap;
@@ -4672,7 +4432,6 @@ body.light-theme .theme-label {
     margin-bottom: 2rem;
 }
 
-/* --- استایل مشترک دکمه‌ها --- */
 .tab-link {
     background: none; border: none;
     color: var(--text-secondary);
@@ -4688,26 +4447,24 @@ body.light-theme .theme-label {
     border-bottom-color: var(--primary-blue);
 }
 
-/* --- استایل‌های دسکتاپ --- */
 .course-tabs-desktop {
-    display: flex; /* پیش‌فرض برای دسکتاپ */
+    display: flex; 
     flex-wrap: wrap;
     gap: 1.5rem;
 }
 .course-tabs-slider-mobile {
-    display: none; /* مخفی در دسکتاپ */
+    display: none; 
 }
 
-/* --- استایل‌های موبایل --- */
 @media (max-width: 768px) {
     .course-tabs-desktop {
-        display: none; /* مخفی کردن نسخه دسکتاپ */
+        display: none; 
     }
     .course-tabs-slider-mobile {
-        display: block; /* نمایش نسخه موبایل (اسلایدر) */
+        display: block; 
     }
     .course-tabs-slider-mobile .swiper-slide {
-        width: auto; /* مهم برای Swiper */
+        width: auto; 
     }
 }
 /* ==================== Course Tabs (FINAL & DEFINITIVE VERSION) ==================== */
@@ -4717,7 +4474,6 @@ body.light-theme .theme-label {
     margin-bottom: 2rem;
 }
 
-/* --- استایل مشترک دکمه‌ها --- */
 .tab-link {
     background: none;
     border: none;
@@ -4736,26 +4492,24 @@ body.light-theme .theme-label {
     border-bottom-color: var(--primary-blue);
 }
 
-/* --- استایل‌های دسکتاپ --- */
 .course-tabs-desktop {
-    display: flex; /* پیش‌فرض برای دسکتاپ */
+    display: flex; 
     flex-wrap: wrap;
     gap: 1.5rem;
 }
 .course-tabs-slider-mobile {
-    display: none; /* مخفی در دسکتاپ */
+    display: none; 
 }
 
-/* --- استایل‌های موبایل --- */
 @media (max-width: 768px) {
     .course-tabs-desktop {
-        display: none; /* مخفی کردن نسخه دسکتاپ */
+        display: none; 
     }
     .course-tabs-slider-mobile {
-        display: block; /* نمایش نسخه موبایل (اسلایدر) */
+        display: block; 
     }
     .course-tabs-slider-mobile .swiper-slide {
-        width: auto; /* مهم برای Swiper */
+        width: auto; 
     }
 }
 /* ==================== Course Tabs (FINAL & GUARANTEED) ==================== */
@@ -4765,23 +4519,17 @@ body.light-theme .theme-label {
     margin-bottom: 2rem;
 }
 
-/*
-  این استایل‌ها به صورت پیش‌فرض چیدمان دسکتاپ را ایجاد می‌کنند.
-  Swiper در حالت موبایل، این استایل‌ها را با استایل‌های inline خودش بازنویسی می‌کند.
-*/
 .course-tabs-slider .swiper-wrapper {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
-    padding-bottom: 1rem; /* برای اینکه خط زیر دکمه دیده شود */
+    padding-bottom: 1rem; 
 }
 
-/* این دستور برای هر دو حالت دسکتاپ و موبایل ضروری است */
 .course-tabs-slider .swiper-slide {
     width: auto;
 }
 
-/* استایل دکمه‌ها (بدون تغییر) */
 .tab-link {
     background: none; border: none;
     color: var(--text-secondary);
@@ -4803,7 +4551,6 @@ body.light-theme .theme-label {
     margin-bottom: 2rem;
 }
 
-/* --- استایل مشترک دکمه‌ها --- */
 .tab-link {
     background: none;
     border: none;
@@ -4822,26 +4569,24 @@ body.light-theme .theme-label {
     border-bottom-color: var(--primary-blue);
 }
 
-/* --- استایل‌های دسکتاپ --- */
 .course-tabs-desktop {
-    display: flex; /* پیش‌فرض برای دسکتاپ */
+    display: flex; 
     flex-wrap: wrap;
     gap: 1.5rem;
 }
 .course-tabs-slider-mobile {
-    display: none; /* مخفی در دسکتاپ */
+    display: none; 
 }
 
-/* --- استایل‌های موبایل --- */
 @media (max-width: 768px) {
     .course-tabs-desktop {
-        display: none; /* مخفی کردن نسخه دسکتاپ */
+        display: none; 
     }
     .course-tabs-slider-mobile {
-        display: block; /* نمایش نسخه موبایل (اسلایدر) */
+        display: block; 
     }
     .course-tabs-slider-mobile .swiper-slide {
-        width: auto; /* مهم برای Swiper */
+        width: auto; 
     }
 }
 /* ==================== Course Tabs (FINAL & GUARANTEED) ==================== */
@@ -4851,23 +4596,17 @@ body.light-theme .theme-label {
     margin-bottom: 2rem;
 }
 
-/*
-  این استایل‌ها به صورت پیش‌فرض چیدمان دسکتاپ را ایجاد می‌کنند.
-  Swiper در حالت موبایل، این استایل‌ها را با استایل‌های inline خودش بازنویسی می‌کند.
-*/
 .course-tabs-slider .swiper-wrapper {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
-    padding-bottom: 1rem; /* برای اینکه خط زیر دکمه دیده شود */
+    padding-bottom: 1rem; 
 }
 
-/* این دستور برای هر دو حالت دسکتاپ و موبایل ضروری است */
 .course-tabs-slider .swiper-slide {
     width: auto;
 }
 
-/* استایل دکمه‌ها (بدون تغییر) */
 .tab-link {
     background: none; border: none;
     color: var(--text-secondary);
@@ -4887,22 +4626,18 @@ body.light-theme .theme-label {
 }
 /* ==================== Comments Section Header (FINAL & CORRECTED) ==================== */
 
-/* 1. کانتینر اصلی که flexbox را اعمال می‌کند */
 .comments-section-header {
     display: flex;
-    justify-content: space-between; /* آیتم‌ها را به دو طرف هل می‌دهد */
-    align-items: center; /* تراز عمودی در مرکز */
-    margin-bottom: 2rem; /* فاصله از لیست دیدگاه‌ها */
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 2rem; 
 }
 
-/* 2. اطمینان از حذف حاشیه اضافی از عنوان */
 .comments-section-header .tab-content-title {
     margin-bottom: 0;
 }
 
-/* 3. استایل دکمه "افزودن دیدگاه" */
 .add-comment-btn {
-    /* این استایل‌ها از کلاس .btn-secondary شما الهام گرفته شده‌اند */
     background-color: transparent;
     border: 1px solid var(--border-color);
     color: var(--text-primary);
@@ -4910,7 +4645,7 @@ body.light-theme .theme-label {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    flex-direction: row-reverse; /* برای RTL صحیح (آیکون در چپ) */
+    flex-direction: row-reverse; 
 }
 .add-comment-btn:hover {
     background-color: var(--light-bg);

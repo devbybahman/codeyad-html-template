@@ -110,7 +110,7 @@
 .donate-wrapper-creative {
     display: flex;
     gap: 2rem;
-    align-items: flex-start; /* تراز از بالا */
+    align-items: flex-start; 
 }
 
 /* --- Right Column: Personal Card --- */
@@ -121,7 +121,7 @@
     border-radius: 20px;
     padding: 2rem;
     text-align: center;
-    position: relative; /* برای پترن پس‌زمینه */
+    position: relative; 
     overflow: hidden;
 }
 .coffee-bean-bg {
@@ -129,7 +129,7 @@
     top: 0; left: 0;
     width: 100%; height: 100%;
     z-index: 0;
-    pointer-events: none; /* اجازه می‌دهد کلیک از روی آن عبور کند */
+    pointer-events: none; 
 }
 .instructor-avatar-large {
     width: 120px;
@@ -155,7 +155,7 @@
 
 /* --- Left Column: Action Area --- */
 .donate-action-column {
-    flex: 1.2; /* کمی فضای بیشتر به این ستون می‌دهیم */
+    flex: 1.2; 
 }
 .donate-title {
     font-size: 2.5rem;
@@ -163,7 +163,6 @@
     margin-bottom: 2rem;
     text-align: center;
 }
-/* ... بقیه استایل‌های فرم و شمارنده که قبلاً داشتیم، بدون تغییر باقی می‌مانند ... */
 .coffee-counter, .form-group, .donate-submit-btn {
     /* Existing correct styles */
 }
@@ -173,7 +172,7 @@
     border-radius: 16px;
     padding: 1.5rem;
     margin-bottom: 2rem;
-    text-align: center; /* === این خط کد، مشکل را به طور قطعی حل می‌کند === */
+    text-align: center; 
 }
 
 /* --- Responsive --- */
@@ -210,8 +209,7 @@
 .donate-instructor-summary img { width: 50px; height: 50px; border-radius: 50%; }
 .donate-instructor-summary p { color: var(--text-secondary); }
 .donate-instructor-summary strong { color: var(--text-primary); }
-.donate-sidebar { display: none; } /* سایدبار در موبایل مخفی است */
-/* ... (تمام استایل‌های دیگر شمارنده و فرم که قبلاً داشتیم، صحیح هستند) ... */
+.donate-sidebar { display: none; } 
 
 /* --- Desktop Styles --- */
 @media (min-width: 993px) {
@@ -224,7 +222,7 @@
     }
     .donate-content-box { flex: 1.2; }
     .donate-sidebar {
-        display: flex; /* نمایش سایدبار در دسکتاپ */
+        display: flex; 
         flex-direction: column;
         align-items: center;
         flex: 1;
@@ -236,9 +234,8 @@
         position: relative;
         overflow: hidden;
     }
-    .donate-title-mobile, .donate-instructor-summary { display: none; } /* مخفی کردن المان‌های موبایل در دسکتاپ */
+    .donate-title-mobile, .donate-instructor-summary { display: none; } 
 
-    /* استایل‌های داخلی سایدبار دسکتاپ */
     .coffee-bean-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     .instructor-avatar-large { width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--border-color); margin-bottom: 1rem; position: relative; z-index: 1; }
     .instructor-name-large { font-size: 1.8rem; font-weight: 800; color: var(--text-primary); margin-bottom: 1rem; position: relative; z-index: 1; }
