@@ -79,22 +79,6 @@ codeyad-html-template/
 
 فایل `index.html` را در مرورگر باز کنید.
 
-**۲. اجرای سرور محلی (پیشنهادی)**
-
-```bash
-# با Python
-python3 -m http.server 8000
-
-# یا با Node.js
-npx serve
-```
-
-سپس در مرورگر به آدرس زیر بروید:
-
-```text
-http://localhost:8000
-```
-
 ---
 
 ## 🎨 شخصی‌سازی
